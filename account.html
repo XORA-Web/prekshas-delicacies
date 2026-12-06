@@ -168,6 +168,15 @@ h1 em{font-style:italic;color:var(--rose)}
 .xc-banner small{display:block;font:600 12.5px var(--sans);color:var(--muted);margin-top:2px}
 .xc-banner p{margin:8px 0 0;font:600 13px/1.45 var(--sans);color:var(--choc2)}
 .ord .ic.cx{background:#ffe7ec}
+
+/* line icons */
+.ord .ic svg{width:26px;height:26px}
+.ord .ic.s-Placed{background:#fff3d6}.ord .ic.s-Confirmed{background:#e3ecff}.ord .ic.s-Preparing{background:#efe0ff}.ord .ic.s-Ready,.ord .ic.s-Out{background:var(--mintSoft)}.ord .ic.s-Delivered{background:#dff6e5}
+.st i svg{width:19px;height:19px}
+.st i{color:var(--muted)}
+.empty i svg{width:46px;height:46px;color:#cdbdb6}
+.spin.dark{display:inline-block;width:26px;height:26px;border:3px solid #eadfda;border-top-color:var(--rose);border-radius:50%;animation:sp .8s linear infinite;margin-bottom:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -199,9 +208,19 @@ const $ = s => document.querySelector(s);
 const E = pd.esc;
 const main = $("#main");
 const qs = new URLSearchParams(location.search);
-const EMO = {Placed:"🧾", Confirmed:"✅", Preparing:"👩‍🍳", "Ready for pickup":"🛍️", "Out for delivery":"🛵", Delivered:"🎉"};
+const IP = {
+  Placed:'<path d="M7 3h10v18l-2.5-1.6L12 21l-2.5-1.6L7 21z"/><path d="M9.5 8h5M9.5 12h5"/>',
+  Confirmed:'<circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.4l2.5 2.5 5-5.2"/>',
+  Preparing:'<path d="M4 11h16"/><path d="M6 11v5.5A3.5 3.5 0 0 0 9.5 20h5a3.5 3.5 0 0 0 3.5-3.5V11"/><path d="M9.5 4.5c0 1.6 1.5 1.6 1.5 3.2M13.5 4.5c0 1.6 1.5 1.6 1.5 3.2"/>',
+  "Ready for pickup":'<path d="M5.5 8h13l-1 12h-11z"/><path d="M9 8a3 3 0 0 1 6 0"/>',
+  "Out for delivery":'<circle cx="6.5" cy="17" r="2.2"/><circle cx="17.5" cy="17" r="2.2"/><path d="M8.7 17h6.6M19.7 17l.3-3-3.5-6H13M4.3 15.5 6 11h7l2 6"/>',
+  Delivered:'<path d="M4 11l8-6.5 8 6.5"/><path d="M6.5 9.5V20h11V9.5"/><path d="M9.5 14.5l1.8 1.8 3.4-3.6"/>',
+  Check:'<path d="M6 12.5l4 4 8-8.5"/>'
+};
+const ICO = (k, c) => `<svg viewBox="0 0 24 24" fill="none" stroke="${c||"currentColor"}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IP[k]||IP.Placed}</svg>`;
+const ST_COL = {Placed:"#9a6400", Confirmed:"#2f55c7", Preparing:"#7140b8", "Ready for pickup":"#1f7a68", "Out for delivery":"#1f7a68", Delivered:"#1f8a43"};
 const XSVG = c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>`;
-const stIcon = s => s==="Cancelled" ? XSVG("#d63a5e") : (EMO[s]||"🧾");
+const stIcon = s => s==="Cancelled" ? XSVG("#d63a5e") : ICO(s, ST_COL[s]);
 const stCls = s => "s-" + String(s||"").split(" ")[0];
 let S = loadSession(), ORDERS = [], TAB = "active", authTab = qs.get("signup") ? "signup" : (qs.get("track") ? "track" : "login"), pendingEmail = "";
 
@@ -215,7 +234,7 @@ $("#modal").addEventListener("click", e=>{ if(e.target.id==="modal") closeModal(
 
 /* ---------------- logged out ---------------- */
 function renderAuth(){
-  main.innerHTML = `<h1>Track your <em>orders</em> 🧁</h1><p class="lead">Log in to see your order status, history and delivery details.</p>
+  main.innerHTML = `<h1>Track your <em>orders</em></h1><p class="lead">Log in to see your order status, history and delivery details.</p>
   <div class="card"><div class="seg" role="tablist">
     <button class="${authTab==="login"?"on":""}" data-auth="login">Log in</button>
     <button class="${authTab==="signup"?"on":""}" data-auth="signup">Sign up</button>
@@ -263,23 +282,23 @@ function activeOf(o){ return !["Delivered","Cancelled"].includes(o.status); }
 function renderHome(){
   const p=S.profile||{}; const act=ORDERS.filter(activeOf), past=ORDERS.filter(o=>!activeOf(o));
   const list = TAB==="active" ? act : past;
-  main.innerHTML = `<div class="inst" id="inst"></div><div class="top"><div><h1>Hi ${E((p.name||"there").split(" ")[0])} <em>👋</em></h1><p class="lead">${E(p.email||"")}</p></div>
-    <div class="mini"><button data-chpw>🔑 Password</button><button data-logout>Log out</button></div></div>
-    <div class="chips"><span class="chip">📦 ${ORDERS.length} order${ORDERS.length===1?"":"s"}</span><span class="chip">⏳ ${act.length} active</span></div>
+  main.innerHTML = `<div class="inst" id="inst"></div><div class="top"><div><h1>Hi ${E((p.name||"there").split(" ")[0])}</h1><p class="lead">${E(p.email||"")}</p></div>
+    <div class="mini"><button data-chpw>Change password</button><button data-logout>Log out</button></div></div>
+    <div class="chips"><span class="chip">${ORDERS.length} order${ORDERS.length===1?"":"s"}</span><span class="chip">${act.length} active</span></div>
     <div class="card" style="padding:16px"><div class="seg" style="grid-template-columns:1fr 1fr"><button class="${TAB==="active"?"on":""}" data-tab="active">Active (${act.length})</button><button class="${TAB==="past"?"on":""}" data-tab="past">History (${past.length})</button></div>
-    <div class="list">${list.length ? list.map(cardHTML).join("") : `<div class="empty"><i>${TAB==="active"?"🧁":"📜"}</i>${TAB==="active"?"No active orders right now.":"No past orders yet."}<br><a href="index.html" style="color:var(--rose);font-weight:800">Browse the menu →</a></div>`}</div></div>`;
+    <div class="list">${list.length ? list.map(cardHTML).join("") : `<div class="empty"><i>${ICO(TAB==="active"?"Placed":"Delivered")}</i>${TAB==="active"?"No active orders right now.":"No past orders yet."}<br><a href="index.html" style="color:var(--rose);font-weight:800">Browse the menu →</a></div>`}</div></div>`;
   PDApp.mount("#inst");
 }
 function cardHTML(o,i){
   const n=o.items.reduce((a,x)=>a+x.qty,0);
-  return `<button class="ord" data-open="${E(o.id)}" style="animation-delay:${(i||0)*50}ms"><span class="ic${o.status==="Cancelled"?" cx":""}">${stIcon(o.status)}</span>
+  return `<button class="ord" data-open="${E(o.id)}" style="animation-delay:${(i||0)*50}ms"><span class="ic ${stCls(o.status)}${o.status==="Cancelled"?" cx":""}">${stIcon(o.status)}</span>
     <span><b>${E(o.id)}</b><small>${n} item${n===1?"":"s"} · needed ${E(pd.niceDate(o.neededOn))}</small><span class="pill ${stCls(o.status)}">${E(o.status)}</span></span>
     <span class="amt">${pd.rupee(o.total)}</span></button>`;
 }
 function detailHTML(o, readOnly){
   const idx=pd.stepIndex(o.status), cancelled=o.status==="Cancelled";
-  const labels=["Placed","Confirmed","Preparing", o.mode==="Delivery"?"Out for delivery":"Ready for pickup","Delivered"], icons=["🧾","✅","👩‍🍳",o.mode==="Delivery"?"🛵":"🛍️","🎉"];
-  const steps = labels.map((l,i)=>`<div class="st ${!cancelled&&i<idx?"done":""} ${!cancelled&&i===idx?"now":""}"><i>${!cancelled&&i<idx?"✓":icons[i]}</i>${l}</div>`).join("");
+  const labels=["Placed","Confirmed","Preparing", o.mode==="Delivery"?"Out for delivery":"Ready for pickup","Delivered"], icons=["Placed","Confirmed","Preparing",o.mode==="Delivery"?"Out for delivery":"Ready for pickup","Delivered"];
+  const steps = labels.map((l,i)=>`<div class="st ${!cancelled&&i<idx?"done":""} ${!cancelled&&i===idx?"now":""}"><i>${ICO(!cancelled&&i<idx?"Check":icons[i])}</i>${l}</div>`).join("");
   const feeTxt = cancelled ? "—" : o.deliveryFee>0 ? pd.rupee(o.deliveryFee) : (o.mode==="Delivery" && o.status==="Placed" ? "To be confirmed" : (o.mode==="Delivery"?"Free":"Not applicable"));
   const editable = !readOnly && o.status==="Placed";
   const helpable = !cancelled && o.status!=="Delivered";
@@ -287,7 +306,7 @@ function detailHTML(o, readOnly){
     ${cancelled ? cancelBanner(o) : `<div class="steps"><span class="bar" style="width:${Math.min(80, idx*20)}%"></span>${steps}</div>`}
     <div class="grid2">
       <div class="box"><span>Needed on</span><b>${E(pd.niceDate(o.neededOn))}</b></div>
-      <div class="box"><span>${o.mode==="Delivery"?"🛵 Delivery to":"🏡 Pickup"}</span><b>${o.mode==="Delivery"?E(o.address||"—"):"From Preksha's kitchen"}</b></div>
+      <div class="box"><span>${o.mode==="Delivery"?"Delivery to":"Pickup"}</span><b>${o.mode==="Delivery"?E(o.address||"—"):"From Preksha's kitchen"}</b></div>
     </div>
     ${o.notes?`<div class="box" style="margin-top:12px"><span>Your notes</span><b>${E(o.notes)}</b></div>`:""}
     <div class="items">${o.items.map(x=>`<div class="it"><span>${x.qty} × ${E(x.name)}<small>${E(x.variant||"")}</small></span><b>${x.price?pd.rupee(x.price*x.qty):"Quote"}</b></div>`).join("")}</div>
@@ -295,11 +314,11 @@ function detailHTML(o, readOnly){
       <div><span>Delivery fee</span><span>${feeTxt}</span></div>
       ${o.discount>0?`<div><span>Discount</span><span>− ${pd.rupee(o.discount)}</span></div>`:""}
       <div class="grand"><span>Total</span><span>${pd.rupee(o.total)}</span></div></div>
-    ${editable ? `<div class="actions two"><button class="btn btn-dark" data-edit="${E(o.id)}">✏️ Edit delivery details</button><button class="btn btn-danger" data-cancel="${E(o.id)}">Cancel order</button></div>
+    ${editable ? `<div class="actions two"><button class="btn btn-dark" data-edit="${E(o.id)}">Edit delivery details</button><button class="btn btn-danger" data-cancel="${E(o.id)}">Cancel order</button></div>
       <p class="hint">You can change details or cancel until Preksha confirms your order.</p>` : ""}
     ${(helpable && !editable) || cancelled ? `<div class="help"><b>${cancelled?"Questions about this order?":"Need help with this order?"}</b><p>${cancelled?"Preksha is happy to help, or you can place a new order any time.":(readOnly&&o.status==="Placed"?"To change or cancel, please contact Preksha.":"Your order is confirmed, so changes are handled personally.")}</p>
-      <div class="actions two" style="margin-top:0"><a class="btn btn-call" href="tel:${window.PD_TEL}">📞 Call Preksha</a><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${window.PD_WA}?text=${encodeURIComponent("Hi Preksha! I need help with my order "+o.id+".")}">💬 WhatsApp</a></div></div>` : ""}
-    ${o.status==="Delivered" ? `<div class="actions"><button class="btn btn-rose" data-again="${E(o.id)}">🔁 Order again</button></div>` : ""}
+      <div class="actions two" style="margin-top:0"><a class="btn btn-call" href="tel:${window.PD_TEL}">Call Preksha</a><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${window.PD_WA}?text=${encodeURIComponent("Hi Preksha! I need help with my order "+o.id+".")}">WhatsApp</a></div></div>` : ""}
+    ${o.status==="Delivered" ? `<div class="actions"><button class="btn btn-rose" data-again="${E(o.id)}">Order again</button></div>` : ""}
     ${o.history&&o.history.length?`<div class="hist"><h4>Updates</h4>${o.history.slice().reverse().map(h=>`<div class="h">${E(h.to===h.from?(h.note||"Updated"):(h.to||""))}${h.to!==h.from&&h.note?` · ${E(h.note)}`:""}<small>${E(pd.niceTime(h.at))} · by ${E(h.by)}</small></div>`).join("")}</div>`:""}
   </div>`;
 }
@@ -317,7 +336,7 @@ function renderDetail(id){
 async function loadOrders(){ const r=await api("myOrders",{token:S.token}); ORDERS=r.orders; }
 async function render(){
   if(!S){ renderAuth(); return; }
-  main.innerHTML = `<div class="empty"><i>⏳</i>Loading your orders…</div>`;
+  main.innerHTML = `<div class="empty"><span class="spin dark"></span><br>Loading your orders…</div>`;
   try{ await loadOrders(); const open=location.hash.slice(1); if(open && ORDERS.some(o=>o.id===open)) renderDetail(open); else renderHome(); }
   catch(e){ if(S) main.innerHTML=`<div class="card"><p class="err">${E(e.message)}</p><button class="btn btn-dark" onclick="render()">Try again</button></div>`; }
 }
@@ -328,7 +347,7 @@ document.addEventListener("click", async e=>{
   if(t.dataset.auth){ authTab=t.dataset.auth; renderAuth(); return; }
   if(t.hasAttribute("data-restart")){ pendingEmail=""; renderAuth(); return; }
   if(t.hasAttribute("data-help")){ e.preventDefault(); modal(`<h3>Reset your password</h3><p class="lead">For your safety, only Preksha can reset passwords. Contact her and she'll send you a new temporary password.</p>
-      <div class="actions two"><a class="btn btn-call" href="tel:${window.PD_TEL}">📞 Call</a><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${window.PD_WA}?text=${encodeURIComponent("Hi Preksha! Please reset my website password. My Gmail is: ")}">💬 WhatsApp</a></div>
+      <div class="actions two"><a class="btn btn-call" href="tel:${window.PD_TEL}">Call</a><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${window.PD_WA}?text=${encodeURIComponent("Hi Preksha! Please reset my website password. My Gmail is: ")}">WhatsApp</a></div>
       <button class="btn btn-ghost" style="margin-top:10px" onclick="closeModal()">Close</button>`); return; }
   if(t.dataset.tab){ TAB=t.dataset.tab; renderHome(); return; }
   if(t.dataset.open){ location.hash=t.dataset.open; renderDetail(t.dataset.open); return; }
@@ -379,7 +398,7 @@ document.addEventListener("submit", async e=>{
       if(!id||ph.length!==4) return $("#tErr").textContent="Enter your order ID and the last 4 digits of your mobile.";
       const r=await api("trackOrder",{orderId:id,phoneLast4:ph},btn); $("#trackOut").innerHTML=detailHTML(r.order,true)+`<p class="hint"><a href="#" data-auth="signup">Create an account</a> to track all your future orders in one place.</p>`; }
     if(f.id==="fChpw"){ if($("#cNew").value.length<8) return $("#cErr").textContent="New password must be at least 8 characters.";
-      await api("changePassword",{token:S.token,oldPassword:$("#cOld").value,newPassword:$("#cNew").value},btn); $("#sheet").innerHTML=`<h3>Password updated ✅</h3><button class="btn btn-dark" onclick="closeModal()">Done</button>`; }
+      await api("changePassword",{token:S.token,oldPassword:$("#cOld").value,newPassword:$("#cNew").value},btn); $("#sheet").innerHTML=`<h3>Password updated</h3><button class="btn btn-dark" onclick="closeModal()">Done</button>`; }
     if(f.id==="fEdit"){ const mode=$("#eMode").value, addr=$("#eAddr").value.trim(); if(mode==="Delivery"&&!addr) return $("#eErr").textContent="Please enter the delivery address.";
       const r=await api("updateAddress",{token:S.token,orderId:f.dataset.id,mode,address:addr},btn); ORDERS=ORDERS.map(o=>o.id===r.order.id?r.order:o); closeModal(); renderDetail(r.order.id); }
     if(f.id==="fCancel"){ const ch=f.querySelector('[name="xr"]:checked'); if(!ch) return $("#xErr").textContent="Please choose a reason.";

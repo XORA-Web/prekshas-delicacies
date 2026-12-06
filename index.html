@@ -49,6 +49,10 @@ a{color:inherit;text-decoration:none}
 .btn-ghost{background:var(--paper);box-shadow:0 8px 24px rgba(59,32,22,.10)}
 .btn-ghost:hover{transform:translateY(-3px)}
 .wa-ic{width:20px;height:20px;flex:none}
+.ic{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
+.ei{display:grid!important;place-items:center;width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:var(--roseSoft);color:var(--rose)}
+.ei svg{width:38px;height:38px}
+
 .tag{position:absolute;left:12px;top:12px;background:rgba(255,253,251,.92);backdrop-filter:blur(6px);padding:6px 12px;border-radius:99px;font:800 11px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--choc)}
 .emoji-tile{display:grid;place-items:center;font-size:72px;background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--roseSoft) 60%,#f9cfdc)}
 .qty{display:inline-flex;align-items:center;background:var(--cream2);border-radius:99px;padding:4px}
@@ -103,7 +107,7 @@ a{color:inherit;text-decoration:none}
 .hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
 .trust{display:flex;gap:26px;margin-top:44px;flex-wrap:wrap}
 .trust div{display:flex;align-items:center;gap:10px;font:700 14px var(--sans);color:var(--choc2)}
-.trust div i{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-style:normal;font-size:20px;background:var(--paper);box-shadow:0 8px 20px rgba(59,32,22,.08)}
+.trust div i{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-style:normal;color:var(--rose);background:var(--paper);box-shadow:0 8px 20px rgba(59,32,22,.08)}
 .stage{position:relative;height:640px;margin-top:70px}
 .card-ph{position:absolute;border-radius:32px;overflow:hidden;background:#fff;box-shadow:var(--shadow2);border:8px solid #fff;will-change:transform}
 .card-ph img{width:100%;height:100%;object-fit:cover}
@@ -163,7 +167,9 @@ section.block{padding:120px 0}
 .feats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
 .feat{background:var(--paper);border-radius:24px;padding:24px;box-shadow:0 10px 30px rgba(59,32,22,.07);transition:transform .35s}
 .feat:hover{transform:translateY(-6px)}
-.feat i{font-style:normal;font-size:30px;display:block;margin-bottom:12px}
+.feat i{font-style:normal;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--roseSoft);color:var(--rose);margin-bottom:14px}
+.feat .fi{width:24px;height:24px}
+.step .n .si{width:38px;height:38px;color:var(--rose)}
 .feat b{font:700 19px var(--serif);display:block}
 .feat span{font:500 14px/1.5 var(--sans);color:var(--muted);display:block;margin-top:6px}
 
@@ -503,6 +509,24 @@ body.v-cart.has-cart .paybar{display:flex}
 .card-s .soldout{padding:5px 8px;font-size:10.5px}
 .is-out img,.is-out .ph{filter:grayscale(1);opacity:.55}.is-out h3,.is-out .z-price,.is-out .price{opacity:.6}
 .oos{display:block;font:800 11px var(--sans);color:#c0392b;font-style:normal;margin-top:2px}
+.ok-tick{width:76px;height:76px;margin:0 auto 14px}
+.ok-tick svg{width:100%;height:100%}
+.ok-tick circle{fill:#24a159;stroke:none;transform-origin:center;animation:okpop .45s cubic-bezier(.2,1.4,.4,1) both}
+.ok-tick path{fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:okdraw .45s .3s ease-out forwards}
+@keyframes okpop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes okdraw{to{stroke-dashoffset:0}}
+.done-card .ok-sub{margin:0 0 16px}
+.ok-sum{display:grid;text-align:left;border:1.5px solid #f0e4de;border-radius:16px;overflow:hidden}
+.ok-sum div{display:flex;justify-content:space-between;gap:14px;padding:11px 14px;border-top:1px solid #f3ebe7;font:600 13px var(--sans);color:var(--muted)}
+.ok-sum div:first-child{border-top:0}
+.ok-sum b{font:800 13.5px var(--sans);color:var(--ink,#2b1a14);text-align:right;max-width:62%;overflow-wrap:anywhere}
+.ok-steps{display:grid;gap:0;text-align:left;margin:16px 4px 2px;font:600 13px var(--sans);color:var(--muted)}
+.ok-steps div{position:relative;display:flex;align-items:center;gap:12px;padding:5px 0}
+.ok-steps i{width:12px;height:12px;border-radius:50%;border:2px solid #d9ccc6;background:#fff;flex:none;z-index:1}
+.ok-steps div:not(:last-child)::after{content:"";position:absolute;left:5px;top:19px;width:2px;height:14px;background:#eadfda}
+.ok-steps .on{color:var(--ink,#2b1a14);font-weight:800}.ok-steps .on i{background:#24a159;border-color:#24a159}
+.ok-link{background:none;border:0;padding:10px;font:800 14.5px var(--sans);color:var(--choc,#3b2016);cursor:pointer}
+@media(max-width:820px){.done{place-items:end center;padding:0}.done-card{border-radius:26px 26px 0 0;padding:28px 22px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}}
 </style>
 </head>
 <body>
@@ -510,6 +534,16 @@ body.v-cart.has-cart .paybar{display:flex}
   <symbol id="wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.1 16 5.1s11 4.8 11 10.7-4.9 10.6-11 10.6zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></symbol>
   <symbol id="ig" viewBox="0 0 24 24"><path fill="currentColor" d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2.2c-2.7 0-3 0-4 .1-3.6.2-5.6 2.2-5.8 5.8-.1 1-.1 1.3-.1 3.9s0 3 .1 4c.2 3.6 2.2 5.6 5.8 5.8 1 .1 1.3.1 4 .1s3 0 4-.1c3.6-.2 5.6-2.2 5.8-5.8.1-1 .1-1.3.1-4s0-3-.1-4c-.2-3.6-2.2-5.6-5.8-5.8-1-.1-1.3-.1-4-.1zm0 1.8c2.6 0 2.9 0 3.9.1 2.6.1 3.8 1.4 4 4 .1 1 .1 1.3.1 3.9s0 2.9-.1 3.9c-.1 2.6-1.4 3.8-4 4-1 .1-1.3.1-3.9.1s-2.9 0-3.9-.1c-2.6-.1-3.8-1.4-4-4-.1-1-.1-1.3-.1-3.9s0-2.9.1-3.9c.1-2.6 1.4-3.8 4-4 1-.1 1.3-.1 3.9-.1z"/></symbol>
   <symbol id="yt" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.5 12a31 31 0 00.5 4.8 3 3 0 002.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 002.1-2.1 31 31 0 00.5-4.8 31 31 0 00-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15zm0 0 7-7"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6zm-3.5 9 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-10v6m0-9.5v.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9c.8-3.5 3.6-6 7-6s6.2 2.5 7 6"/></symbol>
+  <symbol id="i-scooter" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 19a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm12 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8.5 16.5h7l2-7H14M3.5 12h6l2 4.5M14 5.5h2.5l1 4"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 21c-3.9 0-7-2.8-7-6.6 0-3.4 2.3-5.3 3.6-7.9.4 1.8 1.4 3 2.4 3.6C11 6.8 12.6 4.6 15 3c-.3 3.1 4 5.6 4 11.1C19 18 15.9 21 12 21z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 20h4L19 9l-4-4L4 16zm9-13 4 4"/></symbol>
+  <symbol id="i-cake" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 21h16v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2zm0-5c2 1.3 4 1.3 6 0s4-1.3 6 0 3 1 4 .5M12 11V7m0-4c-.8 1-1 1.6-.6 2.3.4.6 1.2.6 1.4-.2.1-.6-.2-1.3-.8-2.1z"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15zm5.5-2 5 5"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6"/></symbol>
@@ -525,23 +559,23 @@ body.v-cart.has-cart .paybar{display:flex}
   <header class="nav" id="nav">
     <a class="brand" href="#top"><img src="img/logo.jpg" alt="Preksha's Delicacies logo"><div><b>Preksha's Delicacies</b><small>Homemade · Fresh to order</small></div></a>
     <nav><a href="#menu">Menu</a><a href="#why">Why us</a><a href="#how">How to order</a><a href="#gallery">Gallery</a></nav>
-    <div style="display:flex;gap:8px;align-items:center"><a class="acc-btn" href="account.html">👤 My orders</a>
-    <button class="basket-btn" id="openBasket" aria-label="Open your basket">🧺 Basket <span class="count" id="dCount">0</span></button></div>
+    <div style="display:flex;gap:8px;align-items:center"><a class="acc-btn" href="account.html"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg> My orders</a>
+    <button class="basket-btn" id="openBasket" aria-label="Open your basket"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg> Basket <span class="count" id="dCount">0</span></button></div>
   </header>
 
   <section class="hero" id="top">
     <canvas id="sprinkles"></canvas>
     <div class="wrap">
       <div>
-        <span class="pill reveal">👩‍🍳 Home bakery · Chittoor &amp; Poonamalle · FSSAI registered</span>
-        <h1 class="reveal">Baked with love<br>for your <span class="rotator" id="rot"><span class="on">celebrations</span><span>cravings</span><span>little moments</span><span>loved ones</span></span><span class="script"> ✨</span></h1>
+        <span class="pill reveal"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> Home bakery · Chittoor &amp; Poonamalle · FSSAI registered</span>
+        <h1 class="reveal">Baked with love<br>for your <span class="rotator" id="rot"><span class="on">celebrations</span><span>cravings</span><span>little moments</span><span>loved ones</span></span></h1>
         <p class="lead reveal">Kids' party cookies, fudgy brownies, bento &amp; tea cakes, plus authentic Andhra pickles and podis, all homemade and made fresh to order. Pick your favourites and order in one tap on WhatsApp.</p>
         <div class="ctas reveal">
           <a class="btn btn-dark" href="#menu">Explore the menu →</a>
           <a class="btn btn-wa" href="#" data-wa="hello"><svg class="wa-ic"><use href="#wa"/></svg>Chat on WhatsApp</a>
         </div>
         <div class="trust reveal">
-          <div><i>🥚</i>Eggless bakes</div><div><i>🏡</i>Homemade, small batch</div><div><i>✅</i>FSSAI registered</div>
+          <div><i><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg></i>Eggless bakes</div><div><i><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></i>Homemade, small batch</div><div><i><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></i>FSSAI registered</div>
         </div>
       </div>
       <div class="stage" id="stage">
@@ -549,8 +583,8 @@ body.v-cart.has-cart .paybar{display:flex}
         <div class="card-ph c2" data-depth="34"><img src="img/island-cake.jpg" alt="Edible island cake"></div>
         <div class="card-ph c3" data-depth="26"><img src="img/brownie-pops.jpg" alt="Brownie pops with sprinkles"></div>
         <div class="card-ph c4" data-depth="40"><img src="img/red-velvet.jpg" alt="Classic red velvet cake"></div>
-        <div class="sticker s1"><b>Custom</b>theme cakes 🎂</div>
-        <div class="sticker s2">🍫 <b>Fudgy</b>brownies</div>
+        <div class="sticker s1"><b>Custom</b>theme cakes</div>
+        <div class="sticker s2"><b>Fudgy</b>brownies</div>
         <div class="logo-ring"><img src="img/logo.jpg" alt=""></div>
       </div>
     </div>
@@ -567,22 +601,22 @@ body.v-cart.has-cart .paybar{display:flex}
       </div>
       <p class="cat-note" id="dCatNote"></p>
       <div class="grid" id="dGrid"></div>
-      <p class="d-disc">🖼️ Pictures marked <b>Illustration</b> are for representation only. The actual product may look different.</p>
+      <p class="d-disc"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg> Pictures marked <b>Illustration</b> are for representation only. The actual product may look different.</p>
     </div>
   </section>
 
   <section class="block why" id="why">
     <div class="wrap why-grid">
-      <div class="why-photo reveal"><img src="img/brownie-slab.jpg" alt="Fudgy brownie slab, baked fresh"><div class="note">“Baked with care, not preservatives.” 🤍</div></div>
+      <div class="why-photo reveal"><img src="img/brownie-slab.jpg" alt="Fudgy brownie slab, baked fresh"><div class="note">“Baked with care, not preservatives.”</div></div>
       <div class="reveal">
         <div class="eyebrow">Why Preksha's</div>
         <h2 class="h2">A home kitchen, <em>a whole lot of heart.</em></h2>
         <p class="sub">Every order is baked fresh in a home kitchen, by a baker who also shares her recipes and baking tips with hundreds of followers.</p>
         <div class="feats">
-          <div class="feat"><i>🥚</i><b>Eggless bakes</b><span>Cakes, brownies and cookies made without eggs.</span></div>
-          <div class="feat"><i>🌶️</i><b>Authentic Andhra taste</b><span>Pickles &amp; podis with no preservatives and no added colours.</span></div>
-          <div class="feat"><i>🎨</i><b>Custom designs</b><span>Theme cakes made around your celebration.</span></div>
-          <div class="feat"><i>✅</i><b>FSSAI registered</b><span>A registered home food business. Lic. No. 22426478000503</span></div>
+          <div class="feat"><i><svg class="fi" aria-hidden="true"><use href="#i-leaf"/></svg></i><b>Eggless bakes</b><span>Cakes, brownies and cookies made without eggs.</span></div>
+          <div class="feat"><i><svg class="fi" aria-hidden="true"><use href="#i-flame"/></svg></i><b>Authentic Andhra taste</b><span>Pickles &amp; podis with no preservatives and no added colours.</span></div>
+          <div class="feat"><i><svg class="fi" aria-hidden="true"><use href="#i-spark"/></svg></i><b>Custom designs</b><span>Theme cakes made around your celebration.</span></div>
+          <div class="feat"><i><svg class="fi" aria-hidden="true"><use href="#i-shield"/></svg></i><b>FSSAI registered</b><span>A registered home food business. Lic. No. 22426478000503</span></div>
         </div>
       </div>
     </div>
@@ -592,9 +626,9 @@ body.v-cart.has-cart .paybar{display:flex}
     <div class="wrap" style="text-align:center">
       <div class="reveal"><div class="eyebrow">How to order</div><h2 class="h2">Three taps <em>to happiness.</em></h2></div>
       <div class="steps" id="steps">
-        <div class="step reveal"><div class="n">🧁<b>1</b></div><h4>Pick your treats</h4><p>Browse the menu and add what you love to your basket.</p></div>
-        <div class="step reveal"><div class="n">📝<b>2</b></div><h4>Add your details</h4><p>Your name, the date you need it, and any notes or cake message.</p></div>
-        <div class="step reveal"><div class="n">💬<b>3</b></div><h4>Send on WhatsApp</h4><p>Your order opens in WhatsApp, ready to send. Preksha confirms the rest.</p></div>
+        <div class="step reveal"><div class="n"><svg class="si" aria-hidden="true"><use href="#i-bag"/></svg><b>1</b></div><h4>Pick your treats</h4><p>Browse the menu and add what you love to your basket.</p></div>
+        <div class="step reveal"><div class="n"><svg class="si" aria-hidden="true"><use href="#i-edit"/></svg><b>2</b></div><h4>Add your details</h4><p>Your name, the date you need it, and any notes or cake message.</p></div>
+        <div class="step reveal"><div class="n"><svg class="si" aria-hidden="true"><use href="#wa"/></svg><b>3</b></div><h4>Send on WhatsApp</h4><p>Your order opens in WhatsApp, ready to send. Preksha confirms the rest.</p></div>
       </div>
     </div>
   </section>
@@ -623,7 +657,7 @@ body.v-cart.has-cart .paybar{display:flex}
     <div><h2>Planning a celebration? <em>Let's bake it.</em></h2><p>Tell Preksha your theme, flavour and date. She'll help you design the perfect cake or treat box.</p></div>
     <div class="actions">
       <a class="btn btn-wa" href="#" data-wa="custom"><svg class="wa-ic"><use href="#wa"/></svg>Ask about a custom cake</a>
-      <button class="btn btn-ghost" style="color:var(--choc)" data-open-basket>🧺 View my basket</button>
+      <button class="btn btn-ghost" style="color:var(--choc)" data-open-basket><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg> View my basket</button>
     </div>
   </div>
 
@@ -661,11 +695,11 @@ body.v-cart.has-cart .paybar{display:flex}
     <div class="h-sec">What are you craving?</div>
     <div class="circles" id="mCircles"></div>
     <div class="chips-row">
-      <div class="badge-chip">🥚 Eggless bakes</div><div class="badge-chip">🏡 Homemade</div><div class="badge-chip">✅ FSSAI 22426478000503</div><div class="badge-chip">📍 Chittoor · Poonamalle</div>
+      <div class="badge-chip"><svg class="ic" aria-hidden="true"><use href="#i-leaf"/></svg>Eggless bakes</div><div class="badge-chip"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Homemade</div><div class="badge-chip"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>FSSAI 22426478000503</div><div class="badge-chip"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Chittoor · Poonamalle</div>
     </div>
     <div class="h-sec">Treats to try</div>
     <div class="hscroll" id="mPicks"></div>
-    <div class="m-cta"><b>Planning a celebration? 🎂</b><span>Tell Preksha your theme, flavour and date. She'll design it for you.</span><a class="btn btn-wa" href="#" data-wa="custom"><svg class="wa-ic"><use href="#wa"/></svg>Ask about a custom cake</a></div>
+    <div class="m-cta"><b>Planning a celebration?</b><span>Tell Preksha your theme, flavour and date. She'll design it for you.</span><a class="btn btn-wa" href="#" data-wa="custom"><svg class="wa-ic"><use href="#wa"/></svg>Ask about a custom cake</a></div>
     <div class="h-sec">From the kitchen</div>
     <a class="m-follow" href="https://www.instagram.com/prekshas_delicacies/" target="_blank" rel="noopener"><img src="img/logo.jpg" alt=""><div><b>@prekshas_delicacies</b><span>250+ posts · bakes, recipes &amp; tips</span></div><span class="go"><svg style="width:18px;height:18px"><use href="#ig"/></svg>Follow on Instagram</span></a>
     <div class="m-grid" id="mGal"></div>
@@ -677,7 +711,7 @@ body.v-cart.has-cart .paybar{display:flex}
       <label class="search"><svg><use href="#i-search"/></svg><span class="sr">Search the menu</span><input id="mSearch" type="search" placeholder="Search cookies, brownies, podi…" autocomplete="off"><button class="clr" id="mClear" aria-label="Clear search" hidden>✕</button></label>
       <div class="chips" id="mChips"></div>
     </div>
-    <div class="disc">🖼️<span>Pictures marked <b>Illustration</b> are for representation only. The actual product may look different.</span></div>
+    <div class="disc"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Pictures marked <b>Illustration</b> are for representation only. The actual product may look different.</span></div>
     <div id="mList"></div>
     <div class="m-foot powered"><div class="p1">Powered by <a href="https://www.instagram.com/hey.xora/" target="_blank" rel="noopener"><b>X<i>O</i>RA Web Studio</b></a></div><div class="p2">Thoughtful design. Reliable performance.</div></div>
   </section>
@@ -685,7 +719,7 @@ body.v-cart.has-cart .paybar{display:flex}
   <section class="view" id="v-cart">
     <div class="c-top"><button data-go="menu" aria-label="Back to menu"><svg><use href="#i-back"/></svg></button><h2>Your cart</h2></div>
     <div id="mCartBody"></div>
-    <div id="mCartForm"><div class="c-card"><h3>📝 Your details</h3><div id="mForm"></div></div>
+    <div id="mCartForm"><div class="c-card"><h3>Your details</h3><div id="mForm"></div></div>
       <div class="c-card bill" id="mBill"></div>
       <p class="c-note">No payment on the website. Preksha confirms the final price &amp; any delivery fee on WhatsApp. Pictures are for representation only.</p>
     </div>
@@ -706,7 +740,7 @@ body.v-cart.has-cart .paybar{display:flex}
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Choose options"><button class="sx" data-sheet-close="1" aria-label="Close">✕</button><div id="sheetBody"></div></div>
 </div>
 
-<div class="done" id="done" role="dialog" aria-modal="true" aria-label="Order placed"><div class="done-card"><button class="x" id="closeDone" aria-label="Close">✕</button><div id="doneBody"></div></div></div>
+<div class="done" id="done" role="dialog" aria-modal="true" aria-label="Order placed"><div class="done-card"><div id="doneBody"></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="menu.js"></script>
@@ -749,7 +783,7 @@ function setQty(k, q, srcEl){
   if(q<=0) delete cart[k]; else cart[k]=q;
   store.set("pd_cart2", cart);
   if(q>before && srcEl) fly(srcEl);
-  if(q>before){ const {it,vi}=parseKey(k); toast(`Added ${it.name} 🧺`); }
+  if(q>before){ const {it,vi}=parseKey(k); toast(`Added ${it.name}`); }
   renderAll();
 }
 function fly(el){
@@ -783,7 +817,7 @@ function priceTag(it){
 let dCat = "cookies";
 function renderDTabs(){
   const tabs=$("#dTabs"); tabs.querySelectorAll("button").forEach(b=>b.remove());
-  CATS.forEach(c=>{ const b=document.createElement("button"); b.textContent=`${c.icon} ${c.short||c.label}`; b.dataset.cat=c.id; if(c.id===dCat) b.classList.add("on"); tabs.appendChild(b); });
+  CATS.forEach(c=>{ const b=document.createElement("button"); b.textContent=c.short||c.label; b.dataset.cat=c.id; if(c.id===dCat) b.classList.add("on"); tabs.appendChild(b); });
   requestAnimationFrame(moveInd);
 }
 function moveInd(){ const on=$("#dTabs button.on"), ind=$("#ind"); if(on&&ind){ ind.style.left=on.offsetLeft+"px"; ind.style.width=on.offsetWidth+"px"; ind.style.top=on.offsetTop+"px"; ind.style.height=on.offsetHeight+"px"; } }
@@ -799,7 +833,7 @@ function renderDGrid(animate){
 }
 function linesHTML(){
   const keys=Object.keys(cart);
-  if(!keys.length) return `<div class="empty"><i>🧁</i>Your basket is empty.<br>Add a few treats from the menu!</div>`;
+  if(!keys.length) return `<div class="empty"><i class="ei"><svg class="" aria-hidden="true"><use href="#i-bag"/></svg></i>Your basket is empty.<br>Add a few treats from the menu!</div>`;
   const rows = keys.map(k=>{ const {it,vi}=parseKey(k); const v=it.variants[vi]; return `
     <div class="line"><div class="th${tileCls(it)}">${tileInner(it)}</div>
       <div class="nm">${pd.esc(it.name)}<small>${pd.esc(v.v)} · ${priceTxt(v)}</small></div>${qtyCtl(k, it.name)}</div>`; }).join("");
@@ -816,13 +850,13 @@ function formHTML(p){
   const min=today.toISOString().slice(0,10);
   const val=(a,b)=>pd.esc(a||b||"");
   return `<div class="form">
-    ${s?`<div class="who">👤 Ordering as <b>${pd.esc(prof.email||"")}</b> · <a href="account.html">My orders</a></div>`:`<div class="who">Have an account? <a href="account.html">Log in</a> to track your orders. Or just order as a guest 👇</div>`}
+    ${s?`<div class="who">Ordering as <b>${pd.esc(prof.email||"")}</b> · <a href="account.html">My orders</a></div>`:`<div class="who">Have an account? <a href="account.html">Log in</a> to track your orders. Or just order as a guest</div>`}
     <label>Your name<input id="${p}Name" autocomplete="name" placeholder="e.g. Priya" value="${val(f.name,prof.name)}"></label>
     <label>Mobile number (required)<input id="${p}Phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" value="${val(f.phone,prof.phone)}"></label>
     <label>When do you need it?<input id="${p}Date" type="date" min="${min}" value="${f.date||""}"></label>
     <div class="seg" role="radiogroup" aria-label="Pickup or delivery">
-      <label><input type="radio" name="${p}Mode" value="Pickup" ${f.mode!=="Delivery"?"checked":""}><span>🏡 Pickup</span></label>
-      <label><input type="radio" name="${p}Mode" value="Delivery" ${f.mode==="Delivery"?"checked":""}><span>🛵 Delivery</span></label>
+      <label><input type="radio" name="${p}Mode" value="Pickup" ${f.mode!=="Delivery"?"checked":""}><span><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg> Pickup</span></label>
+      <label><input type="radio" name="${p}Mode" value="Delivery" ${f.mode==="Delivery"?"checked":""}><span><svg class="ic" aria-hidden="true"><use href="#i-scooter"/></svg> Delivery</span></label>
     </div>
     <label>Delivery address (for delivery)<input id="${p}Area" autocomplete="street-address" placeholder="House, street, area, landmark" value="${val(f.area,prof.address)}"></label>
     <label>Notes (flavour, theme, message on cake)<textarea id="${p}Notes" placeholder="e.g. Unicorn theme, 'Happy Birthday Anu'">${pd.esc(f.notes||"")}</textarea></label>
@@ -837,7 +871,7 @@ function waURL(text){ return `https://wa.me/${WA}?text=${encodeURIComponent(text
 function waOpen(text){ window.open(waURL(text),"_blank","noopener"); }
 async function checkout(p, btn){
   const v=readForm(p), err=$(`#${p}Err`); const keys=Object.keys(cart);
-  if(!keys.length){ err.textContent="Your basket is empty. Add something from the menu first 🧁"; return; }
+  if(!keys.length){ err.textContent="Your basket is empty. Add something from the menu first."; return; }
   if(!v.name){ err.textContent="Please add your name."; $(`#${p}Name`).focus(); return; }
   if(!pd.normPhone(v.phone)){ err.textContent="Please add a valid 10-digit mobile number (it's required)."; $(`#${p}Phone`).focus(); return; }
   if(!v.date){ err.textContent="Please choose the date you need it."; $(`#${p}Date`).focus(); return; }
@@ -847,7 +881,7 @@ async function checkout(p, btn){
   err.textContent="";
   const items = keys.map(k=>{ const {it,vi}=parseKey(k); const x=it.variants[vi]; return {id:it.id, name:it.name, variant:x.v, price:x.p, qty:cart[k]}; });
   const win = window.open("", "_blank");                 // open now (inside the tap) so it isn't blocked
-  if(win){ try{ win.document.write("<p style='font:600 18px system-ui;padding:30px;color:#3b2016'>Opening WhatsApp… 💬</p>"); }catch(e){} }
+  if(win){ try{ win.document.write("<p style='font:600 18px system-ui;padding:30px;color:#3b2016'>Opening WhatsApp…</p>"); }catch(e){} }
   btn.disabled=true; const old=btn.innerHTML; btn.innerHTML="Saving your order…";
   let orderId=null, saved=false;
   try {
@@ -862,21 +896,29 @@ async function checkout(p, btn){
   btn.disabled=false; btn.innerHTML=old;
   const lines = items.map(i=>`• ${i.qty} × ${i.name} (${i.variant})${i.price?" – "+pd.rupee(i.price*i.qty):" – quote"}`).join("\n");
   const sub=subtotal();
-  const msg=`Hi Preksha's Delicacies! 👋\nI'd like to place an order${orderId?` (Order ID: ${orderId})`:""}:\n\n${lines}\n\nItems total: ${pd.rupee(sub)}${hasQuote()?" + custom cake quote":""}\nDelivery fee: if applicable\n\n👤 Name: ${v.name}\n📞 Phone: ${v.phone}\n📅 Needed on: ${pd.niceDate(v.date)}\n${v.mode==="Delivery"?"🛵 Delivery to: "+v.area:"🏡 Pickup"}${v.notes?"\n📝 Notes: "+v.notes:""}\n\nPlease confirm the order. Thank you!\n(Sent from your website)`;
+  const msg=`Hi Preksha's Delicacies!\nI'd like to place an order${orderId?` (Order ID: ${orderId})`:""}:\n\n${lines}\n\nItems total: ${pd.rupee(sub)}${hasQuote()?" + custom cake quote":""}\nDelivery fee: if applicable\n\nName: ${v.name}\nPhone: ${v.phone}\nNeeded on: ${pd.niceDate(v.date)}\n${v.mode==="Delivery"?"Delivery to: "+v.area:"Mode: Pickup"}${v.notes?"\nNotes: "+v.notes:""}\n\nPlease confirm the order. Thank you!\n(Sent from your website)`;
   if(win){ win.location.href = waURL(msg); } else { location.href = waURL(msg); }
   if(saved){ cart={}; store.set("pd_cart2",cart); store.set("pd_last_order",{id:orderId, phone4:v.phone.replace(/\D/g,"").slice(-4)}); renderAll(); }
-  showDone(orderId, saved);
+  showDone(orderId, saved, {n:items.reduce((a,i)=>a+i.qty,0), sub, quote:items.some(i=>!i.price), v});
 }
-function showDone(orderId, saved){
-  const s=session();
-  $("#doneBody").innerHTML = saved ? `
-    <div class="big-emoji">🎉</div><h3>Order placed!</h3>
-    <p>Your order ID is <b class="oid">${pd.esc(orderId)}</b>.<br>WhatsApp has opened with your order. <b>Please tap Send</b> so Preksha can confirm it.</p>
+function showDone(orderId, saved, d){
+  const s=session(), v=d.v;
+  const sum = `<div class="ok-sum">
+      <div><span>Order ID</span><b>${saved?pd.esc(orderId):"Sent on WhatsApp"}</b></div>
+      <div><span>${d.n} item${d.n===1?"":"s"}</span><b>${pd.rupee(d.sub)}${d.quote?" + quote":""}</b></div>
+      <div><span>Needed on</span><b>${pd.esc(pd.niceDate(v.date))}</b></div>
+      <div><span>${v.mode==="Delivery"?"Delivery":"Pickup"}</span><b>${v.mode==="Delivery"?pd.esc(v.area):"From Preksha's kitchen"}</b></div></div>`;
+  $("#doneBody").innerHTML = `
+    <div class="ok-tick"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+    <h3>${saved?"Order placed":"Almost done"}</h3>
+    <p class="ok-sub">Tap <b>Send</b> in WhatsApp so Preksha can confirm your order.</p>
+    ${sum}
+    <div class="ok-steps"><div class="on"><i></i>Order placed</div><div><i></i>Preksha confirms on WhatsApp</div><div><i></i>Prepared fresh for your date</div></div>
     <div class="done-actions">
-      <a class="btn btn-dark" href="account.html${s?"":"?track="+encodeURIComponent(orderId)}">📦 Track this order</a>
-      ${s?"":`<a class="btn btn-ghost" href="account.html?signup=1">👤 Create an account</a>`}
-    </div>`
-  : `<div class="big-emoji">💬</div><h3>Almost there!</h3><p>WhatsApp has opened with your order. <b>Please tap Send</b> so Preksha can confirm it.</p><p class="muted">(Online tracking isn't available for this order right now.)</p>`;
+      ${saved?`<a class="btn btn-dark" href="account.html${s?"#"+encodeURIComponent(orderId):"?track="+encodeURIComponent(orderId)}">Track order</a>`:""}
+      ${saved&&!s?`<a class="btn btn-ghost" href="account.html?signup=1">Create an account</a>`:""}
+      <button class="ok-link" id="closeDone" type="button">Back to menu</button>
+    </div>`;
   $("#done").classList.add("on");
 }
 
@@ -910,9 +952,9 @@ function renderMenu(){
   const match = it => !q || (it.name+" "+it.desc+" "+catOf(it).label).toLowerCase().includes(q);
   let html="";
   CATS.forEach(c=>{ const list=ITEMS.filter(i=>i.cat===c.id && match(i)); if(!list.length) return;
-    html += `<div class="cat-h" id="sec-${c.id}"><h2>${c.icon} ${pd.esc(c.label)} <span>(${list.length})</span></h2>${c.note?`<p>${pd.esc(c.note)}</p>`:""}</div>` + list.map(zItem).join(""); });
-  $("#mList").innerHTML = html || `<div class="nores"><i>🔍</i>No treats match “${pd.esc(mQuery)}”.<br>Try “brownie”, “pickle” or “cake”.</div>`;
-  $("#mChips").innerHTML = CATS.filter(c=>ITEMS.some(i=>i.cat===c.id&&match(i))).map(c=>`<button data-mcat="${c.id}">${c.icon} ${c.short||c.label}</button>`).join("");
+    html += `<div class="cat-h" id="sec-${c.id}"><h2>${pd.esc(c.label)} <span>(${list.length})</span></h2>${c.note?`<p>${pd.esc(c.note)}</p>`:""}</div>` + list.map(zItem).join(""); });
+  $("#mList").innerHTML = html || `<div class="nores"><i class="ei"><svg class="" aria-hidden="true"><use href="#i-search"/></svg></i>No treats match “${pd.esc(mQuery)}”.<br>Try “brownie”, “pickle” or “cake”.</div>`;
+  $("#mChips").innerHTML = CATS.filter(c=>ITEMS.some(i=>i.cat===c.id&&match(i))).map(c=>`<button data-mcat="${c.id}">${c.short||c.label}</button>`).join("");
   spy();
 }
 function renderControls(){
@@ -935,13 +977,13 @@ function renderHome(){
 function renderCart(){
   const keys=Object.keys(cart), body=$("#mCartBody");
   $("#mCartForm").style.display = keys.length?"":"none";
-  if(!keys.length){ body.innerHTML=`<div class="c-empty"><i>🧺</i><b>Your cart is empty</b><p>Cookies, brownies, bento cakes, pickles and podi are waiting for you.</p><button class="btn btn-dark" data-go="menu">Browse the menu</button></div>`; return; }
-  body.innerHTML = `<div class="c-card"><h3>🧁 Items</h3>` + keys.map(k=>{ const {it,vi}=parseKey(k); const v=it.variants[vi];
+  if(!keys.length){ body.innerHTML=`<div class="c-empty"><i class="ei"><svg class="" aria-hidden="true"><use href="#i-bag"/></svg></i><b>Your cart is empty</b><p>Cookies, brownies, bento cakes, pickles and podi are waiting for you.</p><button class="btn btn-dark" data-go="menu">Browse the menu</button></div>`; return; }
+  body.innerHTML = `<div class="c-card"><h3>Items</h3>` + keys.map(k=>{ const {it,vi}=parseKey(k); const v=it.variants[vi];
     return `<div class="c-line"><img src="${artOf(it)||"img/logo.jpg"}" alt=""><div class="n">${pd.esc(it.name)}<small>${pd.esc(v.v)}${v.p?" · "+pd.rupee(v.p):""}</small>${it.out?'<em class="oos">Out of stock · please remove</em>':""}</div>
       <div class="r"><div class="stp o"><button data-dec="${k}" aria-label="Remove one">−</button><span>${cart[k]}</span><button data-inc="${k}" aria-label="Add one more">+</button></div>
       <div class="lt">${v.p?pd.rupee(v.p*cart[k]):"Quote"}</div></div></div>`; }).join("") + `<button class="c-more" data-go="menu">＋ Add more items</button></div>`;
   const sub=subtotal(), q=hasQuote();
-  $("#mBill").innerHTML = `<h3>🧾 Bill details</h3><div><span>Item total</span><b>${pd.rupee(sub)}${q?" + quote":""}</b></div>
+  $("#mBill").innerHTML = `<h3>Bill details</h3><div><span>Item total</span><b>${pd.rupee(sub)}${q?" + quote":""}</b></div>
     <div class="mut"><span>Delivery fee</span><b>If applicable, added by Preksha</b></div>
     <div class="tot"><span>To pay</span><b>${pd.rupee(sub)}${q?" + quote":""}</b></div>`;
 }
@@ -971,7 +1013,7 @@ function drawVariant(){
 }
 function openJump(){
   const cur=($("#mChips button.on")||{}).dataset||{};
-  openSheet(`<div class="sh-t" style="margin-top:0">Jump to</div><div class="jump">${CATS.filter(c=>$("#sec-"+c.id)).map(c=>`<button data-jump="${c.id}" class="${cur.mcat===c.id?"on":""}">${c.icon} ${pd.esc(c.label)}<span>${ITEMS.filter(i=>i.cat===c.id).length}</span></button>`).join("")}</div>`);
+  openSheet(`<div class="sh-t" style="margin-top:0">Jump to</div><div class="jump">${CATS.filter(c=>$("#sec-"+c.id)).map(c=>`<button data-jump="${c.id}" class="${cur.mcat===c.id?"on":""}">${pd.esc(c.label)}<span>${ITEMS.filter(i=>i.cat===c.id).length}</span></button>`).join("")}</div>`);
 }
 function scrollToCat(id){
   const el=$("#sec-"+id); if(!el) return;
@@ -1039,11 +1081,11 @@ document.addEventListener("click", e=>{
   if(t.dataset.gocat){ if(mQuery){ mQuery=""; $("#mSearch").value=""; $("#mClear").hidden=true; renderMenu(); } go("menu"); setTimeout(()=>scrollToCat(t.dataset.gocat),60); return; }
   if(t.dataset.go){ go(t.dataset.go); if(t.dataset.focus) setTimeout(()=>$("#mSearch").focus(),80); return; }
   if(t.id==="mClear"){ e.preventDefault(); mQuery=""; $("#mSearch").value=""; t.hidden=true; renderMenu(); $("#mSearch").focus(); return; }
-  if(t.dataset.wa){ e.preventDefault(); waOpen(t.dataset.wa==="custom" ? "Hi Preksha's Delicacies! 👋 I'd like to ask about a custom cake.\n\nOccasion:\nTheme / colours:\nFlavour:\nDate needed:\n\n(Sent from your website)" : "Hi Preksha's Delicacies! 👋 I found you on your website and would like to know more."); return; }
+  if(t.dataset.wa){ e.preventDefault(); waOpen(t.dataset.wa==="custom" ? "Hi Preksha's Delicacies! I'd like to ask about a custom cake.\n\nOccasion:\nTheme / colours:\nFlavour:\nDate needed:\n\n(Sent from your website)" : "Hi Preksha's Delicacies! I found you on your website and would like to know more."); return; }
   if(t.dataset.checkout){ checkout(t.dataset.checkout, t); return; }
   if(t.id==="openBasket" || t.hasAttribute("data-open-basket")){ openDrawer(true); return; }
   if(t.id==="closeBasket"){ openDrawer(false); return; }
-  if(t.id==="closeDone"){ $("#done").classList.remove("on"); return; }
+  if(t.id==="closeDone"){ $("#done").classList.remove("on"); if(isMobile()) go("menu"); return; }
 });
 document.addEventListener("change", e=>{
   if(e.target.name==="shv"){ sh.vi=+e.target.value; drawVariant(); return; }

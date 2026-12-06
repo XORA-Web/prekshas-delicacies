@@ -25,6 +25,7 @@ a{color:inherit;text-decoration:none}
 .b-dark{background:var(--choc);color:#fff}.b-rose{background:var(--rose);color:#fff}.b-ghost{background:var(--cream2);color:var(--choc)}.b-line{border:2px solid var(--line);background:var(--paper)}
 .b-mint{background:var(--mint);color:#fff}.b-wa{background:var(--wa);color:#fff}.b-red{background:#fff0f3;color:var(--red);border:2px solid #f6c4d1}
 .spin{display:inline-block;width:14px;height:14px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}
+.spin.dark{width:30px;height:30px;border-color:rgba(59,32,22,.12);border-top-color:#c2456e}
 @keyframes sp{to{transform:rotate(360deg)}}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
 /* login */
@@ -45,7 +46,9 @@ aside{position:sticky;top:0;height:100vh;background:var(--choc);color:#fff;paddi
 .sb-brand img{width:42px;height:42px;border-radius:50%}
 .sb-brand b{font:800 16px var(--serif);display:block}.sb-brand small{font:700 10px var(--sans);letter-spacing:.14em;opacity:.6;text-transform:uppercase}
 .nav button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:14px;font:700 14px var(--sans);color:rgba(255,255,255,.7);transition:.2s}
-.nav button i{font-style:normal;font-size:18px}
+.nav button i{font-style:normal;display:grid}
+.ic{flex:none;vertical-align:-3px;display:inline-block}
+.empty i .ic{color:#c9b3a8}
 .nav button.on{background:rgba(255,255,255,.12);color:#fff}
 .nav button .n{margin-left:auto;background:var(--rose);color:#fff;border-radius:99px;padding:1px 8px;font:800 11px var(--sans)}
 .sb-foot{margin-top:auto;display:grid;gap:6px}
@@ -193,6 +196,8 @@ td.r,th.r{text-align:right}
 <script src="menu.js"></script>
 <script src="api.js"></script>
 <script>
+const SVP={dash:"M4 13h6V4H4zm10 7h6v-9h-6zM4 20h6v-4H4zm10-12h6V4h-6z",orders:"M4 7.5 12 3l8 4.5v9L12 21l-8-4.5zm0 0 8 4.5 8-4.5M12 12v9",menu:"M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6",customers:"M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm-6 9c.6-3.2 3-5 6-5s5.4 1.8 6 5m1-9a3 3 0 1 0-1.5-5.6M17 15c2.2.3 3.6 2 4 5",refresh:"M20 11a8 8 0 0 0-14.5-4.5L4 8m0-4v4h4m-4 5a8 8 0 0 0 14.5 4.5L20 16m0 4v-4h-4",key:"M14.5 13a5 5 0 1 0-4.6-3L3 17v4h4v-2h2v-2h2l1.5-1.5a5 5 0 0 0 2-2.5zM16 7.5h.01",globe:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.6 3.5 5.6 3.5 9s-1 6.4-3.5 9c-2.5-2.6-3.5-5.6-3.5-9s1-6.4 3.5-9z",logout:"M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10",phone:"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z",mail:"M4 6h16v12H4zm0 0 8 7 8-7",home:"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",scooter:"M6 19a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zm12 0a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8.5 16.5h7l2-7H14M3.5 12h6l2 4.5M14 5.5h2.5l1 4",note:"M4 20h4L19 9l-4-4L4 16zm9-13 4 4",chat:"M4 5h16v11H9l-5 4z",save:"M5 4h11l3 3v13H5zm3 0v5h7V4M8 20v-6h8v6",arrow:"M5 12h14m-5-5 5 5-5 5",bill:"M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3",inbox:"M4 13h4l2 3h4l2-3h4M5 5h14l1 8v6H4v-6z",search:"M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15zm5.5-2 5 5",alert:"M12 4 2.5 20h19zm0 6v4m0 3v.5",check:"m5 12.5 4.5 4.5L19 7",ban:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM5.6 5.6l12.8 12.8"};
+const ic=(k,sz)=>`<svg class="ic" width="${sz||16}" height="${sz||16}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${SVP[k]}"/></svg>`;
 const $=s=>document.querySelector(s), E=pd.esc, R=pd.rupee;
 const root=$("#root");
 let T=pd.get("pd_admin",null), ORD=[], STATUSES=["Placed","Confirmed","Preparing","Ready for pickup","Out for delivery","Delivered","Cancelled"], CUST=null;
@@ -222,11 +227,11 @@ function renderLogin(){
 /* ---------- shell ---------- */
 function counts(){ return {newO:ORD.filter(o=>o.status==="Placed").length}; }
 function shell(inner){
-  const c=counts(), nav=[["dash","📊","Dashboard"],["orders","📦","Orders"],["menu","🍰","Menu"],["customers","👥","Customers"]];
+  const c=counts(), nav=[["dash",ic("dash",19),"Dashboard"],["orders",ic("orders",19),"Orders"],["menu",ic("menu",19),"Menu"],["customers",ic("customers",19),"Customers"]];
   return `<div class="shell"><aside><div class="sb-brand"><img src="img/logo.jpg" alt=""><div><b>Preksha's</b><small>Admin</small></div></div>
     <div class="nav">${nav.map(([k,i,l])=>`<button class="${VIEW===k?"on":""}" data-view="${k}"><i>${i}</i>${l}${k==="orders"&&c.newO?`<span class="n">${c.newO}</span>`:""}</button>`).join("")}</div>
-    <div class="sb-foot"><button data-refresh>🔄 Refresh</button><button data-chpw>🔑 Change password</button><a href="index.html" target="_blank" rel="noopener"><button style="width:100%">🌐 View website</button></a><button data-logout>🚪 Log out</button></div></aside>
-    <main class="content"><div class="mtop"><div class="sb-brand"><img src="img/logo.jpg" alt=""><div><b>Preksha's</b><small>Admin</small></div></div><div class="ic"><button data-refresh aria-label="Refresh">🔄</button><button data-chpw aria-label="Change password">🔑</button><button data-logout aria-label="Log out">🚪</button></div></div>${inner}</main>
+    <div class="sb-foot"><button data-refresh>${ic("refresh")} Refresh</button><button data-chpw>${ic("key")} Change password</button><a href="index.html" target="_blank" rel="noopener"><button style="width:100%">${ic("globe")} View website</button></a><button data-logout>${ic("logout")} Log out</button></div></aside>
+    <main class="content"><div class="mtop"><div class="sb-brand"><img src="img/logo.jpg" alt=""><div><b>Preksha's</b><small>Admin</small></div></div><div class="ic"><button data-refresh aria-label="Refresh">${ic("refresh",18)}</button><button data-chpw aria-label="Change password">${ic("key",18)}</button><button data-logout aria-label="Log out">${ic("logout",18)}</button></div></div>${inner}</main>
     <nav class="tabbar">${nav.map(([k,i,l])=>`<button class="${VIEW===k?"on":""}" data-view="${k}"><i>${i}</i>${l}${k==="orders"&&c.newO?`<span class="n">${c.newO}</span>`:""}</button>`).join("")}</nav></div>`;
 }
 
@@ -254,7 +259,7 @@ function renderDash(){
   // upcoming
   const up=ORD.filter(o=>ACTIVE.includes(o.status)&&o.neededOn>=t).sort((a,b)=>a.neededOn.localeCompare(b.neededOn)).slice(0,6);
   const pick=live.filter(o=>o.mode==="Pickup").length, del=live.filter(o=>o.mode==="Delivery").length;
-  root.innerHTML=shell(`<div class="ph"><div><h1>Good ${new Date().getHours()<12?"morning":new Date().getHours()<17?"afternoon":"evening"}, Vidhya 👋</h1><p>${new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}</p></div><button class="btn b-rose" data-view="orders">📦 Open orders</button></div>
+  root.innerHTML=shell(`<div class="ph"><div><h1>Good ${new Date().getHours()<12?"morning":new Date().getHours()<17?"afternoon":"evening"}, Vidhya</h1><p>${new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}</p></div><button class="btn b-rose" data-view="orders">${ic("orders")} Open orders</button></div>
     <div class="kpis">
       <div class="kpi hl"><span>New · to confirm</span><b>${newO}</b><small>waiting for you</small></div>
       <div class="kpi"><span>Due today</span><b>${dueToday}</b><small>${active} active orders</small></div>
@@ -263,9 +268,9 @@ function renderDash(){
     <div class="panels"><div class="panel"><h3>Orders · last 14 days <small>avg order ${R(avg)}</small></h3><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Orders per day">${bars}</svg></div>
       <div class="panel"><h3>By status <small>${ORD.length} total</small></h3><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 140 140" width="130" height="130">${arcs||'<circle r="52" cx="70" cy="70" fill="none" stroke="#efe4dc" stroke-width="20"/>'}<text x="70" y="66" text-anchor="middle" font-size="22" font-weight="800" fill="#2b1a14">${ORD.length}</text><text x="70" y="84" text-anchor="middle" font-size="10" fill="#8a6f63">orders</text></svg>
         <div class="legend" style="flex:1;min-width:150px">${STATUSES.filter(s=>sc[s]).map(s=>`<div><i style="background:${COL[s]}"></i>${s}<b>${sc[s]}</b></div>`).join("")||'<div style="color:#8a6f63">No orders yet</div>'}</div></div></div></div>
-    <div class="panels"><div class="panel"><h3>Upcoming orders <small>next due first</small></h3><div class="up">${up.map(o=>`<button data-jump="${E(o.id)}"><span>${E(o.name)} · ${(q=>q+" item"+(q===1?"":"s"))(o.items.reduce((a,x)=>a+x.qty,0))}<small>${E(o.id)} · ${E(pd.niceDate(o.neededOn))} · ${E(o.mode)}</small></span><span class="pill ${stC(o.status)}">${E(o.status)}</span></button>`).join("")||'<p style="color:#8a6f63;font:600 13px var(--sans)">Nothing upcoming 🎉</p>'}</div></div>
+    <div class="panels"><div class="panel"><h3>Upcoming orders <small>next due first</small></h3><div class="up">${up.map(o=>`<button data-jump="${E(o.id)}"><span>${E(o.name)} · ${(q=>q+" item"+(q===1?"":"s"))(o.items.reduce((a,x)=>a+x.qty,0))}<small>${E(o.id)} · ${E(pd.niceDate(o.neededOn))} · ${E(o.mode)}</small></span><span class="pill ${stC(o.status)}">${E(o.status)}</span></button>`).join("")||'<p style="color:#8a6f63;font:600 13px var(--sans)">Nothing upcoming</p>'}</div></div>
       <div class="panel"><h3>Top items <small>by quantity</small></h3><div class="hbar">${top.map(([n,q])=>`<div><div class="t"><span>${E(n)}</span><b>${q}</b></div><div class="tr"><i style="width:${q/tm*100}%"></i></div></div>`).join("")||'<p style="color:#8a6f63;font:600 13px var(--sans)">No items yet</p>'}</div>
-        <h3 style="margin-top:18px">Pickup vs delivery</h3><div class="hbar"><div><div class="t"><span>🏡 Pickup</span><b>${pick}</b></div><div class="tr"><i style="width:${(pick/Math.max(1,pick+del))*100}%"></i></div></div><div><div class="t"><span>🛵 Delivery</span><b>${del}</b></div><div class="tr"><i style="width:${(del/Math.max(1,pick+del))*100}%;background:linear-gradient(90deg,#2fa58f,#5cc6b3)"></i></div></div></div></div></div>`);
+        <h3 style="margin-top:18px">Pickup vs delivery</h3><div class="hbar"><div><div class="t"><span>${ic("home")} Pickup</span><b>${pick}</b></div><div class="tr"><i style="width:${(pick/Math.max(1,pick+del))*100}%"></i></div></div><div><div class="t"><span>${ic("scooter")} Delivery</span><b>${del}</b></div><div class="tr"><i style="width:${(del/Math.max(1,pick+del))*100}%;background:linear-gradient(90deg,#2fa58f,#5cc6b3)"></i></div></div></div></div></div>`);
 }
 
 /* ---------- orders ---------- */
@@ -287,23 +292,23 @@ function renderOrders(){
   const S1=[["active","Active"],["Placed","New"],["Confirmed","Confirmed"],["Preparing","Preparing"],["Ready for pickup","Ready"],["Out for delivery","Out for delivery"],["Delivered","Delivered"],["Cancelled","Cancelled"],["all","All"]];
   root.innerHTML=shell(`<div class="ph"><div><h1>Orders</h1><p>${list.length} shown · ${ORD.length} total</p></div></div>
     <div class="filters">
-      <div class="frow"><select class="in" id="fBasis" aria-label="Group by date"><option value="needed" ${F.basis==="needed"?"selected":""}>📅 By needed-on date</option><option value="placed" ${F.basis==="placed"?"selected":""}>🧾 By order date</option></select>
+      <div class="frow"><select class="in" id="fBasis" aria-label="Group by date"><option value="needed" ${F.basis==="needed"?"selected":""}>By needed-on date</option><option value="placed" ${F.basis==="placed"?"selected":""}>By order date</option></select>
         <input class="in search" id="fQ" placeholder="Search name, phone, order ID…" value="${E(F.q)}"></div>
       <div class="frow scroll">${R1.map(([k,l])=>`<button class="chip ${F.range===k?"on":""}" data-range="${k}">${l}</button>`).join("")}</div>
       ${F.range==="custom"?`<div class="frow"><label style="font:700 12px var(--sans)">From <input class="in" type="date" id="fFrom" value="${F.from}"></label><label style="font:700 12px var(--sans)">To <input class="in" type="date" id="fTo" value="${F.to}"></label></div>`:""}
       <div class="frow scroll">${S1.map(([k,l])=>`<button class="chip st ${F.status===k?"on":""}" data-st="${k}">${l}${k==="Placed"&&counts().newO?` (${counts().newO})`:""}</button>`).join("")}</div></div>
-    ${keys.length?keys.map(k=>`<div class="dgroup"><div class="dhead">${k===today()?"Today · ":k===addDays(today(),1)?"Tomorrow · ":""}${E(pd.niceDate(k))}<span>${groups[k].length} order${groups[k].length>1?"s":""}</span></div>${groups[k].map(orderCard).join("")}</div>`).join(""):`<div class="empty"><i>📭</i>No orders match these filters.</div>`}`);
+    ${keys.length?keys.map(k=>`<div class="dgroup"><div class="dhead">${k===today()?"Today · ":k===addDays(today(),1)?"Tomorrow · ":""}${E(pd.niceDate(k))}<span>${groups[k].length} order${groups[k].length>1?"s":""}</span></div>${groups[k].map(orderCard).join("")}</div>`).join(""):`<div class="empty"><i>${ic("inbox",40)}</i>No orders match these filters.</div>`}`);
 }
 function orderCard(o){
   const n=o.items.reduce((a,x)=>a+x.qty,0), open=OPEN.has(o.id);
   return `<div class="oc ${String(o.status).split(" ")[0]}" id="oc-${E(o.id)}"><button class="osum" data-toggle="${E(o.id)}" aria-expanded="${open}">
-    <span><b>${E(o.name)}</b><small>${E(o.id)} · ${o.mode==="Delivery"?"🛵 Delivery":"🏡 Pickup"}</small></span>
+    <span><b>${E(o.name)}</b><small>${E(o.id)} · ${o.mode==="Delivery"?"Delivery":"Pickup"}</small></span>
     <span class="mid"><small>${n} item${n>1?"s":""}: ${E(o.items.map(x=>x.qty+"× "+x.name).join(", ").slice(0,70))}${o.items.length>2?"…":""}</small><small>Needed ${E(pd.niceDate(o.neededOn))}</small></span>
     <span class="pill ${stC(o.status)}">${E(o.status)}</span><span class="amt">${R(o.total)}</span></button>${open?orderBody(o):""}</div>`;
 }
 function orderBody(o){
   const locked=o.status==="Cancelled", nx=NEXT[o.status], nxt=o.status==="Preparing"?(o.mode==="Delivery"?"Out for delivery":"Ready for pickup"):nx;
-  const waText=`Hi ${o.name}! 👋 Update on your Preksha's Delicacies order ${o.id}: *${o.status}*.\nTotal: ${R(o.total)}${o.deliveryFee?` (incl. delivery ${R(o.deliveryFee)})`:""}.\nTrack it here: ${location.origin}/account.html`;
+  const waText=`Hi ${o.name}! Update on your Preksha's Delicacies order ${o.id}: *${o.status}*.\nTotal: ${R(o.total)}${o.deliveryFee?` (incl. delivery ${R(o.deliveryFee)})`:""}.\nTrack it here: ${location.origin}/account.html`;
   return `<div class="obody" data-id="${E(o.id)}">
     <div><table><thead><tr><th>Item</th><th>Qty</th><th class="r">Rate ₹</th><th class="r">Amount</th></tr></thead><tbody>
       ${o.items.map((x,i)=>`<tr><td>${E(x.name)}<small>${E(x.variant||"")}</small></td><td><input class="in" type="number" min="1" data-qty="${i}" value="${x.qty}" ${locked?"disabled":""} aria-label="Quantity"></td><td class="r"><input class="in" type="number" min="0" data-price="${i}" value="${x.price}" ${locked?"disabled":""} aria-label="Rate"></td><td class="r" data-line="${i}">${R(x.price*x.qty)}</td></tr>`).join("")}</tbody></table>
@@ -311,14 +316,14 @@ function orderBody(o){
         <label>Delivery fee ${o.mode==="Delivery"?"":"<small style='color:#8a6f63'>(pickup)</small>"}<input class="in" type="number" min="0" data-fee value="${o.deliveryFee}" ${locked?"disabled":""}></label>
         <label>Discount<input class="in" type="number" min="0" data-disc value="${o.discount}" ${locked?"disabled":""}></label>
         <div class="grand"><span>Total</span><span data-total>${R(o.total)}</span></div></div></div>
-    <div class="ctrl"><div class="cust"><span class="lbl">Customer</span><b>${E(o.name)}</b><span>📞 ${E(o.phone)}${o.email?`<br>✉️ ${E(o.email)}`:"<br><small style='color:#8a6f63'>Guest order</small>"}</span>
-        <span>${o.mode==="Delivery"?"🛵 "+E(o.address||"No address"):"🏡 Pickup"}</span>${o.notes?`<span>📝 ${E(o.notes)}</span>`:""}
-        <div class="acts"><a class="btn b-mint" href="tel:+91${E(o.phone)}">📞 Call</a><a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/91${E(o.phone)}?text=${encodeURIComponent(waText)}">💬 Send update</a></div></div>
+    <div class="ctrl"><div class="cust"><span class="lbl">Customer</span><b>${E(o.name)}</b><span>${ic("phone")} ${E(o.phone)}${o.email?`<br>${ic("mail")} ${E(o.email)}`:"<br><small style='color:#8a6f63'>Guest order</small>"}</span>
+        <span>${o.mode==="Delivery"?ic("scooter")+" "+E(o.address||"No address"):ic("home")+" Pickup"}</span>${o.notes?`<span>${ic("note")} ${E(o.notes)}</span>`:""}
+        <div class="acts"><a class="btn b-mint" href="tel:+91${E(o.phone)}">${ic("phone")} Call</a><a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/91${E(o.phone)}?text=${encodeURIComponent(waText)}">${ic("chat")} Send update</a></div></div>
       <label class="f" style="gap:6px"><span style="font:800 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Status</span><select class="in" data-status ${locked?"disabled":""}>${STATUSES.map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select></label>
       <label class="f" style="gap:6px"><span style="font:800 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Needed on</span><input class="in" type="date" data-needed value="${E(o.neededOn)}" ${locked?"disabled":""}></label>
       <label class="f" style="gap:6px"><span style="font:800 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Private note</span><textarea class="in" rows="2" data-note placeholder="Only you can see this">${E(o.adminNote||"")}</textarea></label>
-      <div class="row">${!locked?`<button class="btn b-dark" data-save="${E(o.id)}">💾 Save</button>`:""}${nxt&&!locked?`<button class="btn b-rose" data-next="${E(o.id)}" data-to="${E(nxt)}">➡ ${E(nxt)}</button>`:""}</div>
-      <div class="row"><button class="btn b-line" data-invoice="${E(o.id)}">🧾 Print invoice</button>${!locked&&o.status!=="Delivered"?`<button class="btn b-red" data-cancelo="${E(o.id)}">Cancel order</button>`:""}</div>
+      <div class="row">${!locked?`<button class="btn b-dark" data-save="${E(o.id)}">Save</button>`:""}${nxt&&!locked?`<button class="btn b-rose" data-next="${E(o.id)}" data-to="${E(nxt)}">${ic("arrow")} ${E(nxt)}</button>`:""}</div>
+      <div class="row"><button class="btn b-line" data-invoice="${E(o.id)}">${ic("bill")} Print invoice</button>${!locked&&o.status!=="Delivered"?`<button class="btn b-red" data-cancelo="${E(o.id)}">Cancel order</button>`:""}</div>
       ${o.cancelReason?`<p style="font:700 12px var(--sans);color:var(--red)">Cancelled: ${E(o.cancelReason)}</p>`:""}
       ${o.history&&o.history.length?`<div class="hist">${o.history.slice().reverse().map(h=>`• ${E(pd.niceTime(h.at))}: ${h.from===h.to?E(h.note||"Updated"):E(h.to)}${h.from!==h.to&&h.note?" · "+E(h.note):""} (${E(h.by)})`).join("<br>")}</div>`:""}
     </div></div>`;
@@ -343,14 +348,14 @@ async function renderCustomers(){
   if(VIEW!=="customers") return;
   root.innerHTML=shell(`<div class="ph"><div><h1>Customers</h1><p>${CUST.length} account${CUST.length===1?"":"s"} · only you can reset passwords</p></div></div>
     ${CUST.length?`<div class="tbl"><table><thead><tr><th>Name</th><th>Gmail</th><th>Mobile</th><th class="r">Orders</th><th class="r">Spent</th><th></th></tr></thead><tbody>
-    ${CUST.map(c=>`<tr><td><b>${E(c.name)}</b></td><td data-l="Gmail">${E(c.email)}</td><td data-l="Mobile">${E(c.phone||"—")}</td><td class="r" data-l="Orders">${c.orders}</td><td class="r" data-l="Spent">${R(c.spent)}</td><td class="r"><button class="btn b-ghost" data-reset="${E(c.email)}">🔑 Reset password</button></td></tr>`).join("")}</tbody></table></div>`
-    :`<div class="empty"><i>👥</i>No customer accounts yet.</div>`}`);
+    ${CUST.map(c=>`<tr><td><b>${E(c.name)}</b></td><td data-l="Gmail">${E(c.email)}</td><td data-l="Mobile">${E(c.phone||"—")}</td><td class="r" data-l="Orders">${c.orders}</td><td class="r" data-l="Spent">${R(c.spent)}</td><td class="r"><button class="btn b-ghost" data-reset="${E(c.email)}">${ic("key")} Reset password</button></td></tr>`).join("")}</tbody></table></div>`
+    :`<div class="empty"><i>${ic("customers",40)}</i>No customer accounts yet.</div>`}`);
 }
 
 /* ---------- menu: prices & stock ---------- */
 function menuItem(it){
   return `<div class="mi${it.out?" off":""}" id="mi-${it.id}"><div class="mi-top"><div class="mi-n"><b>${E(it.name)}</b><small>${E(PD_CATS.find(c=>c.id===it.cat).label)}</small></div>
-    <button class="stk ${it.out?"out":"in"}" data-stock="${it.id}" aria-label="${it.out?"Mark in stock":"Mark out of stock"}">${it.out?"⛔ Out of stock":"✅ In stock"}</button></div>
+    <button class="stk ${it.out?"out":"in"}" data-stock="${it.id}" aria-label="${it.out?"Mark in stock":"Mark out of stock"}">${it.out?ic("ban")+" Out of stock":ic("check")+" In stock"}</button></div>
     <div class="mp">${it.variants.map((v,i)=>`<label>${E(v.v)}<span class="rs">₹<input class="in" type="number" inputmode="numeric" min="0" max="100000" step="1" data-mp="${it.id}" data-vi="${i}" value="${v.p}"></span></label>`).join("")}
     <button class="btn b-dark" data-msave="${it.id}">Save price</button></div>
     ${it.variants.some(v=>!v.p)?'<p class="mi-h">₹0 shows as “Price on WhatsApp”.</p>':""}</div>`;
@@ -363,7 +368,7 @@ async function renderMenuAdmin(){
   const list=c=>PD_ITEMS.filter(i=>i.cat===c.id&&(!q||i.name.toLowerCase().includes(q)));
   root.innerHTML=shell(`<div class="ph"><div><h1>Menu</h1><p>${PD_ITEMS.length} items · ${outN?`<b style="color:#c0392b">${outN} out of stock</b>`:"all in stock"} · changes show on the website straight away</p></div></div>
     <div class="filters"><div class="frow"><input class="in search" id="mQ" placeholder="Search items…" value="${E(MQ)}"></div></div>
-    ${PD_CATS.map(c=>{ const l=list(c); return l.length?`<div class="dgroup"><div class="dhead">${c.icon} ${E(c.label)}<span>${l.length} item${l.length>1?"s":""}</span></div><div class="mgrid">${l.map(menuItem).join("")}</div></div>`:""; }).join("")||`<div class="empty"><i>🔍</i>No items match.</div>`}`);
+    ${PD_CATS.map(c=>{ const l=list(c); return l.length?`<div class="dgroup"><div class="dhead">${c.icon} ${E(c.label)}<span>${l.length} item${l.length>1?"s":""}</span></div><div class="mgrid">${l.map(menuItem).join("")}</div></div>`:""; }).join("")||`<div class="empty"><i>${ic("search",40)}</i>No items match.</div>`}`);
 }
 async function menuSet(d,b){ const r=await api("adminMenuSet",d,b); MENU=r.menu||{}; PD_APPLY_MENU(MENU); }
 
@@ -382,14 +387,14 @@ function printInvoice(o){
     .tot{margin-left:auto;width:280px;margin-top:12px}.tot div{display:flex;justify-content:space-between;padding:5px 0}.tot .g{border-top:2px solid #2b1a14;font-size:17px;font-weight:bold;margin-top:4px;padding-top:8px}
     .note{margin-top:18px;color:#6b3a26}.foot{margin-top:30px;text-align:center;color:#8a6f63;font-size:11px;border-top:1px dashed #efe4dc;padding-top:12px}
     .foot b{color:#2b1a14}.gst{margin:8px 0 0;text-align:right;font-size:11px;color:#8a6f63;font-style:italic}</style></head><body>
-    <div class="top"><div class="b"><img src="${location.origin}/img/logo.jpg"><div><h1>Preksha's Delicacies</h1><p>Homemade bakes · Andhra pickles &amp; podi</p><p>Chittoor ↔ Poonamalle · FSSAI Lic. No. 22426478000503</p><p>📞 +91 79896 43782 · Instagram @prekshas_delicacies</p></div></div>
+    <div class="top"><div class="b"><img src="${location.origin}/img/logo.jpg"><div><h1>Preksha's Delicacies</h1><p>Homemade bakes · Andhra pickles &amp; podi</p><p>Chittoor ↔ Poonamalle · FSSAI Lic. No. 22426478000503</p><p>Ph: +91 79896 43782 · Instagram @prekshas_delicacies</p></div></div>
       <div class="inv"><h2>INVOICE</h2><p><b>No:</b> INV-${E(o.id)}</p><p><b>Date:</b> ${new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}</p><p><b>Order date:</b> ${E(pd.niceDate(day(o.createdAt)))}</p></div></div>
-    <div class="two"><div><h4>Bill to</h4><b>${E(o.name)}</b><br>📞 ${E(o.phone)}${o.email?"<br>"+E(o.email):""}${o.mode==="Delivery"?"<br>"+E(o.address||""):""}</div>
-      <div><h4>Order</h4>${o.mode==="Delivery"?"🛵 Delivery":"🏡 Pickup"} on <b>${E(pd.niceDate(o.neededOn))}</b><br>Status: ${E(o.status)}</div></div>
+    <div class="two"><div><h4>Bill to</h4><b>${E(o.name)}</b><br>Ph: ${E(o.phone)}${o.email?"<br>"+E(o.email):""}${o.mode==="Delivery"?"<br>"+E(o.address||""):""}</div>
+      <div><h4>Order</h4>${o.mode==="Delivery"?"Delivery":"Pickup"} on <b>${E(pd.niceDate(o.neededOn))}</b><br>Status: ${E(o.status)}</div></div>
     <table><thead><tr><th>#</th><th>Item</th><th class="c">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="tot"><div><span>Items total</span><span>${R(o.subtotal)}</span></div><div><span>Delivery fee</span><span>${R(o.deliveryFee)}</span></div>${o.discount?`<div><span>Discount</span><span>− ${R(o.discount)}</span></div>`:""}<div class="g"><span>Total</span><span>${R(o.total)}</span></div><p class="gst">Not registered under GST · No GST charged</p></div>
     ${o.notes?`<p class="note"><b>Notes:</b> ${E(o.notes)}</p>`:""}
-    <div class="foot">Thank you for ordering from Preksha's Delicacies! 🧁<br>Powered by <b>XORA Web Studio</b> · Thoughtful design. Reliable performance.</div>
+    <div class="foot">Thank you for ordering from Preksha's Delicacies!<br>Powered by <b>XORA Web Studio</b> · Thoughtful design. Reliable performance.</div>
     <script>window.onload=function(){setTimeout(function(){window.focus();window.print();},300)}<\/script></body></html>`;
   const fr=$("#printFrame"); fr.srcdoc=html;
 }
@@ -398,33 +403,33 @@ function printInvoice(o){
 async function load(){ const r=await api("adminOrders"); ORD=r.orders; if(r.statuses) STATUSES=r.statuses; }
 async function render(){
   if(!T){ renderLogin(); return; }
-  if(!ORD.length&&!render._loaded){ root.innerHTML=`<div class="empty" style="padding-top:30vh"><i>⏳</i>Loading orders…</div>`; try{ await load(); render._loaded=true; }catch(e){ if(T){ root.innerHTML=`<div class="empty" style="padding-top:30vh"><i>⚠️</i>${E(e.message)}<br><br><button class="btn b-dark" onclick="render()">Try again</button></div>`; } return; } }
+  if(!ORD.length&&!render._loaded){ root.innerHTML=`<div class="empty" style="padding-top:30vh"><i><span class="spin dark"></span></i>Loading orders…</div>`; try{ await load(); render._loaded=true; }catch(e){ if(T){ root.innerHTML=`<div class="empty" style="padding-top:30vh"><i>${ic("alert",40)}</i>${E(e.message)}<br><br><button class="btn b-dark" onclick="render()">Try again</button></div>`; } return; } }
   if(VIEW==="dash") renderDash(); else if(VIEW==="orders") renderOrders(); else if(VIEW==="menu") renderMenuAdmin(); else renderCustomers();
 }
 document.addEventListener("click", async e=>{
   const t=e.target.closest("button,a"); if(!t) return;
   try{
     if(t.dataset.view){ VIEW=t.dataset.view; render(); scrollTo(0,0); return; }
-    if(t.hasAttribute("data-refresh")){ t.disabled=true; MENU=null; await load(); t.disabled=false; render(); toast("Updated ✅"); return; }
+    if(t.hasAttribute("data-refresh")){ t.disabled=true; MENU=null; await load(); t.disabled=false; render(); toast("Updated"); return; }
     if(t.hasAttribute("data-logout")){ pd.del("pd_admin"); T=null; ORD=[]; render._loaded=false; render(); return; }
-    if(t.dataset.stock){ const it=PD_ITEMS.find(x=>x.id===t.dataset.stock); const out=!it.out; await menuSet({id:it.id,out},t); document.getElementById("mi-"+it.id).outerHTML=menuItem(it); renderMenuAdmin(); toast(out?`${it.name} marked out of stock ⛔`:`${it.name} is back in stock ✅`); return; }
+    if(t.dataset.stock){ const it=PD_ITEMS.find(x=>x.id===t.dataset.stock); const out=!it.out; await menuSet({id:it.id,out},t); document.getElementById("mi-"+it.id).outerHTML=menuItem(it); renderMenuAdmin(); toast(out?`${it.name} marked out of stock`:`${it.name} is back in stock`); return; }
     if(t.dataset.msave){ const id=t.dataset.msave, it=PD_ITEMS.find(x=>x.id===id), prices={};
       for(const inp of document.querySelectorAll(`[data-mp="${CSS.escape(id)}"]`)){ const n=Number(inp.value); if(inp.value===""||!(n>=0&&n<=100000)||Math.round(n)!==n){ inp.focus(); throw new Error("Enter a whole number price (₹0 to ₹1,00,000)"); } prices[it.variants[+inp.dataset.vi].v]=n; }
-      await menuSet({id,prices},t); renderMenuAdmin(); toast(`${it.name} price saved ✅`); return; }
+      await menuSet({id,prices},t); renderMenuAdmin(); toast(`${it.name} price saved`); return; }
     if(t.dataset.range){ F.range=t.dataset.range; renderOrders(); return; }
     if(t.dataset.st){ F.status=t.dataset.st; renderOrders(); return; }
     if(t.dataset.toggle){ const id=t.dataset.toggle; OPEN.has(id)?OPEN.delete(id):OPEN.add(id); const o=ORD.find(x=>x.id===id); document.getElementById("oc-"+id).outerHTML=orderCard(o); return; }
     if(t.dataset.jump){ VIEW="orders"; F={...F, range:"all", status:"all", q:t.dataset.jump}; OPEN.add(t.dataset.jump); render(); return; }
-    if(t.dataset.save){ const r=await api("adminUpdate",collect(t.dataset.save),t); replaceOrder(r.order); renderOrders(); toast("Saved ✅"); return; }
-    if(t.dataset.next){ const d=collect(t.dataset.next); d.status=t.dataset.to; const r=await api("adminUpdate",d,t); replaceOrder(r.order); renderOrders(); toast(`Marked ${t.dataset.to} ✅`); return; }
+    if(t.dataset.save){ const r=await api("adminUpdate",collect(t.dataset.save),t); replaceOrder(r.order); renderOrders(); toast("Saved"); return; }
+    if(t.dataset.next){ const d=collect(t.dataset.next); d.status=t.dataset.to; const r=await api("adminUpdate",d,t); replaceOrder(r.order); renderOrders(); toast(`Marked ${t.dataset.to}`); return; }
     if(t.dataset.invoice){ const id=t.dataset.invoice; const o=ORD.find(x=>x.id===id); const body=document.querySelector(`.obody[data-id="${CSS.escape(id)}"]`);
-      if(body&&o.status!=="Cancelled"){ const d=collect(id); const changed=JSON.stringify(d.items)!==JSON.stringify(o.items)||d.deliveryFee!==o.deliveryFee||d.discount!==o.discount; if(changed){ const r=await api("adminUpdate",d,t); replaceOrder(r.order); toast("Saved ✅"); } }
+      if(body&&o.status!=="Cancelled"){ const d=collect(id); const changed=JSON.stringify(d.items)!==JSON.stringify(o.items)||d.deliveryFee!==o.deliveryFee||d.discount!==o.discount; if(changed){ const r=await api("adminUpdate",d,t); replaceOrder(r.order); toast("Saved"); } }
       printInvoice(ORD.find(x=>x.id===id)); return; }
     if(t.dataset.cancelo){ modal(`<h3>Cancel order ${E(t.dataset.cancelo)}?</h3><p>The customer will see it as cancelled.</p><form class="f" id="fCan" data-id="${E(t.dataset.cancelo)}" style="margin-top:12px"><label>Reason<select id="canR"><option>Customer requested</option><option>Not available on that date</option><option>No response from customer</option><option>Duplicate order</option><option>Other</option></select></label><div class="err"></div><button class="btn b-red" type="submit">Cancel order</button><button class="btn b-ghost" type="button" onclick="closeModal()">Keep order</button></form>`); return; }
     if(t.dataset.reset){ modal(`<h3>Reset password?</h3><p>${E(t.dataset.reset)} will be logged out and get a new temporary password to use.</p><div style="display:grid;gap:8px;margin-top:14px"><button class="btn b-dark" data-doreset="${E(t.dataset.reset)}">Create new password</button><button class="btn b-ghost" onclick="closeModal()">Cancel</button></div>`); return; }
     if(t.dataset.doreset){ const em=t.dataset.doreset; const r=await api("adminResetPassword",{email:em},t); const c=(CUST||[]).find(x=>x.email===em)||{};
-      const msg=`Hi ${c.name||""}! Your Preksha's Delicacies password has been reset.\nNew password: ${r.tempPassword}\nPlease log in at ${location.origin}/account.html and change it from 🔑 Password.`;
-      $("#sheet").innerHTML=`<h3>New password ✅</h3><p>Share it with the customer. It is shown only once.</p><div class="temp">${E(r.tempPassword)}</div><div style="display:grid;gap:8px">${c.phone?`<a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/91${E(c.phone)}?text=${encodeURIComponent(msg)}">💬 Send on WhatsApp</a>`:""}<button class="btn b-ghost" onclick="closeModal()">Done</button></div>`; return; }
+      const msg=`Hi ${c.name||""}! Your Preksha's Delicacies password has been reset.\nNew password: ${r.tempPassword}\nPlease log in at ${location.origin}/account.html and change it from Change password.`;
+      $("#sheet").innerHTML=`<h3>New password</h3><p>Share it with the customer. It is shown only once.</p><div class="temp">${E(r.tempPassword)}</div><div style="display:grid;gap:8px">${c.phone?`<a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/91${E(c.phone)}?text=${encodeURIComponent(msg)}">${ic("chat")} Send on WhatsApp</a>`:""}<button class="btn b-ghost" onclick="closeModal()">Done</button></div>`; return; }
     if(t.hasAttribute("data-chpw")){ modal(`<h3>Change admin password</h3><form class="f" id="fPw" style="margin-top:12px"><label>Current password<input type="password" id="pOld" autocomplete="current-password"></label><label>New password<input type="password" id="pNew" autocomplete="new-password" placeholder="At least 8 characters"></label><div class="err"></div><button class="btn b-dark" type="submit">Update</button><button class="btn b-ghost" type="button" onclick="closeModal()">Cancel</button></form>`); return; }
   } catch(err){ toast(err.message); }
 });
@@ -443,7 +448,7 @@ document.addEventListener("submit", async e=>{
   try{
     if(f.id==="fLogin"){ const r=await api("adminLogin",{user:$("#aUser").value.trim(),password:$("#aPass").value},btn); T={token:r.token,user:r.user}; pd.set("pd_admin",T); render(); }
     if(f.id==="fCan"){ const id=f.dataset.id; const d=collect(id); d.status="Cancelled"; d.reason=$("#canR").value; const r=await api("adminUpdate",d,btn); replaceOrder(r.order); closeModal(); renderOrders(); toast("Order cancelled"); }
-    if(f.id==="fPw"){ if($("#pNew").value.length<8) throw new Error("New password must be at least 8 characters"); await api("adminChangePassword",{oldPassword:$("#pOld").value,newPassword:$("#pNew").value},btn); closeModal(); toast("Password updated ✅"); }
+    if(f.id==="fPw"){ if($("#pNew").value.length<8) throw new Error("New password must be at least 8 characters"); await api("adminChangePassword",{oldPassword:$("#pOld").value,newPassword:$("#pNew").value},btn); closeModal(); toast("Password updated"); }
   } catch(x){ if(err) err.textContent=x.message; else toast(x.message); }
 });
 render();

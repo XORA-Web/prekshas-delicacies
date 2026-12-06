@@ -1,7 +1,7 @@
 /* Preksha's Delicacies service worker: makes the site installable and quick to open.
    Pages/scripts: network first (always fresh when online). Images: cache first.
    Never touches the order backend (Google) or the admin page. */
-const V = "pd-v5";
+const V = "pd-v6";
 const CORE = ["./", "index.html", "account.html", "menu.js", "art.js", "api.js", "app.js", "img/logo.jpg", "img/icon-192.png", "manifest.json"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
