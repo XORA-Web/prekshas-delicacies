@@ -1,5 +1,5 @@
 /* Tiny client for the Preksha's Delicacies order backend (Google Apps Script web app). */
-window.PD_API = "https://script.google.com/macros/s/AKfycbwrkvmP-5wN365LUc1cZWFz1hfrF6DVjmsPvluLvgA3x1V2ptvCh7B4JQ7wK3_OHk-_/exec";
+window.PD_API = "https://script.google.com/macros/s/AKfycbzfasjTN6B-gxDfoPAIrC6bFvsQvotgEjJS-4SwDOcJ6KFxvDGpIQm7n1pclJLv5Y0/exec";
 window.PD_WA = "917989643782";
 window.PD_TEL = "+917989643782";
 window.pd = {
