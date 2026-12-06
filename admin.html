@@ -347,7 +347,7 @@ function printInvoice(o){
     .tot{margin-left:auto;width:280px;margin-top:12px}.tot div{display:flex;justify-content:space-between;padding:5px 0}.tot .g{border-top:2px solid #2b1a14;font-size:17px;font-weight:bold;margin-top:4px;padding-top:8px}
     .note{margin-top:18px;color:#6b3a26}.foot{margin-top:30px;text-align:center;color:#8a6f63;font-size:11px;border-top:1px dashed #efe4dc;padding-top:12px}
     .foot b{color:#2b1a14}.gst{margin:8px 0 0;text-align:right;font-size:11px;color:#8a6f63;font-style:italic}</style></head><body>
-    <div class="top"><div class="b"><img src="${location.origin}/img/logo.jpg"><div><h1>Preksha's Delicacies</h1><p>Homemade bakes · Andhra pickles &amp; podi</p><p>Chittoor ↔ Poonamalle · FSSAI registered</p><p>📞 +91 79896 43782 · Instagram @prekshas_delicacies</p></div></div>
+    <div class="top"><div class="b"><img src="${location.origin}/img/logo.jpg"><div><h1>Preksha's Delicacies</h1><p>Homemade bakes · Andhra pickles &amp; podi</p><p>Chittoor ↔ Poonamalle · FSSAI Lic. No. 22426478000503</p><p>📞 +91 79896 43782 · Instagram @prekshas_delicacies</p></div></div>
       <div class="inv"><h2>INVOICE</h2><p><b>No:</b> INV-${E(o.id)}</p><p><b>Date:</b> ${new Date().toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}</p><p><b>Order date:</b> ${E(pd.niceDate(day(o.createdAt)))}</p></div></div>
     <div class="two"><div><h4>Bill to</h4><b>${E(o.name)}</b><br>📞 ${E(o.phone)}${o.email?"<br>"+E(o.email):""}${o.mode==="Delivery"?"<br>"+E(o.address||""):""}</div>
       <div><h4>Order</h4>${o.mode==="Delivery"?"🛵 Delivery":"🏡 Pickup"} on <b>${E(pd.niceDate(o.neededOn))}</b><br>Status: ${E(o.status)}</div></div>
