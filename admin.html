@@ -160,6 +160,12 @@ td.r,th.r{text-align:right}
   .tbl table,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
   .tbl thead{display:none}
   .tbl tr{background:var(--paper);border-radius:16px;box-shadow:var(--shadow);margin-bottom:10px;padding:10px 12px}
+  .tbl td{padding:5px 2px!important}
+  .tbl td[data-l]{display:flex;justify-content:space-between;gap:12px;text-align:right}
+  .tbl td[data-l]::before{content:attr(data-l);font:800 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left}
+  .tbl td:last-child{padding-top:10px!important}
+  .osum > span:first-child{grid-row:span 2}
+  .osum .amt{grid-column:2}
   .tbl td{border:0;padding:3px 0}
 }
 @media print{body *{visibility:hidden}}
@@ -242,7 +248,7 @@ function renderDash(){
     <div class="panels"><div class="panel"><h3>Orders · last 14 days <small>avg order ${R(avg)}</small></h3><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Orders per day">${bars}</svg></div>
       <div class="panel"><h3>By status <small>${ORD.length} total</small></h3><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><svg viewBox="0 0 140 140" width="130" height="130">${arcs||'<circle r="52" cx="70" cy="70" fill="none" stroke="#efe4dc" stroke-width="20"/>'}<text x="70" y="66" text-anchor="middle" font-size="22" font-weight="800" fill="#2b1a14">${ORD.length}</text><text x="70" y="84" text-anchor="middle" font-size="10" fill="#8a6f63">orders</text></svg>
         <div class="legend" style="flex:1;min-width:150px">${STATUSES.filter(s=>sc[s]).map(s=>`<div><i style="background:${COL[s]}"></i>${s}<b>${sc[s]}</b></div>`).join("")||'<div style="color:#8a6f63">No orders yet</div>'}</div></div></div></div>
-    <div class="panels"><div class="panel"><h3>Upcoming orders <small>next due first</small></h3><div class="up">${up.map(o=>`<button data-jump="${E(o.id)}"><span>${E(o.name)} · ${o.items.reduce((a,x)=>a+x.qty,0)} items<small>${E(o.id)} · ${E(pd.niceDate(o.neededOn))} · ${E(o.mode)}</small></span><span class="pill ${stC(o.status)}">${E(o.status)}</span></button>`).join("")||'<p style="color:#8a6f63;font:600 13px var(--sans)">Nothing upcoming 🎉</p>'}</div></div>
+    <div class="panels"><div class="panel"><h3>Upcoming orders <small>next due first</small></h3><div class="up">${up.map(o=>`<button data-jump="${E(o.id)}"><span>${E(o.name)} · ${(q=>q+" item"+(q===1?"":"s"))(o.items.reduce((a,x)=>a+x.qty,0))}<small>${E(o.id)} · ${E(pd.niceDate(o.neededOn))} · ${E(o.mode)}</small></span><span class="pill ${stC(o.status)}">${E(o.status)}</span></button>`).join("")||'<p style="color:#8a6f63;font:600 13px var(--sans)">Nothing upcoming 🎉</p>'}</div></div>
       <div class="panel"><h3>Top items <small>by quantity</small></h3><div class="hbar">${top.map(([n,q])=>`<div><div class="t"><span>${E(n)}</span><b>${q}</b></div><div class="tr"><i style="width:${q/tm*100}%"></i></div></div>`).join("")||'<p style="color:#8a6f63;font:600 13px var(--sans)">No items yet</p>'}</div>
         <h3 style="margin-top:18px">Pickup vs delivery</h3><div class="hbar"><div><div class="t"><span>🏡 Pickup</span><b>${pick}</b></div><div class="tr"><i style="width:${(pick/Math.max(1,pick+del))*100}%"></i></div></div><div><div class="t"><span>🛵 Delivery</span><b>${del}</b></div><div class="tr"><i style="width:${(del/Math.max(1,pick+del))*100}%;background:linear-gradient(90deg,#2fa58f,#5cc6b3)"></i></div></div></div></div></div>`);
 }
@@ -320,9 +326,9 @@ async function renderCustomers(){
   root.innerHTML=shell(`<div class="ph"><div><h1>Customers</h1><p>Accounts created on the website</p></div></div><div class="empty"><i>⏳</i>Loading…</div>`);
   try{ const r=await api("adminCustomers"); CUST=r.customers; } catch(e){ toast(e.message); CUST=[]; }
   if(VIEW!=="customers") return;
-  root.innerHTML=shell(`<div class="ph"><div><h1>Customers</h1><p>${CUST.length} accounts · only you can reset passwords</p></div></div>
+  root.innerHTML=shell(`<div class="ph"><div><h1>Customers</h1><p>${CUST.length} account${CUST.length===1?"":"s"} · only you can reset passwords</p></div></div>
     ${CUST.length?`<div class="tbl"><table><thead><tr><th>Name</th><th>Gmail</th><th>Mobile</th><th class="r">Orders</th><th class="r">Spent</th><th></th></tr></thead><tbody>
-    ${CUST.map(c=>`<tr><td><b>${E(c.name)}</b></td><td>${E(c.email)}</td><td>${E(c.phone||"—")}</td><td class="r">${c.orders}</td><td class="r">${R(c.spent)}</td><td class="r"><button class="btn b-ghost" data-reset="${E(c.email)}">🔑 Reset password</button></td></tr>`).join("")}</tbody></table></div>`
+    ${CUST.map(c=>`<tr><td><b>${E(c.name)}</b></td><td data-l="Gmail">${E(c.email)}</td><td data-l="Mobile">${E(c.phone||"—")}</td><td class="r" data-l="Orders">${c.orders}</td><td class="r" data-l="Spent">${R(c.spent)}</td><td class="r"><button class="btn b-ghost" data-reset="${E(c.email)}">🔑 Reset password</button></td></tr>`).join("")}</tbody></table></div>`
     :`<div class="empty"><i>👥</i>No customer accounts yet.</div>`}`);
 }
 
