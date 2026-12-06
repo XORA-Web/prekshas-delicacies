@@ -318,7 +318,7 @@ function orderBody(o){
       <label class="f" style="gap:6px"><span style="font:800 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Needed on</span><input class="in" type="date" data-needed value="${E(o.neededOn)}" ${locked?"disabled":""}></label>
       <label class="f" style="gap:6px"><span style="font:800 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Private note</span><textarea class="in" rows="2" data-note placeholder="Only you can see this">${E(o.adminNote||"")}</textarea></label>
       <div class="row">${!locked?`<button class="btn b-dark" data-save="${E(o.id)}">💾 Save</button>`:""}${nxt&&!locked?`<button class="btn b-rose" data-next="${E(o.id)}" data-to="${E(nxt)}">➡ ${E(nxt)}</button>`:""}</div>
-      <div class="row"><button class="btn b-line" data-invoice="${E(o.id)}">🧾 Print invoice</button>${!locked&&o.status!=="Delivered"?`<button class="btn b-red" data-cancelo="${E(o.id)}">✖ Cancel order</button>`:""}</div>
+      <div class="row"><button class="btn b-line" data-invoice="${E(o.id)}">🧾 Print invoice</button>${!locked&&o.status!=="Delivered"?`<button class="btn b-red" data-cancelo="${E(o.id)}">Cancel order</button>`:""}</div>
       ${o.cancelReason?`<p style="font:700 12px var(--sans);color:var(--red)">Cancelled: ${E(o.cancelReason)}</p>`:""}
       ${o.history&&o.history.length?`<div class="hist">${o.history.slice().reverse().map(h=>`• ${E(pd.niceTime(h.at))}: ${h.from===h.to?E(h.note||"Updated"):E(h.to)}${h.from!==h.to&&h.note?" · "+E(h.note):""} (${E(h.by)})`).join("<br>")}</div>`:""}
     </div></div>`;
@@ -447,6 +447,12 @@ document.addEventListener("submit", async e=>{
   } catch(x){ if(err) err.textContent=x.message; else toast(x.message); }
 });
 render();
+/* Auto-refresh orders every 60 s so new orders appear without tapping Refresh (paused while editing). */
+setInterval(async ()=>{
+  if(!T||document.hidden||!["dash","orders"].includes(VIEW)||OPEN.size||$("#modal.on")) return;
+  const a=document.activeElement; if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)) return;
+  try{ const before=JSON.stringify(ORD); await load(); if(JSON.stringify(ORD)!==before){ const y=scrollY; render(); scrollTo(0,y); } }catch(e){}
+}, 60000);
 </script>
 </body>
 </html>

@@ -114,7 +114,7 @@ h1 em{font-style:italic;color:var(--rose)}
 .h::after{content:"";position:absolute;left:8px;top:16px;bottom:0;width:1px;background:var(--cream2)}
 .h:last-child::after{display:none}
 .h small{display:block;color:var(--muted);font-weight:500}
-.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;background:rgba(43,26,20,.4);backdrop-filter:blur(3px);padding:14px;opacity:0;visibility:hidden;pointer-events:none;transition:.25s}
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:end center;background:rgba(43,26,20,.4);backdrop-filter:blur(3px);padding:14px;opacity:0;visibility:hidden;pointer-events:none;transition:.25s}
 .modal.on{opacity:1;visibility:visible;pointer-events:auto}
 .sheet{width:min(520px,100%);background:var(--paper);border-radius:26px;padding:22px;transform:translateY(30px);transition:.35s cubic-bezier(.2,.8,.2,1);max-height:90vh;overflow:auto}
 .modal.on .sheet{transform:none}
@@ -145,6 +145,29 @@ h1 em{font-style:italic;color:var(--rose)}
   .tabbar .cnt{position:absolute;top:0;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--rose);color:#fff;font:800 10.5px var(--sans);display:grid;place-items:center;border:2px solid #fff}
   .tabbar .cnt:empty{display:none}
 }
+
+/* bottom sheet (phones) + cancel flow */
+@media(max-width:699px){.modal{padding:0}.sheet{width:100%;border-radius:24px 24px 0 0;padding:10px 20px calc(18px + env(safe-area-inset-bottom));max-height:88vh}}
+.grab{width:42px;height:5px;border-radius:5px;background:#e9dfdb;margin:2px auto 16px}
+.xc-sum{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--cream);margin:14px 0 18px;font:600 13px var(--sans);color:var(--choc2)}
+.xc-sum b{display:block;font:800 15px var(--sans);color:var(--ink)}.xc-sum .r{text-align:right}
+.xc-q{font:800 15px var(--sans);color:var(--ink);margin-bottom:10px}
+.reasons{display:grid;border:1.5px solid #f0e4de;border-radius:16px;overflow:hidden;background:#fff}
+.reasons label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;font:600 14.5px var(--sans);color:var(--ink);border-top:1px solid #f3ebe7;cursor:pointer}
+.reasons label:first-child{border-top:0}
+.reasons input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:50%;border:2px solid #cdbdb6;flex:none;margin:0;display:grid;place-items:center;transition:.15s}
+.reasons input:checked{border-color:var(--red)}.reasons input:checked::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--red)}
+.xc-other{margin-top:12px}.xc-other textarea{width:100%;font:500 14.5px var(--sans);padding:12px 14px;border-radius:14px;border:2px solid var(--cream2);background:var(--cream);outline:none;resize:none;color:var(--ink)}.xc-other textarea:focus{border-color:var(--rose2)}
+.xc-acts{display:grid;gap:6px;margin-top:18px}
+.xc-acts .btn-danger{background:var(--red);color:#fff;border:0}.xc-acts .btn-danger:disabled{opacity:.4}
+.link-btn{background:none;border:0;padding:12px;font:800 14.5px var(--sans);color:var(--choc);cursor:pointer}
+.xc-banner{display:flex;gap:14px;align-items:flex-start;margin-top:18px;padding:16px;border-radius:18px;background:#fff1f3;border:1px solid #fbd5de}
+.xc-banner .xi{flex:none;width:44px;height:44px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.xc-banner .xi svg,.ord .ic svg{width:22px;height:22px}
+.xc-banner b{display:block;font:800 17px var(--serif);color:var(--ink)}
+.xc-banner small{display:block;font:600 12.5px var(--sans);color:var(--muted);margin-top:2px}
+.xc-banner p{margin:8px 0 0;font:600 13px/1.45 var(--sans);color:var(--choc2)}
+.ord .ic.cx{background:#ffe7ec}
 </style>
 </head>
 <body>
@@ -154,7 +177,7 @@ h1 em{font-style:italic;color:var(--rose)}
 </header>
 <main id="main" aria-live="polite"></main>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
-<div class="foot">Powered by <a href="https://www.codexnexus.online" target="_blank" rel="noopener"><b>X<i>O</i>RA Web Studio</b></a><em>Thoughtful design. Reliable performance.</em></div>
+<div class="foot">Powered by <a href="https://www.instagram.com/hey.xora/" target="_blank" rel="noopener"><b>X<i>O</i>RA Web Studio</b></a><em>Thoughtful design. Reliable performance.</em></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
@@ -176,7 +199,9 @@ const $ = s => document.querySelector(s);
 const E = pd.esc;
 const main = $("#main");
 const qs = new URLSearchParams(location.search);
-const EMO = {Placed:"🧾", Confirmed:"✅", Preparing:"👩‍🍳", "Ready for pickup":"🛍️", "Out for delivery":"🛵", Delivered:"🎉", Cancelled:"✖️"};
+const EMO = {Placed:"🧾", Confirmed:"✅", Preparing:"👩‍🍳", "Ready for pickup":"🛍️", "Out for delivery":"🛵", Delivered:"🎉"};
+const XSVG = c => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>`;
+const stIcon = s => s==="Cancelled" ? XSVG("#d63a5e") : (EMO[s]||"🧾");
 const stCls = s => "s-" + String(s||"").split(" ")[0];
 let S = loadSession(), ORDERS = [], TAB = "active", authTab = qs.get("signup") ? "signup" : (qs.get("track") ? "track" : "login"), pendingEmail = "";
 
@@ -247,7 +272,7 @@ function renderHome(){
 }
 function cardHTML(o,i){
   const n=o.items.reduce((a,x)=>a+x.qty,0);
-  return `<button class="ord" data-open="${E(o.id)}" style="animation-delay:${(i||0)*50}ms"><span class="ic">${EMO[o.status]||"🧾"}</span>
+  return `<button class="ord" data-open="${E(o.id)}" style="animation-delay:${(i||0)*50}ms"><span class="ic${o.status==="Cancelled"?" cx":""}">${stIcon(o.status)}</span>
     <span><b>${E(o.id)}</b><small>${n} item${n===1?"":"s"} · needed ${E(pd.niceDate(o.neededOn))}</small><span class="pill ${stCls(o.status)}">${E(o.status)}</span></span>
     <span class="amt">${pd.rupee(o.total)}</span></button>`;
 }
@@ -255,11 +280,11 @@ function detailHTML(o, readOnly){
   const idx=pd.stepIndex(o.status), cancelled=o.status==="Cancelled";
   const labels=["Placed","Confirmed","Preparing", o.mode==="Delivery"?"Out for delivery":"Ready for pickup","Delivered"], icons=["🧾","✅","👩‍🍳",o.mode==="Delivery"?"🛵":"🛍️","🎉"];
   const steps = labels.map((l,i)=>`<div class="st ${!cancelled&&i<idx?"done":""} ${!cancelled&&i===idx?"now":""}"><i>${!cancelled&&i<idx?"✓":icons[i]}</i>${l}</div>`).join("");
-  const feeTxt = o.deliveryFee>0 ? pd.rupee(o.deliveryFee) : (o.mode==="Delivery" && o.status==="Placed" ? "To be confirmed" : (o.mode==="Delivery"?"Free / not applicable":"Pickup"));
+  const feeTxt = cancelled ? "—" : o.deliveryFee>0 ? pd.rupee(o.deliveryFee) : (o.mode==="Delivery" && o.status==="Placed" ? "To be confirmed" : (o.mode==="Delivery"?"Free":"Not applicable"));
   const editable = !readOnly && o.status==="Placed";
   const helpable = !cancelled && o.status!=="Delivered";
-  return `<div class="card"><div class="d-head"><div><span class="lead">Order</span><div class="d-id">${E(o.id)}</div></div><span class="pill ${stCls(o.status)}" style="font-size:13px;padding:8px 14px">${EMO[o.status]||""} ${E(o.status)}</span></div>
-    ${cancelled ? `<div class="cancel-banner">This order was cancelled.${o.cancelReason?"<br><small>Reason: "+E(o.cancelReason)+"</small>":""}</div>` : `<div class="steps"><span class="bar" style="width:${Math.min(80, idx*20)}%"></span>${steps}</div>`}
+  return `<div class="card"><div class="d-head"><div><span class="lead">Order</span><div class="d-id">${E(o.id)}</div></div><span class="pill ${stCls(o.status)}" style="font-size:13px;padding:8px 14px">${E(o.status)}</span></div>
+    ${cancelled ? cancelBanner(o) : `<div class="steps"><span class="bar" style="width:${Math.min(80, idx*20)}%"></span>${steps}</div>`}
     <div class="grid2">
       <div class="box"><span>Needed on</span><b>${E(pd.niceDate(o.neededOn))}</b></div>
       <div class="box"><span>${o.mode==="Delivery"?"🛵 Delivery to":"🏡 Pickup"}</span><b>${o.mode==="Delivery"?E(o.address||"—"):"From Preksha's kitchen"}</b></div>
@@ -272,11 +297,17 @@ function detailHTML(o, readOnly){
       <div class="grand"><span>Total</span><span>${pd.rupee(o.total)}</span></div></div>
     ${editable ? `<div class="actions two"><button class="btn btn-dark" data-edit="${E(o.id)}">✏️ Edit delivery details</button><button class="btn btn-danger" data-cancel="${E(o.id)}">Cancel order</button></div>
       <p class="hint">You can change details or cancel until Preksha confirms your order.</p>` : ""}
-    ${helpable && !editable ? `<div class="help"><b>Need help with this order?</b><p>${readOnly&&o.status==="Placed"?"To change or cancel, please contact Preksha.":"Your order is confirmed, so changes are handled personally."}</p>
+    ${(helpable && !editable) || cancelled ? `<div class="help"><b>${cancelled?"Questions about this order?":"Need help with this order?"}</b><p>${cancelled?"Preksha is happy to help, or you can place a new order any time.":(readOnly&&o.status==="Placed"?"To change or cancel, please contact Preksha.":"Your order is confirmed, so changes are handled personally.")}</p>
       <div class="actions two" style="margin-top:0"><a class="btn btn-call" href="tel:${window.PD_TEL}">📞 Call Preksha</a><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${window.PD_WA}?text=${encodeURIComponent("Hi Preksha! I need help with my order "+o.id+".")}">💬 WhatsApp</a></div></div>` : ""}
     ${o.status==="Delivered" ? `<div class="actions"><button class="btn btn-rose" data-again="${E(o.id)}">🔁 Order again</button></div>` : ""}
     ${o.history&&o.history.length?`<div class="hist"><h4>Updates</h4>${o.history.slice().reverse().map(h=>`<div class="h">${E(h.to===h.from?(h.note||"Updated"):(h.to||""))}${h.to!==h.from&&h.note?` · ${E(h.note)}`:""}<small>${E(pd.niceTime(h.at))} · by ${E(h.by)}</small></div>`).join("")}</div>`:""}
   </div>`;
+}
+function cancelBanner(o){
+  const h=(o.history||[]).filter(x=>x.to==="Cancelled").pop()||{};
+  const who=h.by==="Preksha"?"Cancelled by Preksha's Delicacies":"Cancelled by you";
+  const when=pd.niceTime(h.at||o.statusUpdatedAt);
+  return `<div class="xc-banner"><span class="xi">${XSVG("#fff")}</span><div><b>Order cancelled</b><small>${who}${when?" · "+E(when):""}</small>${o.cancelReason?`<p>Reason: ${E(o.cancelReason)}</p>`:""}</div></div>`;
 }
 function renderDetail(id){
   const o=ORDERS.find(x=>x.id===id); if(!o) return renderHome();
@@ -313,13 +344,21 @@ document.addEventListener("click", async e=>{
       <label>Delivery address<textarea id="eAddr" rows="3" placeholder="House, street, area, landmark">${E(o.address||"")}</textarea></label>
       <div class="err" id="eErr"></div><button class="btn btn-dark" type="submit">Save changes</button>
       <button class="btn btn-ghost" type="button" onclick="closeModal()">Close</button></form>`); return; }
-  if(t.dataset.cancel){ modal(`<h3>Cancel this order?</h3><p class="lead">Order ${E(t.dataset.cancel)} will be cancelled. This can't be undone.</p><form class="form" id="fCancel" data-id="${E(t.dataset.cancel)}">
-      <label>Reason (optional)<select id="xReason"><option>Changed my plans</option><option>Ordered by mistake</option><option>Wrong date or items</option><option>Other</option></select></label>
-      <div class="err" id="xErr"></div><button class="btn btn-danger" type="submit">Yes, cancel order</button>
-      <button class="btn btn-ghost" type="button" onclick="closeModal()">Keep my order</button></form>`); return; }
+  if(t.dataset.cancel){ const o=ORDERS.find(x=>x.id===t.dataset.cancel); const n=o.items.reduce((a,x)=>a+x.qty,0);
+    const R=["Changed my plans","Ordered by mistake","Wrong date or items","Want to change my order","Found another option","Other"];
+    modal(`<div class="grab"></div><h3>Cancel order?</h3><p class="lead">You can cancel until Preksha confirms your order.</p>
+      <div class="xc-sum"><div><b>${E(o.id)}</b>${n} item${n===1?"":"s"} · needed ${E(pd.niceDate(o.neededOn))}</div><div class="r"><b>${pd.rupee(o.total)}</b>${E(o.mode)}</div></div>
+      <form id="fCancel" data-id="${E(o.id)}" novalidate><div class="xc-q">Why are you cancelling?</div>
+      <div class="reasons" role="radiogroup">${R.map(x=>`<label><span>${x}</span><input type="radio" name="xr" value="${x}"></label>`).join("")}</div>
+      <div class="xc-other" id="xOther" hidden><textarea id="xNote" class="in" rows="2" maxlength="180" placeholder="Tell us a little more (optional)"></textarea></div>
+      <div class="err" id="xErr" role="alert"></div>
+      <div class="xc-acts"><button class="btn btn-danger" type="submit" disabled>Cancel order</button><button class="link-btn" type="button" onclick="closeModal()">Don't cancel</button></div></form>`); return; }
   if(t.dataset.again){ const o=ORDERS.find(x=>x.id===t.dataset.again); const cart=pd.get("pd_cart2",{}); const items=window.PD_ITEMS||[];
     o.items.forEach(x=>{ const it=items.find(i=>i.id===x.id); if(!it) return; const vi=Math.max(0,it.variants.findIndex(v=>v.v===x.variant)); const k=it.id+"|"+vi; cart[k]=(cart[k]||0)+x.qty; });
     pd.set("pd_cart2",cart); location.href="index.html"; return; }
+});
+document.addEventListener("change", e=>{
+  if(e.target.name==="xr"){ const f=e.target.form; f.querySelector('[type="submit"]').disabled=false; $("#xOther").hidden=e.target.value!=="Other"; if(e.target.value==="Other") $("#xNote").focus(); }
 });
 document.addEventListener("submit", async e=>{
   e.preventDefault(); const f=e.target, btn=f.querySelector('button[type="submit"]');
@@ -343,7 +382,9 @@ document.addEventListener("submit", async e=>{
       await api("changePassword",{token:S.token,oldPassword:$("#cOld").value,newPassword:$("#cNew").value},btn); $("#sheet").innerHTML=`<h3>Password updated ✅</h3><button class="btn btn-dark" onclick="closeModal()">Done</button>`; }
     if(f.id==="fEdit"){ const mode=$("#eMode").value, addr=$("#eAddr").value.trim(); if(mode==="Delivery"&&!addr) return $("#eErr").textContent="Please enter the delivery address.";
       const r=await api("updateAddress",{token:S.token,orderId:f.dataset.id,mode,address:addr},btn); ORDERS=ORDERS.map(o=>o.id===r.order.id?r.order:o); closeModal(); renderDetail(r.order.id); }
-    if(f.id==="fCancel"){ const r=await api("cancelOrder",{token:S.token,orderId:f.dataset.id,reason:$("#xReason").value},btn); ORDERS=ORDERS.map(o=>o.id===r.order.id?r.order:o); closeModal(); renderDetail(r.order.id); }
+    if(f.id==="fCancel"){ const ch=f.querySelector('[name="xr"]:checked'); if(!ch) return $("#xErr").textContent="Please choose a reason.";
+      const note=$("#xNote").value.trim(), reason=ch.value==="Other"?(note?"Other: "+note:"Other"):ch.value;
+      const r=await api("cancelOrder",{token:S.token,orderId:f.dataset.id,reason},btn); ORDERS=ORDERS.map(o=>o.id===r.order.id?r.order:o); closeModal(); renderDetail(r.order.id); }
   } catch(err){ const el=f.querySelector(".err"); if(el) el.textContent=err.message; }
 });
 window.addEventListener("hashchange",()=>{ if(S&&!location.hash) renderHome(); });
