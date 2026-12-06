@@ -498,6 +498,11 @@ body.v-cart.has-cart .paybar{display:flex}
 .inst div b{display:block;font:800 14px var(--sans);color:var(--ink)}
 .inst button{background:var(--rose);color:#fff;font:800 13px var(--sans);padding:10px 14px;border-radius:12px;flex:none}
 .inst .ix{background:none;color:#a3948e;padding:6px;font-size:16px}
+.soldout{display:inline-flex;align-items:center;justify-content:center;padding:7px 10px;border-radius:10px;background:#f3ecea;color:#9a7f75;font:800 11.5px var(--sans);white-space:nowrap}
+.z-media .soldout{margin-top:-19px;position:relative;z-index:2;min-width:100px;height:38px;border:1.5px solid #e6dcd8;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.06)}
+.card-s .soldout{padding:5px 8px;font-size:10.5px}
+.is-out img,.is-out .ph{filter:grayscale(1);opacity:.55}.is-out h3,.is-out .z-price,.is-out .price{opacity:.6}
+.oos{display:block;font:800 11px var(--sans);color:#c0392b;font-style:normal;margin-top:2px}
 </style>
 </head>
 <body>
@@ -711,6 +716,7 @@ body.v-cart.has-cart .paybar{display:flex}
 <script>
 const WA = window.PD_WA;
 const CATS = window.PD_CATS, ITEMS = window.PD_ITEMS;
+PD_APPLY_MENU(pd.get("pd_menu", {}));
 const SLIDES = ["custom","b-monster","p-mango","pd-pulihora"];
 const GALLERY = ["img/island-cake.jpg","img/carousel-cake.jpg","img/brownie-pops.jpg","img/cookies.jpg","img/red-velvet.jpg","img/avakaya.jpg","img/brownie-slab.jpg","img/biscoff-cheesecake.jpg"];
 
@@ -726,7 +732,7 @@ const selOf = id => sel[id]||0;
 const qtyKey = k => cart[k]||0;
 const totalQty = () => Object.values(cart).reduce((a,b)=>a+b,0);
 const priceTxt = v => v.p ? pd.rupee(v.p) : "Quote";
-const subtotal = () => Object.entries(cart).reduce((a,[k,q])=>{ const {it,vi}=parseKey(k); return a+(it.variants[vi].p||0)*q; },0);
+const subtotal = () => Object.entries(cart).reduce((a,[k,q])=>{ const {it,vi}=parseKey(k); return it.out?a:a+(it.variants[vi].p||0)*q; },0);
 const hasQuote = () => Object.keys(cart).some(k=>{ const {it,vi}=parseKey(k); return !it.variants[vi].p; });
 const catOf = it => CATS.find(c=>c.id===it.cat);
 const artOf = it => it.img || (window.PD_ART ? PD_ART(it) : "");
@@ -739,6 +745,7 @@ const session = () => store.get("pd_session", null);
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),1800); }
 function setQty(k, q, srcEl){
   const before = qtyKey(k);
+  if(q>before){ const x=parseKey(k).it; if(x&&x.out){ toast(`Sorry, ${x.name} is out of stock`); return; } }
   if(q<=0) delete cart[k]; else cart[k]=q;
   store.set("pd_cart2", cart);
   if(q>before && srcEl) fly(srcEl);
@@ -759,7 +766,7 @@ function qtyCtl(k, label){
   return q ? `<div class="qty"><button data-dec="${k}" aria-label="Remove one ${pd.esc(label)}">−</button><span>${q}</span><button data-inc="${k}" aria-label="Add one more ${pd.esc(label)}">+</button></div>`
            : `<button class="add" data-inc="${k}">+ Add</button>`;
 }
-function addCtl(it){ return qtyCtl(keyOf(it.id, selOf(it.id)), it.name); }
+function addCtl(it){ if(it.out) return `<span class="soldout">Out of stock</span>`; return qtyCtl(keyOf(it.id, selOf(it.id)), it.name); }
 function varSelect(it){
   if(it.variants.length<2) return `<span class="one-var">${pd.esc(it.variants[0].v)}</span>`;
   const vi=selOf(it.id);
@@ -784,7 +791,7 @@ function renderDGrid(animate){
   const c=CATS.find(x=>x.id===dCat);
   $("#dCatNote").textContent = c && c.note ? c.note : "";
   $("#dGrid").innerHTML = ITEMS.filter(i=>i.cat===dCat).map((it,k)=>`
-    <article class="prod" style="${animate?`animation-delay:${k*70}ms`:"animation:none"}">
+    <article class="prod${it.out?" is-out":""}" style="${animate?`animation-delay:${k*70}ms`:"animation:none"}">
       <div class="ph${tileCls(it)}">${tileInner(it)}${it.tag?`<span class="tag">${pd.esc(it.tag)}</span>`:""}</div>
       <div class="bd"><h3>${pd.esc(it.name)}</h3><p>${pd.esc(it.desc)}</p>${varSelect(it)}
         <div class="row">${priceTag(it)}${addCtl(it)}</div></div>
@@ -835,6 +842,8 @@ async function checkout(p, btn){
   if(!pd.normPhone(v.phone)){ err.textContent="Please add a valid 10-digit mobile number (it's required)."; $(`#${p}Phone`).focus(); return; }
   if(!v.date){ err.textContent="Please choose the date you need it."; $(`#${p}Date`).focus(); return; }
   if(v.mode==="Delivery" && !v.area){ err.textContent="Please add your delivery address."; $(`#${p}Area`).focus(); return; }
+  const gone=keys.map(k=>parseKey(k).it).filter(x=>x.out);
+  if(gone.length){ err.textContent=`Sorry, ${gone.map(x=>x.name).join(", ")} ${gone.length>1?"are":"is"} out of stock. Please remove ${gone.length>1?"them":"it"} from your cart.`; return; }
   err.textContent="";
   const items = keys.map(k=>{ const {it,vi}=parseKey(k); const x=it.variants[vi]; return {id:it.id, name:it.name, variant:x.v, price:x.p, qty:cart[k]}; });
   const win = window.open("", "_blank");                 // open now (inside the tap) so it isn't blocked
@@ -847,7 +856,9 @@ async function checkout(p, btn){
       const r=await pd.call("placeOrder",{token:s&&s.token, website:$(`#${p}Web`).value, order:{name:v.name, phone:v.phone, neededOn:v.date, mode:v.mode, address:v.mode==="Delivery"?v.area:"", notes:v.notes, items}});
       orderId=r.orderId; saved=true;
     }
-  } catch(e){ saved=false; }
+  } catch(e){
+    if(/out of stock/i.test(e.message||"")){ if(win) try{ win.close(); }catch(x){} btn.disabled=false; btn.innerHTML=old; err.textContent=e.message; loadMenu(); return; }
+    saved=false; }
   btn.disabled=false; btn.innerHTML=old;
   const lines = items.map(i=>`• ${i.qty} × ${i.name} (${i.variant})${i.price?" – "+pd.rupee(i.price*i.qty):" – quote"}`).join("\n");
   const sub=subtotal();
@@ -877,6 +888,7 @@ const itemQty = id => keysFor(id).reduce((a,k)=>a+cart[k],0);
 const fromPrice = it => { const ps=it.variants.map(v=>v.p).filter(Boolean); return ps.length?Math.min(...ps):0; };
 let curView = "home", mQuery = "";
 function mCtl(it){
+  if(it.out) return `<span class="soldout" data-ctl="${it.id}">Out of stock</span>`;
   const q=itemQty(it.id);
   return q ? `<div class="stp" data-ctl="${it.id}"><button data-sub="${it.id}" aria-label="Remove one ${pd.esc(it.name)}">−</button><span>${q}</span><button data-add="${it.id}" aria-label="Add one more ${pd.esc(it.name)}">+</button></div>`
            : `<button class="addb" data-ctl="${it.id}" data-add="${it.id}" aria-label="Add ${pd.esc(it.name)}">ADD<sup>+</sup></button>`;
@@ -888,7 +900,7 @@ function zPrice(it){
 }
 function zItem(it){
   const n=it.variants.length;
-  return `<article class="z-item" data-item="${it.id}">
+  return `<article class="z-item${it.out?" is-out":""}" data-item="${it.id}">
     <div class="z-info">${it.tag?`<span class="z-tag">★ ${pd.esc(it.tag)}</span>`:""}<h3>${pd.esc(it.name)}</h3>${zPrice(it)}<p class="z-desc">${pd.esc(it.desc)}</p>
       ${n>1?`<span class="z-opt">${n} options · ${it.variants.map(v=>pd.esc(v.v.replace(/ \(250 g\)/,""))).join(" / ")}</span>`:`<span class="z-opt">${pd.esc(it.variants[0].v)}</span>`}</div>
     <div class="z-media"><div class="z-img">${thumb(it)}</div>${mCtl(it)}${n>1?"<small>customisable</small>":""}</div></article>`;
@@ -906,11 +918,14 @@ function renderMenu(){
 function renderControls(){
   $$("[data-ctl]").forEach(el=>{ const it=byId[el.dataset.ctl]; if(!it) return; const card=el.closest(".card-s"); const t=document.createElement("div"); t.innerHTML=mCtl(it); el.replaceWith(t.firstElementChild); });
 }
-function renderHome(){
+function renderHomeLists(){
   $("#mCar").innerHTML = SLIDES.map(id=>{const it=byId[id]; return `<button class="banner" data-gocat="${it.cat}"><img src="${it.img}" alt="${pd.esc(it.name)}"><div class="cap"><small>${pd.esc(catOf(it).label)}</small><b>${pd.esc(it.name)}</b><span>${fromPrice(it)?"From "+pd.rupee(fromPrice(it)):"Get a quote"} →</span></div></button>`}).join("");
   $("#mDots").innerHTML = SLIDES.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("");
   $("#mCircles").innerHTML = CATS.map(c=>{ const it=ITEMS.find(i=>i.cat===c.id&&i.img)||ITEMS.find(i=>i.cat===c.id); return `<button data-gocat="${c.id}"><img src="${artOf(it)}" alt="">${pd.esc(c.short||c.label)}</button>`; }).join("");
-  $("#mPicks").innerHTML = PICKS.map(id=>{ const it=byId[id]; return `<div class="card-s"><div class="im">${thumb(it)}</div><div class="b"><b>${pd.esc(it.name)}</b><div class="pr">${fromPrice(it)?pd.rupee(fromPrice(it)):"Quote"}${mCtl(it)}</div></div></div>`; }).join("");
+  $("#mPicks").innerHTML = PICKS.map(id=>{ const it=byId[id]; return `<div class="card-s${it.out?" is-out":""}"><div class="im">${thumb(it)}</div><div class="b"><b>${pd.esc(it.name)}</b><div class="pr">${fromPrice(it)?pd.rupee(fromPrice(it)):"Quote"}${mCtl(it)}</div></div></div>`; }).join("");
+}
+function renderHome(){
+  renderHomeLists();
   $("#mGal").innerHTML = GALLERY.slice(0,6).map(g=>`<a href="https://www.instagram.com/prekshas_delicacies/" target="_blank" rel="noopener"><img src="${g}" alt="Bake from Preksha's Delicacies" loading="lazy"></a>`).join("");
   const car=$("#mCar"); let idx=0, user=false;
   car.addEventListener("scroll",()=>{ const w=car.firstElementChild.offsetWidth+12; idx=Math.round(car.scrollLeft/w); $$("#mDots i").forEach((d,i)=>d.classList.toggle("on",i===idx)); },{passive:true});
@@ -922,7 +937,7 @@ function renderCart(){
   $("#mCartForm").style.display = keys.length?"":"none";
   if(!keys.length){ body.innerHTML=`<div class="c-empty"><i>🧺</i><b>Your cart is empty</b><p>Cookies, brownies, bento cakes, pickles and podi are waiting for you.</p><button class="btn btn-dark" data-go="menu">Browse the menu</button></div>`; return; }
   body.innerHTML = `<div class="c-card"><h3>🧁 Items</h3>` + keys.map(k=>{ const {it,vi}=parseKey(k); const v=it.variants[vi];
-    return `<div class="c-line"><img src="${artOf(it)||"img/logo.jpg"}" alt=""><div class="n">${pd.esc(it.name)}<small>${pd.esc(v.v)}${v.p?" · "+pd.rupee(v.p):""}</small></div>
+    return `<div class="c-line"><img src="${artOf(it)||"img/logo.jpg"}" alt=""><div class="n">${pd.esc(it.name)}<small>${pd.esc(v.v)}${v.p?" · "+pd.rupee(v.p):""}</small>${it.out?'<em class="oos">Out of stock · please remove</em>':""}</div>
       <div class="r"><div class="stp o"><button data-dec="${k}" aria-label="Remove one">−</button><span>${cart[k]}</span><button data-inc="${k}" aria-label="Add one more">+</button></div>
       <div class="lt">${v.p?pd.rupee(v.p*cart[k]):"Quote"}</div></div></div>`; }).join("") + `<button class="c-more" data-go="menu">＋ Add more items</button></div>`;
   const sub=subtotal(), q=hasQuote();
@@ -984,6 +999,7 @@ function go(view, opts){
 }
 function addFlow(id, src){
   const it=byId[id];
+  if(it.out){ toast(`Sorry, ${it.name} is out of stock`); return; }
   if(it.variants.length>1){ openVariant(id); return; }
   const k=keyOf(id,0); setQty(k, qtyKey(k)+1, src);
 }
@@ -993,6 +1009,14 @@ function subFlow(id){
   toast("This item has more than one option. Change it in your cart."); go("cart");
 }
 
+async function loadMenu(){
+  try{
+    const r=await pd.call("menu"); const m=r.menu||{};
+    if(JSON.stringify(m)===JSON.stringify(pd.get("pd_menu",{}))) return;
+    pd.set("pd_menu",m); PD_APPLY_MENU(m);
+    renderMenu(); renderHomeLists(); renderAll();
+  }catch(e){}
+}
 function renderAll(){
   renderDGrid(false); renderLines($("#dLines")); $("#dCount").textContent=totalQty();
   renderControls(); updateBars(); if(curView==="cart") renderCart();
@@ -1059,7 +1083,7 @@ function initDesktopMotion(){
 document.querySelectorAll('#desk a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{ const id=a.getAttribute('href'); if(id.length<2) return; const el=document.querySelector(id); if(!el) return; e.preventDefault(); window.scrollTo({top:el.getBoundingClientRect().top+scrollY-(id==='#top'?0:90),behavior:'smooth'}); }));
 /* ---------- boot ---------- */
 $("#dForm").innerHTML=formHTML("d"); $("#mForm").innerHTML=formHTML("m");
-renderDTabs(); renderDGrid(true); renderHome(); renderMenu(); renderAll(); initDesktopMotion();
+renderDTabs(); renderDGrid(true); renderHome(); renderMenu(); renderAll(); initDesktopMotion(); loadMenu();
 { const h=location.hash.slice(1); if(["menu","cart"].includes(h)) go(h); else go("home"); }
 if(session()) PDApp.mount("#instHome");
 </script>

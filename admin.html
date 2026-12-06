@@ -140,7 +140,7 @@ td.r,th.r{text-align:right}
   .mtop{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:20;background:rgba(247,242,238,.9);backdrop-filter:blur(12px);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;margin:-12px -14px 10px}
   .mtop .sb-brand{padding:0}.mtop .sb-brand b{color:var(--choc)}.mtop .sb-brand small{color:var(--muted);opacity:1}
   .mtop .ic{display:flex;gap:6px}.mtop .ic button{width:40px;height:40px;border-radius:12px;background:var(--paper);box-shadow:var(--shadow);font-size:17px}
-  .tabbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;background:var(--choc);border-radius:22px;padding:7px;box-shadow:0 16px 40px rgba(43,26,20,.35)}
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;background:var(--choc);border-radius:22px;padding:7px;box-shadow:0 16px 40px rgba(43,26,20,.35)}
   .tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;border-radius:15px;color:rgba(255,255,255,.65);font:700 11px var(--sans);position:relative}
   .tabbar button i{font-style:normal;font-size:19px}
   .tabbar button.on{background:rgba(255,255,255,.12);color:#fff}
@@ -169,6 +169,19 @@ td.r,th.r{text-align:right}
   .tbl td{border:0;padding:3px 0}
 }
 @media print{body *{visibility:hidden}}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.mi{background:var(--paper);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;display:grid;gap:12px;border:2px solid transparent}
+.mi.off{border-color:#f5d0d0;background:#fffafa}
+.mi-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mi-n{flex:1;min-width:0}.mi-n b{display:block;font:800 15px var(--sans)}.mi-n small{color:var(--muted);font:600 12px var(--sans)}
+.mi .stk{flex:none;width:auto;max-width:none;margin:0;white-space:nowrap;padding:8px 12px;border-radius:99px;font:800 12px var(--sans);transition:.15s}
+.mi .stk.in{background:#e3f6f1;color:#1f7a68}.mi .stk.out{background:#fde3e3;color:#c0392b}
+.mp{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.mp label{display:grid;gap:4px;font:700 11.5px var(--sans);color:var(--choc2)}
+.mp .rs{display:flex;align-items:center;gap:4px;font:800 14px var(--sans)}
+.mp input{width:96px;padding:9px 10px}
+.mp .btn{padding:10px 14px}
+.mi-h{margin:0;font:600 11.5px var(--sans);color:var(--muted)}
 </style>
 </head>
 <body>
@@ -177,11 +190,13 @@ td.r,th.r{text-align:right}
 <div class="toast" id="toast"></div>
 <iframe id="printFrame" title="Invoice" style="position:fixed;width:0;height:0;border:0;right:0;bottom:0"></iframe>
 
+<script src="menu.js"></script>
 <script src="api.js"></script>
 <script>
 const $=s=>document.querySelector(s), E=pd.esc, R=pd.rupee;
 const root=$("#root");
 let T=pd.get("pd_admin",null), ORD=[], STATUSES=["Placed","Confirmed","Preparing","Ready for pickup","Out for delivery","Delivered","Cancelled"], CUST=null;
+let MENU=null, MQ="";
 let VIEW="dash", OPEN=new Set(), F={basis:"needed", range:"upcoming", from:"", to:"", status:"active", q:""};
 const ACTIVE=["Placed","Confirmed","Preparing","Ready for pickup","Out for delivery"];
 const NEXT={"Placed":"Confirmed","Confirmed":"Preparing","Preparing":null,"Ready for pickup":"Delivered","Out for delivery":"Delivered"};
@@ -207,7 +222,7 @@ function renderLogin(){
 /* ---------- shell ---------- */
 function counts(){ return {newO:ORD.filter(o=>o.status==="Placed").length}; }
 function shell(inner){
-  const c=counts(), nav=[["dash","📊","Dashboard"],["orders","📦","Orders"],["customers","👥","Customers"]];
+  const c=counts(), nav=[["dash","📊","Dashboard"],["orders","📦","Orders"],["menu","🍰","Menu"],["customers","👥","Customers"]];
   return `<div class="shell"><aside><div class="sb-brand"><img src="img/logo.jpg" alt=""><div><b>Preksha's</b><small>Admin</small></div></div>
     <div class="nav">${nav.map(([k,i,l])=>`<button class="${VIEW===k?"on":""}" data-view="${k}"><i>${i}</i>${l}${k==="orders"&&c.newO?`<span class="n">${c.newO}</span>`:""}</button>`).join("")}</div>
     <div class="sb-foot"><button data-refresh>🔄 Refresh</button><button data-chpw>🔑 Change password</button><a href="index.html" target="_blank" rel="noopener"><button style="width:100%">🌐 View website</button></a><button data-logout>🚪 Log out</button></div></aside>
@@ -332,6 +347,26 @@ async function renderCustomers(){
     :`<div class="empty"><i>👥</i>No customer accounts yet.</div>`}`);
 }
 
+/* ---------- menu: prices & stock ---------- */
+function menuItem(it){
+  return `<div class="mi${it.out?" off":""}" id="mi-${it.id}"><div class="mi-top"><div class="mi-n"><b>${E(it.name)}</b><small>${E(PD_CATS.find(c=>c.id===it.cat).label)}</small></div>
+    <button class="stk ${it.out?"out":"in"}" data-stock="${it.id}" aria-label="${it.out?"Mark in stock":"Mark out of stock"}">${it.out?"⛔ Out of stock":"✅ In stock"}</button></div>
+    <div class="mp">${it.variants.map((v,i)=>`<label>${E(v.v)}<span class="rs">₹<input class="in" type="number" inputmode="numeric" min="0" max="100000" step="1" data-mp="${it.id}" data-vi="${i}" value="${v.p}"></span></label>`).join("")}
+    <button class="btn b-dark" data-msave="${it.id}">Save price</button></div>
+    ${it.variants.some(v=>!v.p)?'<p class="mi-h">₹0 shows as “Price on WhatsApp”.</p>':""}</div>`;
+}
+async function renderMenuAdmin(){
+  if(!MENU){ root.innerHTML=shell(`<div class="ph"><div><h1>Menu</h1><p>Prices &amp; stock</p></div></div><div class="empty"><i>⏳</i>Loading…</div>`);
+    try{ const r=await api("menu"); MENU=r.menu||{}; } catch(e){ toast(e.message); MENU={}; }
+    PD_APPLY_MENU(MENU); if(VIEW!=="menu") return; }
+  const q=MQ.trim().toLowerCase(), outN=PD_ITEMS.filter(i=>i.out).length;
+  const list=c=>PD_ITEMS.filter(i=>i.cat===c.id&&(!q||i.name.toLowerCase().includes(q)));
+  root.innerHTML=shell(`<div class="ph"><div><h1>Menu</h1><p>${PD_ITEMS.length} items · ${outN?`<b style="color:#c0392b">${outN} out of stock</b>`:"all in stock"} · changes show on the website straight away</p></div></div>
+    <div class="filters"><div class="frow"><input class="in search" id="mQ" placeholder="Search items…" value="${E(MQ)}"></div></div>
+    ${PD_CATS.map(c=>{ const l=list(c); return l.length?`<div class="dgroup"><div class="dhead">${c.icon} ${E(c.label)}<span>${l.length} item${l.length>1?"s":""}</span></div><div class="mgrid">${l.map(menuItem).join("")}</div></div>`:""; }).join("")||`<div class="empty"><i>🔍</i>No items match.</div>`}`);
+}
+async function menuSet(d,b){ const r=await api("adminMenuSet",d,b); MENU=r.menu||{}; PD_APPLY_MENU(MENU); }
+
 /* ---------- invoice ---------- */
 function printInvoice(o){
   const rows=o.items.map((x,i)=>`<tr><td>${i+1}</td><td>${E(x.name)}<br><small>${E(x.variant||"")}</small></td><td class="c">${x.qty}</td><td class="r">${R(x.price)}</td><td class="r">${R(x.price*x.qty)}</td></tr>`).join("");
@@ -364,14 +399,18 @@ async function load(){ const r=await api("adminOrders"); ORD=r.orders; if(r.stat
 async function render(){
   if(!T){ renderLogin(); return; }
   if(!ORD.length&&!render._loaded){ root.innerHTML=`<div class="empty" style="padding-top:30vh"><i>⏳</i>Loading orders…</div>`; try{ await load(); render._loaded=true; }catch(e){ if(T){ root.innerHTML=`<div class="empty" style="padding-top:30vh"><i>⚠️</i>${E(e.message)}<br><br><button class="btn b-dark" onclick="render()">Try again</button></div>`; } return; } }
-  if(VIEW==="dash") renderDash(); else if(VIEW==="orders") renderOrders(); else renderCustomers();
+  if(VIEW==="dash") renderDash(); else if(VIEW==="orders") renderOrders(); else if(VIEW==="menu") renderMenuAdmin(); else renderCustomers();
 }
 document.addEventListener("click", async e=>{
   const t=e.target.closest("button,a"); if(!t) return;
   try{
     if(t.dataset.view){ VIEW=t.dataset.view; render(); scrollTo(0,0); return; }
-    if(t.hasAttribute("data-refresh")){ t.disabled=true; await load(); t.disabled=false; render(); toast("Updated ✅"); return; }
+    if(t.hasAttribute("data-refresh")){ t.disabled=true; MENU=null; await load(); t.disabled=false; render(); toast("Updated ✅"); return; }
     if(t.hasAttribute("data-logout")){ pd.del("pd_admin"); T=null; ORD=[]; render._loaded=false; render(); return; }
+    if(t.dataset.stock){ const it=PD_ITEMS.find(x=>x.id===t.dataset.stock); const out=!it.out; await menuSet({id:it.id,out},t); document.getElementById("mi-"+it.id).outerHTML=menuItem(it); renderMenuAdmin(); toast(out?`${it.name} marked out of stock ⛔`:`${it.name} is back in stock ✅`); return; }
+    if(t.dataset.msave){ const id=t.dataset.msave, it=PD_ITEMS.find(x=>x.id===id), prices={};
+      for(const inp of document.querySelectorAll(`[data-mp="${CSS.escape(id)}"]`)){ const n=Number(inp.value); if(inp.value===""||!(n>=0&&n<=100000)||Math.round(n)!==n){ inp.focus(); throw new Error("Enter a whole number price (₹0 to ₹1,00,000)"); } prices[it.variants[+inp.dataset.vi].v]=n; }
+      await menuSet({id,prices},t); renderMenuAdmin(); toast(`${it.name} price saved ✅`); return; }
     if(t.dataset.range){ F.range=t.dataset.range; renderOrders(); return; }
     if(t.dataset.st){ F.status=t.dataset.st; renderOrders(); return; }
     if(t.dataset.toggle){ const id=t.dataset.toggle; OPEN.has(id)?OPEN.delete(id):OPEN.add(id); const o=ORD.find(x=>x.id===id); document.getElementById("oc-"+id).outerHTML=orderCard(o); return; }
@@ -391,6 +430,7 @@ document.addEventListener("click", async e=>{
 });
 document.addEventListener("input", e=>{
   const b=e.target.closest(".obody"); if(b&&(e.target.matches("[data-qty],[data-price],[data-fee],[data-disc]"))) liveTotals(b);
+  if(e.target.id==="mQ"){ MQ=e.target.value; clearTimeout(window._m); window._m=setTimeout(()=>{ const pos=e.target.selectionStart; renderMenuAdmin(); const el=$("#mQ"); el.focus(); el.setSelectionRange(pos,pos); },250); }
   if(e.target.id==="fQ"){ F.q=e.target.value; clearTimeout(window._q); window._q=setTimeout(()=>{ const pos=e.target.selectionStart; renderOrders(); const el=$("#fQ"); el.focus(); el.setSelectionRange(pos,pos); },250); }
 });
 document.addEventListener("change", e=>{

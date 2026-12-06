@@ -46,3 +46,14 @@ window.PD_CATS = [
     {id: "custom", cat: "custom", name: "Custom Celebration Cakes", desc: "Birthday and party cakes designed around your theme. Share your idea and get a quote on WhatsApp.", img: "img/carousel-cake.jpg", emoji: "🎂", variants: [{v: "Quote on WhatsApp", p: 0}], tag: "Made to order"}
   ];
 })();
+
+/* Apply the admin's live changes (prices, out of stock) from the backend. Each item gets its own copy of its variants. */
+window.PD_APPLY_MENU = function (ov) {
+  ov = ov || {};
+  window.PD_ITEMS.forEach(function (it) {
+    if (!it._base) { it.variants = it.variants.map(function (v) { return {v: v.v, p: v.p}; }); it._base = it.variants.map(function (v) { return v.p; }); }
+    const o = ov[it.id] || {};
+    it.out = !!o.out;
+    it.variants.forEach(function (v, i) { const p = o.prices && o.prices[v.v]; v.p = typeof p === "number" ? p : it._base[i]; });
+  });
+};

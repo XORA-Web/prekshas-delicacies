@@ -40,7 +40,7 @@ pd.normPhone = p => { let d=String(p||"").replace(/\D/g,""); if(d.length===12&&d
   const A = {
     placeOrder(r, d) { const o = r.order; const phone = pd.normPhone(o.phone); if (!phone) throw new Error("Please enter a valid 10-digit mobile number");
       const s = r.token && d.sessions[r.token]; d.seq++; const id = "PD" + new Date().toISOString().slice(2,10).replace(/-/g,"") + "-" + String(d.seq).padStart(4,"0");
-      const items = o.items.map(i => ({...i})); const sub = items.reduce((a,i)=>a+i.price*i.qty,0);
+      const items = o.items.map(i => ({...i})); const out = items.find(i => (d.menu || {})[i.id] && d.menu[i.id].out); if (out) throw new Error(out.name + " is out of stock right now. Please remove it from your cart."); const sub = items.reduce((a,i)=>a+i.price*i.qty,0);
       const ord = {id, createdAt: new Date().toISOString(), email: s ? s.email : "", name: o.name, phone, mode: o.mode, address: o.address, neededOn: o.neededOn, notes: o.notes, items, subtotal: sub, deliveryFee: 0, discount: 0, total: sub, status: "Placed", adminNote: "", cancelReason: "", history: []};
       log(ord, "", "Placed", s ? "You" : "You", "Order placed on website (WhatsApp opened)"); d.orders.unshift(ord); return {orderId: id, subtotal: sub}; },
     trackOrder(r, d) { const o = d.orders.find(x => x.id === String(r.orderId).trim().toUpperCase()); if (!o || o.phone.slice(-4) !== String(r.phoneLast4)) throw new Error("Order not found"); return {order: o}; },
@@ -59,6 +59,8 @@ pd.normPhone = p => { let d=String(p||"").replace(/\D/g,""); if(d.length===12&&d
     changePassword(r, d) { const s = need(d, r.token, "customer"); const c = d.customers[s.email]; if (c.password !== r.oldPassword) throw new Error("Current password is wrong"); if (String(r.newPassword).length < 8) throw new Error("New password must be at least 8 characters"); c.password = r.newPassword; return {}; },
     adminCustomers(r, d) { need(d, r.token, "admin"); return {customers: Object.values(d.customers).map(c => { const mine = d.orders.filter(o => o.email === c.email); return {email: c.email, name: c.name, phone: c.phone, orders: mine.length, spent: mine.filter(o => o.status !== "Cancelled").reduce((a, o) => a + o.total, 0)}; })}; },
     adminResetPassword(r, d) { need(d, r.token, "admin"); const c = d.customers[String(r.email).toLowerCase()]; if (!c) throw new Error("Customer not found"); c.password = "Cake-" + (1000 + Math.floor(Math.random() * 9000)) + "-Mango"; Object.keys(d.sessions).forEach(t => { if (d.sessions[t].email === c.email) delete d.sessions[t]; }); return {tempPassword: c.password}; },
+    menu(r, d) { return {menu: d.menu || {}}; },
+    adminMenuSet(r, d) { need(d, r.token, "admin"); d.menu = d.menu || {}; const c = d.menu[r.id] || {}; if (r.out !== undefined) c.out = !!r.out; if (r.prices) c.prices = Object.assign(c.prices || {}, r.prices); d.menu[r.id] = c; return {menu: d.menu}; },
     adminOrders(r, d) { need(d, r.token, "admin"); return {orders: d.orders, statuses: STAT}; },
     adminUpdate(r, d) { need(d, r.token, "admin"); const o = d.orders.find(x => x.id === r.orderId); if (!o) throw new Error("Order not found");
       if (r.items) { o.items = r.items; o.subtotal = r.items.reduce((a,i)=>a+(+i.price||0)*(+i.qty||1),0); }
