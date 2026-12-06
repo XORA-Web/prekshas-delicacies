@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Orders · Preksha's Delicacies</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff6ef">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fff6ef;--cream2:#fdeee3;--paper:#fffdfb;--rose:#e8628c;--rose2:#f59ab5;--roseSoft:#fde3eb;--choc:#3b2016;--choc2:#6b3a26;--ink:#2b1a14;--muted:#8a6f63;--mint:#2fa58f;--mintSoft:#dcf5ef;--gold:#f2b84b;--wa:#25d366;--red:#d63a5e;
+--serif:'Fraunces',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--shadow:0 16px 40px rgba(59,32,22,.10)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);background:radial-gradient(70% 40% at 100% 0%,#fde3eb,transparent 70%),var(--cream);min-height:100vh;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;background:rgba(255,246,239,.85);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;box-shadow:0 4px 12px rgba(232,98,140,.3)}
+.brand b{font:800 18px var(--serif);white-space:nowrap}
+.brand small{display:block;font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.back{flex:none;padding:10px 16px;border-radius:99px;background:var(--paper);box-shadow:0 6px 16px rgba(59,32,22,.08);font:800 13px var(--sans)}
+main{max-width:760px;margin:0 auto;padding:10px 18px 60px}
+h1{font:800 clamp(30px,6vw,42px)/1.05 var(--serif);letter-spacing:-.02em;margin:10px 0 6px}
+h1 em{font-style:italic;color:var(--rose)}
+.lead{font:500 15px/1.6 var(--sans);color:var(--muted)}
+.card{background:var(--paper);border-radius:26px;box-shadow:var(--shadow);padding:22px;margin-top:18px;animation:in .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;border-radius:18px;background:var(--cream2)}
+.seg button{padding:11px 6px;border-radius:13px;font:800 13px var(--sans);color:var(--choc2);transition:.2s}
+.seg button.on{background:var(--paper);color:var(--choc);box-shadow:0 4px 12px rgba(59,32,22,.1)}
+.form{display:grid;gap:12px;margin-top:18px}
+.form label{display:grid;gap:6px;font:700 13px var(--sans);color:var(--choc2)}
+.form input,.form textarea,.form select{font:500 15px var(--sans);padding:14px 16px;border-radius:16px;border:2px solid var(--cream2);background:var(--cream);color:var(--ink);outline:none;width:100%}
+.form input:focus,.form textarea:focus{border-color:var(--rose2)}
+.form small{font:500 12px var(--sans);color:var(--muted)}
+.check{display:flex!important;grid-template-columns:none!important;align-items:center;gap:10px;font:600 14px var(--sans)!important}
+.check input{width:18px;height:18px;accent-color:var(--rose)}
+.otp{font:800 28px var(--sans)!important;letter-spacing:10px;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 22px;border-radius:99px;font:800 15px var(--sans);transition:transform .2s,opacity .2s;width:100%}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.6;pointer-events:none}
+.btn-dark{background:var(--choc);color:#fff}
+.btn-rose{background:var(--rose);color:#fff}
+.btn-ghost{background:var(--cream2);color:var(--choc)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-call{background:var(--mint);color:#fff}
+.btn-danger{background:#fff0f3;color:var(--red);border:2px solid #f6c4d1}
+.err{color:var(--red);font:700 13px var(--sans);min-height:16px}
+.ok{color:var(--mint);font:700 13px var(--sans)}
+.hint{font:500 13px/1.6 var(--sans);color:var(--muted);text-align:center;margin-top:12px}
+.hint a{color:var(--rose);font-weight:800}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{padding:8px 14px;border-radius:99px;background:var(--paper);box-shadow:0 4px 12px rgba(59,32,22,.06);font:700 13px var(--sans)}
+.mini{display:flex;gap:8px}
+.mini button{padding:10px 14px;border-radius:99px;background:var(--paper);box-shadow:0 4px 12px rgba(59,32,22,.06);font:800 12.5px var(--sans)}
+.list{display:grid;gap:12px;margin-top:16px}
+.ord{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;width:100%;background:var(--paper);border-radius:22px;padding:16px;box-shadow:0 10px 26px rgba(59,32,22,.08);transition:transform .25s;animation:in .4s both}
+.ord:hover{transform:translateY(-3px)}
+.ord .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:var(--roseSoft)}
+.ord b{font:800 15px var(--sans);display:block}
+.ord small{font:600 12.5px/1.5 var(--sans);color:var(--muted);display:block}
+.ord .amt{text-align:right;font:800 16px var(--serif)}
+.pill{display:inline-block;padding:5px 11px;border-radius:99px;font:800 11px var(--sans);letter-spacing:.03em;white-space:nowrap}
+.s-Placed{background:#fff3d6;color:#9a6400}.s-Confirmed{background:#e3ecff;color:#2f55c7}.s-Preparing{background:#efe0ff;color:#7140b8}
+.s-Ready{background:var(--mintSoft);color:var(--mint)}.s-Out{background:var(--mintSoft);color:var(--mint)}.s-Delivered{background:#dff6e5;color:#1f8a43}.s-Cancelled{background:#ffe4ea;color:var(--red)}
+.empty{text-align:center;padding:40px 10px;color:var(--muted);font:600 15px/1.6 var(--sans)}
+.empty i{display:block;font-style:normal;font-size:52px;margin-bottom:8px}
+/* detail */
+.d-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.d-id{font:800 22px var(--serif)}
+.steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin:26px 0 6px}
+.steps::before{content:"";position:absolute;left:10%;right:10%;top:17px;height:4px;border-radius:2px;background:var(--cream2)}
+.steps .bar{position:absolute;left:10%;top:17px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--rose),var(--mint));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.st{position:relative;text-align:center;font:700 11px/1.3 var(--sans);color:var(--muted)}
+.st i{display:grid;place-items:center;width:38px;height:38px;margin:0 auto 8px;border-radius:50%;background:var(--cream2);font-style:normal;font-size:17px;position:relative;z-index:1;transition:.4s}
+.st.done i{background:var(--rose);color:#fff;box-shadow:0 6px 16px rgba(232,98,140,.35)}
+.st.now i{background:var(--mint);color:#fff;box-shadow:0 0 0 6px rgba(47,165,143,.18)}
+.st.done,.st.now{color:var(--choc)}
+.cancel-banner{margin-top:18px;padding:14px 16px;border-radius:16px;background:#fff0f3;color:var(--red);font:700 14px/1.5 var(--sans)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.box{background:var(--cream);border-radius:18px;padding:14px 16px}
+.box span{display:block;font:800 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.box b{display:block;font:700 15px/1.45 var(--sans);margin-top:4px;word-break:break-word}
+.items{margin-top:18px;border-top:1px dashed rgba(59,32,22,.15)}
+.it{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed rgba(59,32,22,.15);font:600 14px/1.4 var(--sans)}
+.it small{display:block;font:600 12px var(--sans);color:var(--muted)}
+.it b{white-space:nowrap}
+.tot{display:grid;gap:8px;margin-top:12px}
+.tot div{display:flex;justify-content:space-between;font:600 14px var(--sans);color:var(--choc2)}
+.tot .grand{font:800 20px var(--serif);color:var(--ink);padding-top:8px;border-top:2px solid var(--cream2)}
+.actions{display:grid;gap:10px;margin-top:20px}
+.actions.two{grid-template-columns:1fr 1fr}
+.help{margin-top:20px;padding:18px;border-radius:20px;background:var(--mintSoft);text-align:center}
+.help b{font:800 17px var(--serif);display:block;margin-bottom:4px}
+.help p{font:500 13px/1.5 var(--sans);color:var(--choc2);margin-bottom:12px}
+.hist{margin-top:20px}
+.hist h4{font:800 15px var(--sans);margin-bottom:8px}
+.h{position:relative;padding:0 0 14px 22px;font:600 13px/1.45 var(--sans);color:var(--choc2)}
+.h::before{content:"";position:absolute;left:4px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--rose2)}
+.h::after{content:"";position:absolute;left:8px;top:16px;bottom:0;width:1px;background:var(--cream2)}
+.h:last-child::after{display:none}
+.h small{display:block;color:var(--muted);font-weight:500}
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;background:rgba(43,26,20,.4);backdrop-filter:blur(3px);padding:14px;opacity:0;visibility:hidden;pointer-events:none;transition:.25s}
+.modal.on{opacity:1;visibility:visible;pointer-events:auto}
+.sheet{width:min(520px,100%);background:var(--paper);border-radius:26px;padding:22px;transform:translateY(30px);transition:.35s cubic-bezier(.2,.8,.2,1);max-height:90vh;overflow:auto}
+.modal.on .sheet{transform:none}
+@media(min-width:700px){.modal{place-items:center}}
+.sheet h3{font:800 22px var(--serif);margin-bottom:6px}
+.foot{text-align:center;padding:30px 10px 10px;font:600 12px var(--sans);color:var(--muted)}
+.foot b{color:var(--ink);letter-spacing:.06em}.foot b i{font-style:normal;color:#4d6bff}
+.foot em{display:block;font:italic 600 13px var(--serif);color:var(--choc2);margin-top:4px}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:420px){.grid2{grid-template-columns:1fr}.actions.two{grid-template-columns:1fr}.st{font-size:10px}.st i{width:32px;height:32px;font-size:15px}.steps::before,.steps .bar{top:14px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="img/logo.jpg" alt="Preksha's Delicacies logo"><div><b>Preksha's</b><small>Delicacies · My orders</small></div></a>
+  <a class="back" href="index.html">← Shop</a>
+</header>
+<main id="main" aria-live="polite"></main>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="foot">Powered by <a href="https://www.codexnexus.online" target="_blank" rel="noopener"><b>X<i>O</i>RA Web Studio</b></a><em>Thoughtful design. Reliable performance.</em></div>
+
+<script src="menu.js"></script>
+<script src="api.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const E = pd.esc;
+const main = $("#main");
+const qs = new URLSearchParams(location.search);
+const EMO = {Placed:"🧾", Confirmed:"✅", Preparing:"👩‍🍳", "Ready for pickup":"🛍️", "Out for delivery":"🛵", Delivered:"🎉", Cancelled:"✖️"};
+const stCls = s => "s-" + String(s||"").split(" ")[0];
+let S = loadSession(), ORDERS = [], TAB = "active", authTab = qs.get("signup") ? "signup" : (qs.get("track") ? "track" : "login"), pendingEmail = "";
+
+function loadSession(){ return pd.get("pd_session", null) || (()=>{ try{ return JSON.parse(sessionStorage.getItem("pd_session")||"null"); }catch(e){ return null; } })(); }
+function saveSession(s, remember){ pd.del("pd_session"); try{ sessionStorage.removeItem("pd_session"); }catch(e){} if(!s) return; if(remember) pd.set("pd_session", s); else try{ sessionStorage.setItem("pd_session", JSON.stringify(s)); }catch(e){} }
+function busy(btn, on, label){ if(!btn) return; if(on){ btn._t=btn.innerHTML; btn.disabled=true; btn.innerHTML='<span class="spin"></span> '+(label||"Please wait…"); } else { btn.disabled=false; btn.innerHTML=btn._t; } }
+async function api(action, data, btn){ busy(btn,true); try{ return await pd.call(action, data); } catch(e){ if((e.code==="SESSION_EXPIRED"||e.message==="SESSION_EXPIRED")){ saveSession(null); S=null; render(); throw new Error("Please log in again."); } throw e; } finally{ busy(btn,false); } }
+function modal(html){ $("#sheet").innerHTML=html; $("#modal").classList.add("on"); }
+function closeModal(){ $("#modal").classList.remove("on"); }
+$("#modal").addEventListener("click", e=>{ if(e.target.id==="modal") closeModal(); });
+
+/* ---------------- logged out ---------------- */
+function renderAuth(){
+  main.innerHTML = `<h1>Track your <em>orders</em> 🧁</h1><p class="lead">Log in to see your order status, history and delivery details.</p>
+  <div class="card"><div class="seg" role="tablist">
+    <button class="${authTab==="login"?"on":""}" data-auth="login">Log in</button>
+    <button class="${authTab==="signup"?"on":""}" data-auth="signup">Sign up</button>
+    <button class="${authTab==="track"?"on":""}" data-auth="track">Track order</button></div>
+  <div id="authBody"></div></div>`;
+  const b=$("#authBody");
+  if(authTab==="login"){
+    b.innerHTML = `<form class="form" id="fLogin" novalidate>
+      <label>Gmail<input id="lEmail" type="email" autocomplete="email" placeholder="yourname@gmail.com" required></label>
+      <label>Password<input id="lPass" type="password" autocomplete="current-password" required></label>
+      <label class="check"><input type="checkbox" id="lRem" checked> Keep me logged in on this device</label>
+      <div class="err" id="lErr" role="alert"></div>
+      <button class="btn btn-dark" type="submit">Log in</button>
+      <p class="hint">Forgot your password? Please <a href="#" data-help>message or call Preksha</a> and she'll reset it for you.</p></form>`;
+  } else if(authTab==="signup"){
+    b.innerHTML = pendingEmail ? `<form class="form" id="fVerify" novalidate>
+      <p class="lead">We've sent a 6-digit code to <b>${E(pendingEmail)}</b>. Check your Gmail inbox (and spam).</p>
+      <label>Verification code<input id="vCode" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••"></label>
+      <div class="err" id="vErr" role="alert"></div>
+      <button class="btn btn-rose" type="submit">Verify &amp; create account</button>
+      <button class="btn btn-ghost" type="button" data-restart>Use a different Gmail</button></form>`
+    : `<form class="form" id="fSignup" novalidate>
+      <label>Your name<input id="sName" autocomplete="name" placeholder="e.g. Priya" required></label>
+      <label>Gmail<input id="sEmail" type="email" autocomplete="email" placeholder="yourname@gmail.com" required><small>Only Gmail addresses are accepted. We'll send a code to verify it.</small></label>
+      <label>Mobile number (optional)<input id="sPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile"><small>You'll need it when you place an order.</small></label>
+      <label>Password<input id="sPass" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></label>
+      <label>Confirm password<input id="sPass2" type="password" autocomplete="new-password" required></label>
+      <div class="err" id="sErr" role="alert"></div>
+      <button class="btn btn-rose" type="submit">Send verification code</button></form>`;
+  } else {
+    const last=pd.get("pd_last_order",null);
+    const pre = qs.get("track") || (last&&last.id) || "";
+    b.innerHTML = `<form class="form" id="fTrack" novalidate>
+      <p class="lead">Ordered without an account? Track it with your order ID.</p>
+      <label>Order ID<input id="tId" placeholder="e.g. PD261206-0001" value="${E(pre)}" autocapitalize="characters"></label>
+      <label>Last 4 digits of your mobile<input id="tPh" inputmode="numeric" maxlength="4" placeholder="••••" value="${E(last&&last.id===pre?last.phone4:"")}"></label>
+      <div class="err" id="tErr" role="alert"></div>
+      <button class="btn btn-dark" type="submit">Track order</button></form><div id="trackOut"></div>`;
+    if(pre && last && last.id===pre) setTimeout(()=>$("#fTrack").requestSubmit(),50);
+  }
+}
+
+/* ---------------- logged in ---------------- */
+function activeOf(o){ return !["Delivered","Cancelled"].includes(o.status); }
+function renderHome(){
+  const p=S.profile||{}; const act=ORDERS.filter(activeOf), past=ORDERS.filter(o=>!activeOf(o));
+  const list = TAB==="active" ? act : past;
+  main.innerHTML = `<div class="top"><div><h1>Hi ${E((p.name||"there").split(" ")[0])} <em>👋</em></h1><p class="lead">${E(p.email||"")}</p></div>
+    <div class="mini"><button data-chpw>🔑 Password</button><button data-logout>Log out</button></div></div>
+    <div class="chips"><span class="chip">📦 ${ORDERS.length} order${ORDERS.length===1?"":"s"}</span><span class="chip">⏳ ${act.length} active</span></div>
+    <div class="card" style="padding:16px"><div class="seg" style="grid-template-columns:1fr 1fr"><button class="${TAB==="active"?"on":""}" data-tab="active">Active (${act.length})</button><button class="${TAB==="past"?"on":""}" data-tab="past">History (${past.length})</button></div>
+    <div class="list">${list.length ? list.map(cardHTML).join("") : `<div class="empty"><i>${TAB==="active"?"🧁":"📜"}</i>${TAB==="active"?"No active orders right now.":"No past orders yet."}<br><a href="index.html" style="color:var(--rose);font-weight:800">Browse the menu →</a></div>`}</div></div>`;
+}
+function cardHTML(o,i){
+  const n=o.items.reduce((a,x)=>a+x.qty,0);
+  return `<button class="ord" data-open="${E(o.id)}" style="animation-delay:${(i||0)*50}ms"><span class="ic">${EMO[o.status]||"🧾"}</span>
+    <span><b>${E(o.id)}</b><small>${n} item${n===1?"":"s"} · needed ${E(pd.niceDate(o.neededOn))}</small><span class="pill ${stCls(o.status)}">${E(o.status)}</span></span>
+    <span class="amt">${pd.rupee(o.total)}</span></button>`;
+}
+function detailHTML(o, readOnly){
+  const idx=pd.stepIndex(o.status), cancelled=o.status==="Cancelled";
+  const labels=["Placed","Confirmed","Preparing", o.mode==="Delivery"?"Out for delivery":"Ready for pickup","Delivered"], icons=["🧾","✅","👩‍🍳",o.mode==="Delivery"?"🛵":"🛍️","🎉"];
+  const steps = labels.map((l,i)=>`<div class="st ${!cancelled&&i<idx?"done":""} ${!cancelled&&i===idx?"now":""}"><i>${!cancelled&&i<idx?"✓":icons[i]}</i>${l}</div>`).join("");
+  const feeTxt = o.deliveryFee>0 ? pd.rupee(o.deliveryFee) : (o.mode==="Delivery" && o.status==="Placed" ? "To be confirmed" : (o.mode==="Delivery"?"Free / not applicable":"Pickup"));
+  const editable = !readOnly && o.status==="Placed";
+  const helpable = !cancelled && o.status!=="Delivered";
+  return `<div class="card"><div class="d-head"><div><span class="lead">Order</span><div class="d-id">${E(o.id)}</div></div><span class="pill ${stCls(o.status)}" style="font-size:13px;padding:8px 14px">${EMO[o.status]||""} ${E(o.status)}</span></div>
+    ${cancelled ? `<div class="cancel-banner">This order was cancelled.${o.cancelReason?"<br><small>Reason: "+E(o.cancelReason)+"</small>":""}</div>` : `<div class="steps"><span class="bar" style="width:${Math.min(80, idx*20)}%"></span>${steps}</div>`}
+    <div class="grid2">
+      <div class="box"><span>Needed on</span><b>${E(pd.niceDate(o.neededOn))}</b></div>
+      <div class="box"><span>${o.mode==="Delivery"?"🛵 Delivery to":"🏡 Pickup"}</span><b>${o.mode==="Delivery"?E(o.address||"—"):"From Preksha's kitchen"}</b></div>
+    </div>
+    ${o.notes?`<div class="box" style="margin-top:12px"><span>Your notes</span><b>${E(o.notes)}</b></div>`:""}
+    <div class="items">${o.items.map(x=>`<div class="it"><span>${x.qty} × ${E(x.name)}<small>${E(x.variant||"")}</small></span><b>${x.price?pd.rupee(x.price*x.qty):"Quote"}</b></div>`).join("")}</div>
+    <div class="tot"><div><span>Items</span><span>${pd.rupee(o.subtotal)}</span></div>
+      <div><span>Delivery fee</span><span>${feeTxt}</span></div>
+      ${o.discount>0?`<div><span>Discount</span><span>− ${pd.rupee(o.discount)}</span></div>`:""}
+      <div class="grand"><span>Total</span><span>${pd.rupee(o.total)}</span></div></div>
+    ${editable ? `<div class="actions two"><button class="btn btn-dark" data-edit="${E(o.id)}">✏️ Edit delivery details</button><button class="btn btn-danger" data-cancel="${E(o.id)}">Cancel order</button></div>
+      <p class="hint">You can change details or cancel until Preksha confirms your order.</p>` : ""}
+    ${helpable && !editable ? `<div class="help"><b>Need help with this order?</b><p>${readOnly&&o.status==="Placed"?"To change or cancel, please contact Preksha.":"Your order is confirmed, so changes are handled personally."}</p>
+      <div class="actions two" style="margin-top:0"><a class="btn btn-call" href="tel:${window.PD_TEL}">📞 Call Preksha</a><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${window.PD_WA}?text=${encodeURIComponent("Hi Preksha! I need help with my order "+o.id+".")}">💬 WhatsApp</a></div></div>` : ""}
+    ${o.status==="Delivered" ? `<div class="actions"><button class="btn btn-rose" data-again="${E(o.id)}">🔁 Order again</button></div>` : ""}
+    ${o.history&&o.history.length?`<div class="hist"><h4>Updates</h4>${o.history.slice().reverse().map(h=>`<div class="h">${E(h.to===h.from?(h.note||"Updated"):(h.to||""))}${h.to!==h.from&&h.note?` · ${E(h.note)}`:""}<small>${E(pd.niceTime(h.at))} · by ${E(h.by)}</small></div>`).join("")}</div>`:""}
+  </div>`;
+}
+function renderDetail(id){
+  const o=ORDERS.find(x=>x.id===id); if(!o) return renderHome();
+  main.innerHTML = `<button class="back" data-home style="margin-top:6px">← All orders</button>` + detailHTML(o,false);
+  scrollTo(0,0);
+}
+async function loadOrders(){ const r=await api("myOrders",{token:S.token}); ORDERS=r.orders; }
+async function render(){
+  if(!S){ renderAuth(); return; }
+  main.innerHTML = `<div class="empty"><i>⏳</i>Loading your orders…</div>`;
+  try{ await loadOrders(); const open=location.hash.slice(1); if(open && ORDERS.some(o=>o.id===open)) renderDetail(open); else renderHome(); }
+  catch(e){ if(S) main.innerHTML=`<div class="card"><p class="err">${E(e.message)}</p><button class="btn btn-dark" onclick="render()">Try again</button></div>`; }
+}
+
+/* ---------------- events ---------------- */
+document.addEventListener("click", async e=>{
+  const t=e.target.closest("button,a"); if(!t) return;
+  if(t.dataset.auth){ authTab=t.dataset.auth; renderAuth(); return; }
+  if(t.hasAttribute("data-restart")){ pendingEmail=""; renderAuth(); return; }
+  if(t.hasAttribute("data-help")){ e.preventDefault(); modal(`<h3>Reset your password</h3><p class="lead">For your safety, only Preksha can reset passwords. Contact her and she'll send you a new temporary password.</p>
+      <div class="actions two"><a class="btn btn-call" href="tel:${window.PD_TEL}">📞 Call</a><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/${window.PD_WA}?text=${encodeURIComponent("Hi Preksha! Please reset my website password. My Gmail is: ")}">💬 WhatsApp</a></div>
+      <button class="btn btn-ghost" style="margin-top:10px" onclick="closeModal()">Close</button>`); return; }
+  if(t.dataset.tab){ TAB=t.dataset.tab; renderHome(); return; }
+  if(t.dataset.open){ location.hash=t.dataset.open; renderDetail(t.dataset.open); return; }
+  if(t.hasAttribute("data-home")){ history.replaceState(null,"",location.pathname); renderHome(); return; }
+  if(t.hasAttribute("data-logout")){ try{ await pd.call("logout",{token:S.token}); }catch(x){} saveSession(null); S=null; ORDERS=[]; authTab="login"; render(); return; }
+  if(t.hasAttribute("data-chpw")){ modal(`<h3>Change password</h3><form class="form" id="fChpw" novalidate>
+      <label>Current password<input id="cOld" type="password" autocomplete="current-password"></label>
+      <label>New password<input id="cNew" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label>
+      <div class="err" id="cErr"></div><button class="btn btn-dark" type="submit">Update password</button>
+      <button class="btn btn-ghost" type="button" onclick="closeModal()">Cancel</button></form>`); return; }
+  if(t.dataset.edit){ const o=ORDERS.find(x=>x.id===t.dataset.edit); modal(`<h3>Edit delivery details</h3><p class="lead">Order ${E(o.id)}</p><form class="form" id="fEdit" data-id="${E(o.id)}" novalidate>
+      <label>Pickup or delivery<select id="eMode"><option ${o.mode==="Pickup"?"selected":""}>Pickup</option><option ${o.mode==="Delivery"?"selected":""}>Delivery</option></select></label>
+      <label>Delivery address<textarea id="eAddr" rows="3" placeholder="House, street, area, landmark">${E(o.address||"")}</textarea></label>
+      <div class="err" id="eErr"></div><button class="btn btn-dark" type="submit">Save changes</button>
+      <button class="btn btn-ghost" type="button" onclick="closeModal()">Close</button></form>`); return; }
+  if(t.dataset.cancel){ modal(`<h3>Cancel this order?</h3><p class="lead">Order ${E(t.dataset.cancel)} will be cancelled. This can't be undone.</p><form class="form" id="fCancel" data-id="${E(t.dataset.cancel)}">
+      <label>Reason (optional)<select id="xReason"><option>Changed my plans</option><option>Ordered by mistake</option><option>Wrong date or items</option><option>Other</option></select></label>
+      <div class="err" id="xErr"></div><button class="btn btn-danger" type="submit">Yes, cancel order</button>
+      <button class="btn btn-ghost" type="button" onclick="closeModal()">Keep my order</button></form>`); return; }
+  if(t.dataset.again){ const o=ORDERS.find(x=>x.id===t.dataset.again); const cart=pd.get("pd_cart2",{}); const items=window.PD_ITEMS||[];
+    o.items.forEach(x=>{ const it=items.find(i=>i.id===x.id); if(!it) return; const vi=Math.max(0,it.variants.findIndex(v=>v.v===x.variant)); const k=it.id+"|"+vi; cart[k]=(cart[k]||0)+x.qty; });
+    pd.set("pd_cart2",cart); location.href="index.html"; return; }
+});
+document.addEventListener("submit", async e=>{
+  e.preventDefault(); const f=e.target, btn=f.querySelector('button[type="submit"]');
+  try{
+    if(f.id==="fLogin"){ const em=$("#lEmail").value.trim().toLowerCase(); $("#lErr").textContent="";
+      if(!pd.isGmail(em)) return $("#lErr").textContent="Please enter your Gmail address (ending with @gmail.com).";
+      const r=await api("login",{email:em,password:$("#lPass").value},btn); S={token:r.token,profile:r.profile}; saveSession(S,$("#lRem").checked); render(); }
+    if(f.id==="fSignup"){ const em=$("#sEmail").value.trim().toLowerCase(), err=$("#sErr"); err.textContent="";
+      if(!$("#sName").value.trim()) return err.textContent="Please enter your name.";
+      if(!pd.isGmail(em)) return err.textContent="Please use a valid Gmail address ending with @gmail.com.";
+      const ph=$("#sPhone").value.trim(); if(ph && !pd.normPhone(ph)) return err.textContent="Mobile number looks wrong. Leave it empty or enter 10 digits.";
+      if($("#sPass").value.length<8) return err.textContent="Password must be at least 8 characters.";
+      if($("#sPass").value!==$("#sPass2").value) return err.textContent="Passwords don't match.";
+      await api("signupStart",{name:$("#sName").value.trim(),email:em,phone:ph,password:$("#sPass").value},btn); pendingEmail=em; renderAuth(); setTimeout(()=>$("#vCode")&&$("#vCode").focus(),50); }
+    if(f.id==="fVerify"){ const c=$("#vCode").value.replace(/\D/g,""); if(c.length!==6) return $("#vErr").textContent="Enter the 6-digit code from your Gmail.";
+      const r=await api("signupVerify",{email:pendingEmail,code:c},btn); S={token:r.token,profile:r.profile}; saveSession(S,true); pendingEmail=""; render(); }
+    if(f.id==="fTrack"){ const id=$("#tId").value.trim().toUpperCase(), ph=$("#tPh").value.replace(/\D/g,""); $("#tErr").textContent="";
+      if(!id||ph.length!==4) return $("#tErr").textContent="Enter your order ID and the last 4 digits of your mobile.";
+      const r=await api("trackOrder",{orderId:id,phoneLast4:ph},btn); $("#trackOut").innerHTML=detailHTML(r.order,true)+`<p class="hint"><a href="#" data-auth="signup">Create an account</a> to track all your future orders in one place.</p>`; }
+    if(f.id==="fChpw"){ if($("#cNew").value.length<8) return $("#cErr").textContent="New password must be at least 8 characters.";
+      await api("changePassword",{token:S.token,oldPassword:$("#cOld").value,newPassword:$("#cNew").value},btn); $("#sheet").innerHTML=`<h3>Password updated ✅</h3><button class="btn btn-dark" onclick="closeModal()">Done</button>`; }
+    if(f.id==="fEdit"){ const mode=$("#eMode").value, addr=$("#eAddr").value.trim(); if(mode==="Delivery"&&!addr) return $("#eErr").textContent="Please enter the delivery address.";
+      const r=await api("updateAddress",{token:S.token,orderId:f.dataset.id,mode,address:addr},btn); ORDERS=ORDERS.map(o=>o.id===r.order.id?r.order:o); closeModal(); renderDetail(r.order.id); }
+    if(f.id==="fCancel"){ const r=await api("cancelOrder",{token:S.token,orderId:f.dataset.id,reason:$("#xReason").value},btn); ORDERS=ORDERS.map(o=>o.id===r.order.id?r.order:o); closeModal(); renderDetail(r.order.id); }
+  } catch(err){ const el=f.querySelector(".err"); if(el) el.textContent=err.message; }
+});
+window.addEventListener("hashchange",()=>{ if(S&&!location.hash) renderHome(); });
+render();
+</script>
+</body>
+</html>

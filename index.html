@@ -130,10 +130,10 @@ section.block{padding:120px 0}
 .reveal.in{opacity:1;transform:none}
 
 /* menu */
-.tabs{display:flex;gap:8px;padding:6px;background:var(--paper);border-radius:99px;box-shadow:0 8px 26px rgba(59,32,22,.08);position:relative}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:6px;background:var(--paper);border-radius:28px;box-shadow:0 8px 26px rgba(59,32,22,.08);position:relative;max-width:760px}
 .tabs button{position:relative;z-index:1;padding:12px 20px;border-radius:99px;font:800 14px var(--sans);color:var(--choc2);transition:color .3s}
 .tabs button.on{color:#fff}
-.tabs .ind{position:absolute;top:6px;bottom:6px;border-radius:99px;background:var(--rose);transition:left .45s cubic-bezier(.7,0,.2,1),width .45s cubic-bezier(.7,0,.2,1)}
+.tabs .ind{position:absolute;border-radius:99px;background:var(--rose);transition:left .45s cubic-bezier(.7,0,.2,1),width .45s cubic-bezier(.7,0,.2,1),top .45s cubic-bezier(.7,0,.2,1)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .prod{background:var(--paper);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;display:flex;flex-direction:column;animation:cardIn .6s cubic-bezier(.2,.8,.2,1) both}
 .prod:hover{transform:translateY(-10px) rotate(-.4deg);box-shadow:var(--shadow2)}
@@ -227,6 +227,50 @@ footer.desk-foot{padding:30px 40px 50px;display:flex;justify-content:space-betwe
 .checkout .btn{width:100%}
 .checkout small{display:block;text-align:center;margin-top:10px;font:500 12px var(--sans);color:var(--muted)}
 .err{color:#d63a5e;font:700 13px var(--sans);min-height:16px}
+
+
+/* ===== order system additions ===== */
+.acc-btn{padding:12px 18px;border-radius:99px;font:800 14px var(--sans);color:var(--choc2);background:var(--roseSoft);transition:.2s}
+.acc-btn:hover{background:var(--rose2);color:#fff}
+.m-acc{width:44px;height:44px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-size:20px;box-shadow:0 6px 16px rgba(59,32,22,.1)}
+.cat-note{font:700 14px var(--sans);color:var(--choc2);background:var(--roseSoft);display:inline-block;padding:8px 16px;border-radius:99px;margin:-20px 0 26px}
+.cat-note:empty{display:none}
+#v-menu .cat-note{margin:6px 0 4px;font-size:12.5px}
+.var{display:block;margin-top:4px}
+.var select{width:100%;appearance:none;-webkit-appearance:none;font:700 13.5px var(--sans);color:var(--choc);padding:11px 38px 11px 14px;border-radius:14px;border:2px solid var(--cream2);background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b3a26' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;cursor:pointer}
+.var select:focus{border-color:var(--rose2);outline:none}
+.one-var{display:inline-block;font:700 12px var(--sans);color:var(--muted);background:var(--cream2);padding:6px 12px;border-radius:99px;margin-top:4px;align-self:flex-start}
+.price{font:800 22px var(--serif);color:var(--choc);display:flex;align-items:baseline;gap:6px}
+.price small{font:700 11px var(--sans);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.price.q{font:700 13px var(--sans);color:var(--muted)}
+.m-item .price{font-size:18px}
+.m-item .var select{padding:8px 34px 8px 10px;font-size:12.5px;border-radius:12px}
+.m-item .one-var{font-size:11px;padding:4px 10px}
+.emoji-tile.cat-cookies{background:radial-gradient(circle at 35% 30%,#fff 0 12%,#fff1d6 60%,#ffd99a)}
+.emoji-tile.cat-brownies{background:radial-gradient(circle at 35% 30%,#fff 0 12%,#efe0ff 60%,#d6b8f5)}
+.emoji-tile.cat-bento{background:radial-gradient(circle at 35% 30%,#fff 0 12%,#dff6ee 60%,#a9e3cf)}
+.emoji-tile.cat-teacakes{background:radial-gradient(circle at 35% 30%,#fff 0 12%,#ffe3e3 60%,#f9b4b4)}
+.emoji-tile.cat-pickles{background:radial-gradient(circle at 35% 30%,#fff 0 12%,#fff6c9 60%,#f4d96a)}
+.emoji-tile.cat-podi{background:radial-gradient(circle at 35% 30%,#fff 0 12%,#e6f5d9 60%,#b9df95)}
+.sum{margin-top:14px;padding:16px;border-radius:18px;background:var(--cream);display:grid;gap:8px}
+.sum div{display:flex;justify-content:space-between;gap:10px;font:700 15px var(--sans)}
+.sum div b{font:800 17px var(--serif)}
+.sum .muted span,.sum .muted b{font:600 13px var(--sans);color:var(--muted)}
+.sum p{font:500 12px/1.5 var(--sans);color:var(--muted)}
+.who{font:600 13px/1.5 var(--sans);color:var(--choc2);background:var(--roseSoft);padding:10px 14px;border-radius:14px}
+.who a{color:var(--rose);font-weight:800;text-decoration:underline}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.btn:disabled{opacity:.7;pointer-events:none}
+.done{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:20px;background:rgba(43,26,20,.45);backdrop-filter:blur(4px);opacity:0;visibility:hidden;pointer-events:none;transition:.3s}
+.done.on{opacity:1;visibility:visible;pointer-events:auto}
+.done-card{position:relative;width:min(440px,100%);background:var(--paper);border-radius:30px;padding:34px 26px 26px;text-align:center;box-shadow:var(--shadow2);transform:translateY(20px) scale(.96);transition:.4s cubic-bezier(.2,.8,.2,1)}
+.done.on .done-card{transform:none}
+.done-card .x{position:absolute;top:14px;right:14px}
+.big-emoji{font-size:58px}
+.done-card h3{font:800 28px var(--serif);margin:6px 0 8px}
+.done-card p{font:500 15px/1.6 var(--sans);color:var(--muted)}
+.done-card .oid{color:var(--rose);font:800 18px var(--sans)}
+.done-actions{display:grid;gap:10px;margin-top:20px}
 
 /* ================= TABLET (desktop layout, tighter) ================= */
 @media (min-width:821px) and (max-width:1100px){
@@ -341,7 +385,8 @@ footer.desk-foot{padding:30px 40px 50px;display:flex;justify-content:space-betwe
   <header class="nav" id="nav">
     <a class="brand" href="#top"><img src="img/logo.jpg" alt="Preksha's Delicacies logo"><div><b>Preksha's Delicacies</b><small>Homemade · Fresh to order</small></div></a>
     <nav><a href="#menu">Menu</a><a href="#why">Why us</a><a href="#how">How to order</a><a href="#gallery">Gallery</a></nav>
-    <button class="basket-btn" id="openBasket" aria-label="Open your basket">🧺 Basket <span class="count" id="dCount">0</span></button>
+    <div style="display:flex;gap:8px;align-items:center"><a class="acc-btn" href="account.html">👤 My orders</a>
+    <button class="basket-btn" id="openBasket" aria-label="Open your basket">🧺 Basket <span class="count" id="dCount">0</span></button></div>
   </header>
 
   <section class="hero" id="top">
@@ -350,7 +395,7 @@ footer.desk-foot{padding:30px 40px 50px;display:flex;justify-content:space-betwe
       <div>
         <span class="pill reveal">👩‍🍳 Home bakery · Chittoor &amp; Poonamalle · FSSAI registered</span>
         <h1 class="reveal">Baked with love<br>for your <span class="rotator" id="rot"><span class="on">celebrations</span><span>cravings</span><span>little moments</span><span>loved ones</span></span><span class="script"> ✨</span></h1>
-        <p class="lead reveal">Eggless cakes, fudgy brownies, wholesome cookies and homemade specials, baked fresh for every order. Pick your favourites and order in one tap on WhatsApp.</p>
+        <p class="lead reveal">Kids' party cookies, fudgy brownies, bento &amp; tea cakes, plus authentic Andhra pickles and podis, all homemade and made fresh to order. Pick your favourites and order in one tap on WhatsApp.</p>
         <div class="ctas reveal">
           <a class="btn btn-dark" href="#menu">Explore the menu →</a>
           <a class="btn btn-wa" href="#" data-wa="hello"><svg class="wa-ic"><use href="#wa"/></svg>Chat on WhatsApp</a>
@@ -377,9 +422,10 @@ footer.desk-foot{padding:30px 40px 50px;display:flex;justify-content:space-betwe
     <div class="wrap">
       <div class="head-row reveal">
         <div><div class="eyebrow">The menu</div><h2 class="h2">Something sweet <em>for everyone.</em></h2>
-        <p class="sub">Add what you love to your basket and send it straight to Preksha on WhatsApp. She'll confirm details and pricing personally.</p></div>
+        <p class="sub">Pick a size or style from the dropdown, add to your basket and send your order on WhatsApp. Prices shown are base prices; customisation and delivery (if applicable) are confirmed by Preksha.</p></div>
         <div class="tabs" id="dTabs"><span class="ind" id="ind"></span></div>
       </div>
+      <p class="cat-note" id="dCatNote"></p>
       <div class="grid" id="dGrid"></div>
     </div>
   </section>
@@ -393,7 +439,7 @@ footer.desk-foot{padding:30px 40px 50px;display:flex;justify-content:space-betwe
         <p class="sub">Every order is baked fresh in a home kitchen, by a baker who also shares her recipes and baking tips with hundreds of followers.</p>
         <div class="feats">
           <div class="feat"><i>🥚</i><b>Eggless bakes</b><span>Cakes, brownies and cookies made without eggs.</span></div>
-          <div class="feat"><i>🌾</i><b>Wholesome options</b><span>Ragi brownies and cookies with no maida &amp; no refined sugar.</span></div>
+          <div class="feat"><i>🌶️</i><b>Authentic Andhra taste</b><span>Pickles &amp; podis with no preservatives and no added colours.</span></div>
           <div class="feat"><i>🎨</i><b>Custom designs</b><span>Theme cakes made around your celebration.</span></div>
           <div class="feat"><i>✅</i><b>FSSAI registered</b><span>A registered home food business you can trust.</span></div>
         </div>
@@ -454,7 +500,7 @@ footer.desk-foot{padding:30px 40px 50px;display:flex;justify-content:space-betwe
   <aside class="drawer" id="drawer" aria-label="Your basket">
     <header><b>Your basket</b><button class="x" id="closeBasket" aria-label="Close basket">✕</button></header>
     <div class="basket-body"><div id="dLines"></div><div id="dForm"></div></div>
-    <div class="checkout"><button class="btn btn-wa" data-checkout="d"><svg class="wa-ic"><use href="#wa"/></svg>Send order on WhatsApp</button><small>No payment here. Preksha confirms price &amp; details on WhatsApp.</small></div>
+    <div class="checkout"><button class="btn btn-wa" data-checkout="d"><svg class="wa-ic"><use href="#wa"/></svg>Send order on WhatsApp</button><small>No payment here. Preksha confirms the final price &amp; delivery fee on WhatsApp.</small></div>
   </aside>
 </div>
 
@@ -462,7 +508,7 @@ footer.desk-foot{padding:30px 40px 50px;display:flex;justify-content:space-betwe
 <div id="app">
   <div class="m-top">
     <div class="brand"><img src="img/logo.jpg" alt="Preksha's Delicacies logo"><div><b>Preksha's</b><small>Delicacies · Homemade</small></div></div>
-    <a class="m-wa" href="#" data-wa="hello" aria-label="Chat on WhatsApp" style="color:#fff"><svg><use href="#wa"/></svg></a>
+    <div style="display:flex;gap:10px"><a class="m-acc" href="account.html" aria-label="My account and orders">👤</a><a class="m-wa" href="#" data-wa="hello" aria-label="Chat on WhatsApp" style="color:#fff"><svg><use href="#wa"/></svg></a></div>
   </div>
 
   <section class="view on" id="v-home">
@@ -497,7 +543,7 @@ footer.desk-foot{padding:30px 40px 50px;display:flex;justify-content:space-betwe
     <div id="mLines"></div>
     <div id="mForm"></div>
     <button class="btn btn-wa" data-checkout="m"><svg class="wa-ic"><use href="#wa"/></svg>Send order on WhatsApp</button>
-    <p class="m-p" style="text-align:center;font-size:12px">No payment here. Preksha confirms price &amp; details on WhatsApp.</p>
+    <p class="m-p" style="text-align:center;font-size:12px">No payment here. Preksha confirms the final price &amp; delivery fee on WhatsApp.</p>
     <div class="m-foot powered"><div class="p1">Powered by <a href="https://www.codexnexus.online" target="_blank" rel="noopener"><b>X<i>O</i>RA Web Studio</b></a></div><div class="p2">Thoughtful design. Reliable performance.</div></div>
   </section>
 
@@ -509,55 +555,44 @@ footer.desk-foot{padding:30px 40px 50px;display:flex;justify-content:space-betwe
   </nav>
 </div>
 
+<div class="done" id="done" role="dialog" aria-modal="true" aria-label="Order placed"><div class="done-card"><button class="x" id="closeDone" aria-label="Close">✕</button><div id="doneBody"></div></div></div>
 <div class="toast" id="toast"></div>
 
+<script src="menu.js"></script>
+<script src="api.js"></script>
 <script>
-const WA = "917989643782";
-const CATS = [
-  {id:"cakes", label:"Cakes", icon:"🎂"},
-  {id:"brownies", label:"Brownies", icon:"🍫"},
-  {id:"cookies", label:"Cookies", icon:"🍪"},
-  {id:"specials", label:"Homemade specials", short:"Specials", icon:"🫙"}
-];
-const ITEMS = [
-  {id:"theme", cat:"cakes", name:"Custom Theme Cakes", desc:"Birthday and celebration cakes designed around your theme, colours and message.", img:"img/carousel-cake.jpg", tag:"Made to order"},
-  {id:"redvelvet", cat:"cakes", name:"Classic Red Velvet", desc:"Soft red velvet layered with cream cheese frosting.", img:"img/red-velvet.jpg"},
-  {id:"island", cat:"cakes", name:"Edible Island Cake", desc:"A blueberry jello chocolate cake that looks like the ocean.", img:"img/island-cake.jpg", tag:"Showstopper"},
-  {id:"biscoff", cat:"cakes", name:"Lotus Biscoff Cheesecake", desc:"Creamy cheesecake on a crunchy base, topped with Biscoff.", img:"img/biscoff-cheesecake.jpg"},
-  {id:"diy", cat:"cakes", name:"Paint-Your-Own Cake Kit", desc:"A DIY cake kit you decorate yourself. A fun activity for kids and parties.", emoji:"🎨", tag:"Fun"},
-  {id:"tutti", cat:"cakes", name:"Eggless Tutti Frutti Cake", desc:"Soft, fruity tea-time cake, just like the bakery.", emoji:"🍰"},
-  {id:"brownies", cat:"brownies", name:"Fudgy Brownies", desc:"Crackly tops and gooey centres. A favourite for every celebration.", img:"img/brownie-slab.jpg", tag:"Bestseller"},
-  {id:"ragi", cat:"brownies", name:"Eggless Ragi Brownies", desc:"Fudgy brownies made with ragi and no maida.", img:"img/ragi-brownies.jpg", tag:"Wholesome"},
-  {id:"pops", cat:"brownies", name:"Brownie Pops", desc:"Brownie on a stick, dipped and sprinkled. Perfect for parties.", img:"img/brownie-pops.jpg"},
-  {id:"cookiebox", cat:"cookies", name:"Assorted Cookie Box", desc:"Coconut, jam, cookie bites and dark choco chunk. No egg, no maida, no refined sugar.", img:"img/cookies.jpg", tag:"No maida"},
-  {id:"rvcookie", cat:"cookies", name:"Red Velvet Cookies", desc:"Chewy red velvet cookies with a soft centre.", emoji:"🍪"},
-  {id:"chocochip", cat:"cookies", name:"Choco-chip Cookies", desc:"Crispy eggless vanilla choco-chip cookies.", emoji:"🍪"},
-  {id:"chocolates", cat:"specials", name:"Homemade Chocolates", desc:"Handmade chocolates, great for gifting.", emoji:"🍫"},
-  {id:"chikki", cat:"specials", name:"Chikki", desc:"Crunchy homemade chikki, a classic treat.", emoji:"🥜"},
-  {id:"pulihora", cat:"specials", name:"Instant Pulihora Mix", desc:"Tangy, traditional pulihora / puliodharai mix. Just mix with rice.", img:"img/pulihora.jpg"},
-  {id:"podi", cat:"specials", name:"Podi Varieties", desc:"Homemade podis including chinthaku podi and multipurpose podi.", emoji:"🌿"},
-  {id:"avakaya", cat:"specials", name:"Avakaya Pickle", desc:"Homemade mango avakaya. Perfect with hot rice and ghee.", img:"img/avakaya.jpg"}
-];
-const SLIDES = ["theme","brownies","island","pops","biscoff"];
+const WA = window.PD_WA;
+const CATS = window.PD_CATS, ITEMS = window.PD_ITEMS;
+const SLIDES = ["custom","b-monster","p-mango","pd-pulihora"];
 const GALLERY = ["img/island-cake.jpg","img/carousel-cake.jpg","img/brownie-pops.jpg","img/cookies.jpg","img/red-velvet.jpg","img/avakaya.jpg","img/brownie-slab.jpg","img/biscoff-cheesecake.jpg"];
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const byId = Object.fromEntries(ITEMS.map(i => [i.id, i]));
-const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let cart = store.get("pd_cart", {});
-const thumb = (it, cls="") => it.img ? `<img src="${it.img}" alt="${it.name}" loading="lazy">` : "";
-const tileCls = it => it.img ? "" : " emoji-tile";
-const tileInner = it => it.img ? thumb(it) : it.emoji;
-const qtyOf = id => cart[id] || 0;
+const store = {get:(k,d)=>pd.get(k,d), set:(k,v)=>pd.set(k,v)};
+let cart = store.get("pd_cart2", {});          // "id|variantIndex" -> qty
+const sel = {};                                  // id -> chosen variant index on the card
+const keyOf = (id,vi) => id+"|"+vi;
+const parseKey = k => { const [id,vi]=k.split("|"); return {it:byId[id], vi:+vi}; };
+Object.keys(cart).forEach(k=>{ const {it,vi}=parseKey(k); if(!it||!it.variants[vi]) delete cart[k]; });
+const selOf = id => sel[id]||0;
+const qtyKey = k => cart[k]||0;
 const totalQty = () => Object.values(cart).reduce((a,b)=>a+b,0);
+const priceTxt = v => v.p ? pd.rupee(v.p) : "Quote";
+const subtotal = () => Object.entries(cart).reduce((a,[k,q])=>{ const {it,vi}=parseKey(k); return a+(it.variants[vi].p||0)*q; },0);
+const hasQuote = () => Object.keys(cart).some(k=>{ const {it,vi}=parseKey(k); return !it.variants[vi].p; });
+const catOf = it => CATS.find(c=>c.id===it.cat);
+const thumb = it => it.img ? `<img src="${it.img}" alt="${pd.esc(it.name)}" loading="lazy">` : "";
+const tileCls = it => it.img ? "" : " emoji-tile cat-"+it.cat;
+const tileInner = it => it.img ? thumb(it) : it.emoji;
+const session = () => store.get("pd_session", null);
 
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),1800); }
-function setQty(id, q, srcEl){
-  const before = qtyOf(id);
-  if(q<=0) delete cart[id]; else cart[id]=q;
-  store.set("pd_cart", cart);
+function setQty(k, q, srcEl){
+  const before = qtyKey(k);
+  if(q<=0) delete cart[k]; else cart[k]=q;
+  store.set("pd_cart2", cart);
   if(q>before && srcEl) fly(srcEl);
-  if(q>before) toast(`Added ${byId[id].name} 🧺`);
+  if(q>before){ const {it,vi}=parseKey(k); toast(`Added ${it.name} 🧺`); }
   renderAll();
 }
 function fly(el){
@@ -569,79 +604,132 @@ function fly(el){
   requestAnimationFrame(()=>{ d.style.transform=`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(.4)`; d.style.opacity=".2"; });
   setTimeout(()=>{ d.remove(); $$(".count,.cnt").forEach(c=>{c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump");}); }, 720);
 }
-function addCtl(it){
-  const q=qtyOf(it.id);
-  return q ? `<div class="qty"><button data-dec="${it.id}" aria-label="Remove one ${it.name}">−</button><span>${q}</span><button data-inc="${it.id}" aria-label="Add one more ${it.name}">+</button></div>`
-           : `<button class="add" data-inc="${it.id}">+ Add</button>`;
+function qtyCtl(k, label){
+  const q=qtyKey(k);
+  return q ? `<div class="qty"><button data-dec="${k}" aria-label="Remove one ${pd.esc(label)}">−</button><span>${q}</span><button data-inc="${k}" aria-label="Add one more ${pd.esc(label)}">+</button></div>`
+           : `<button class="add" data-inc="${k}">+ Add</button>`;
+}
+function addCtl(it){ return qtyCtl(keyOf(it.id, selOf(it.id)), it.name); }
+function varSelect(it){
+  if(it.variants.length<2) return `<span class="one-var">${pd.esc(it.variants[0].v)}</span>`;
+  const vi=selOf(it.id);
+  return `<label class="var"><span class="sr">Choose option for ${pd.esc(it.name)}</span><select data-var="${it.id}">${it.variants.map((x,i)=>`<option value="${i}" ${i===vi?"selected":""}>${pd.esc(x.v)} · ${priceTxt(x)}</option>`).join("")}</select></label>`;
+}
+function priceTag(it){
+  const v=it.variants[selOf(it.id)];
+  if(!v.p) return `<span class="price q">Price on WhatsApp</span>`;
+  const base = it.variants.length>1 && selOf(it.id)===0;
+  return `<span class="price">${pd.rupee(v.p)}${base?'<small>base</small>':''}</span>`;
 }
 
 /* ---------- desktop ---------- */
-let dCat = "cakes";
+let dCat = "cookies";
 function renderDTabs(){
   const tabs=$("#dTabs"); tabs.querySelectorAll("button").forEach(b=>b.remove());
-  CATS.forEach(c=>{ const b=document.createElement("button"); b.textContent=`${c.icon} ${c.label}`; b.dataset.cat=c.id; if(c.id===dCat) b.classList.add("on"); tabs.appendChild(b); });
+  CATS.forEach(c=>{ const b=document.createElement("button"); b.textContent=`${c.icon} ${c.short||c.label}`; b.dataset.cat=c.id; if(c.id===dCat) b.classList.add("on"); tabs.appendChild(b); });
   requestAnimationFrame(moveInd);
 }
-function moveInd(){ const on=$("#dTabs button.on"), ind=$("#ind"); if(on&&ind){ ind.style.left=on.offsetLeft+"px"; ind.style.width=on.offsetWidth+"px"; } }
+function moveInd(){ const on=$("#dTabs button.on"), ind=$("#ind"); if(on&&ind){ ind.style.left=on.offsetLeft+"px"; ind.style.width=on.offsetWidth+"px"; ind.style.top=on.offsetTop+"px"; ind.style.height=on.offsetHeight+"px"; } }
 function renderDGrid(animate){
+  const c=CATS.find(x=>x.id===dCat);
+  $("#dCatNote").textContent = c && c.note ? c.note : "";
   $("#dGrid").innerHTML = ITEMS.filter(i=>i.cat===dCat).map((it,k)=>`
     <article class="prod" style="${animate?`animation-delay:${k*70}ms`:"animation:none"}">
-      <div class="ph${tileCls(it)}">${tileInner(it)}${it.tag?`<span class="tag">${it.tag}</span>`:""}</div>
-      <div class="bd"><h3>${it.name}</h3><p>${it.desc}</p>
-        <div class="row"><span class="ask">Price on WhatsApp</span>${addCtl(it)}</div></div>
+      <div class="ph${tileCls(it)}">${tileInner(it)}${it.tag?`<span class="tag">${pd.esc(it.tag)}</span>`:""}</div>
+      <div class="bd"><h3>${pd.esc(it.name)}</h3><p>${pd.esc(it.desc)}</p>${varSelect(it)}
+        <div class="row">${priceTag(it)}${addCtl(it)}</div></div>
     </article>`).join("");
 }
-function renderLines(el){
-  const ids=Object.keys(cart);
-  el.innerHTML = ids.length ? ids.map(id=>{ const it=byId[id]; if(!it) return ""; return `
-    <div class="line"><div class="th${tileCls(it)}">${tileInner(it)}</div><div class="nm">${it.name}<small>${CATS.find(c=>c.id===it.cat).label}</small></div>${addCtl(it)}</div>`}).join("")
-  : `<div class="empty"><i>🧁</i>Your basket is empty.<br>Add a few treats from the menu!</div>`;
+function linesHTML(){
+  const keys=Object.keys(cart);
+  if(!keys.length) return `<div class="empty"><i>🧁</i>Your basket is empty.<br>Add a few treats from the menu!</div>`;
+  const rows = keys.map(k=>{ const {it,vi}=parseKey(k); const v=it.variants[vi]; return `
+    <div class="line"><div class="th${tileCls(it)}">${tileInner(it)}</div>
+      <div class="nm">${pd.esc(it.name)}<small>${pd.esc(v.v)} · ${priceTxt(v)}</small></div>${qtyCtl(k, it.name)}</div>`; }).join("");
+  const sub=subtotal();
+  return rows + `<div class="sum">
+    <div><span>Items total</span><b>${pd.rupee(sub)}${hasQuote()?" + quote":""}</b></div>
+    <div class="muted"><span>Delivery fee</span><b>If applicable, added by Preksha</b></div>
+    <p>Final price is confirmed on WhatsApp${hasQuote()?" (custom cakes are quoted separately)":""}. Customisation may change the price.</p></div>`;
 }
+function renderLines(el){ el.innerHTML = linesHTML(); }
 function formHTML(p){
-  const f=store.get("pd_form",{});
+  const f=store.get("pd_form",{}), s=session(), prof=(s&&s.profile)||{};
   const today=new Date(); today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
   const min=today.toISOString().slice(0,10);
+  const val=(a,b)=>pd.esc(a||b||"");
   return `<div class="form">
-    <label>Your name<input id="${p}Name" autocomplete="name" placeholder="e.g. Priya" value="${(f.name||"").replace(/"/g,"&quot;")}"></label>
+    ${s?`<div class="who">👤 Ordering as <b>${pd.esc(prof.email||"")}</b> · <a href="account.html">My orders</a></div>`:`<div class="who">Have an account? <a href="account.html">Log in</a> to track your orders. Or just order as a guest 👇</div>`}
+    <label>Your name<input id="${p}Name" autocomplete="name" placeholder="e.g. Priya" value="${val(f.name,prof.name)}"></label>
+    <label>Mobile number (required)<input id="${p}Phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" value="${val(f.phone,prof.phone)}"></label>
     <label>When do you need it?<input id="${p}Date" type="date" min="${min}" value="${f.date||""}"></label>
     <div class="seg" role="radiogroup" aria-label="Pickup or delivery">
       <label><input type="radio" name="${p}Mode" value="Pickup" ${f.mode!=="Delivery"?"checked":""}><span>🏡 Pickup</span></label>
       <label><input type="radio" name="${p}Mode" value="Delivery" ${f.mode==="Delivery"?"checked":""}><span>🛵 Delivery</span></label>
     </div>
-    <label>Area / address (for delivery)<input id="${p}Area" autocomplete="street-address" placeholder="Area or landmark" value="${(f.area||"").replace(/"/g,"&quot;")}"></label>
-    <label>Notes (flavour, size, message on cake)<textarea id="${p}Notes" placeholder="e.g. 1 kg, chocolate, 'Happy Birthday Anu'">${f.notes||""}</textarea></label>
+    <label>Delivery address (for delivery)<input id="${p}Area" autocomplete="street-address" placeholder="House, street, area, landmark" value="${val(f.area,prof.address)}"></label>
+    <label>Notes (flavour, theme, message on cake)<textarea id="${p}Notes" placeholder="e.g. Unicorn theme, 'Happy Birthday Anu'">${pd.esc(f.notes||"")}</textarea></label>
+    <input id="${p}Web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="err" id="${p}Err" role="alert"></div></div>`;
 }
 function readForm(p){
-  const v={name:$(`#${p}Name`).value.trim(), date:$(`#${p}Date`).value, mode:(document.querySelector(`input[name="${p}Mode"]:checked`)||{}).value||"Pickup", area:$(`#${p}Area`).value.trim(), notes:$(`#${p}Notes`).value.trim()};
+  const v={name:$(`#${p}Name`).value.trim(), phone:$(`#${p}Phone`).value.trim(), date:$(`#${p}Date`).value, mode:(document.querySelector(`input[name="${p}Mode"]:checked`)||{}).value||"Pickup", area:$(`#${p}Area`).value.trim(), notes:$(`#${p}Notes`).value.trim()};
   store.set("pd_form", v); return v;
 }
-function niceDate(s){ if(!s) return ""; const d=new Date(s+"T00:00:00"); return d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"}); }
-function waOpen(text){ const url=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`; window.open(url,"_blank","noopener"); }
-function checkout(p){
-  const v=readForm(p), err=$(`#${p}Err`); const ids=Object.keys(cart);
-  if(!ids.length){ err.textContent="Your basket is empty. Add something from the menu first 🧁"; return; }
+function waURL(text){ return `https://wa.me/${WA}?text=${encodeURIComponent(text)}`; }
+function waOpen(text){ window.open(waURL(text),"_blank","noopener"); }
+async function checkout(p, btn){
+  const v=readForm(p), err=$(`#${p}Err`); const keys=Object.keys(cart);
+  if(!keys.length){ err.textContent="Your basket is empty. Add something from the menu first 🧁"; return; }
   if(!v.name){ err.textContent="Please add your name."; $(`#${p}Name`).focus(); return; }
+  if(!pd.normPhone(v.phone)){ err.textContent="Please add a valid 10-digit mobile number (it's required)."; $(`#${p}Phone`).focus(); return; }
   if(!v.date){ err.textContent="Please choose the date you need it."; $(`#${p}Date`).focus(); return; }
-  if(v.mode==="Delivery" && !v.area){ err.textContent="Please add your area or address for delivery."; $(`#${p}Area`).focus(); return; }
+  if(v.mode==="Delivery" && !v.area){ err.textContent="Please add your delivery address."; $(`#${p}Area`).focus(); return; }
   err.textContent="";
-  const lines=ids.map(id=>`• ${cart[id]} × ${byId[id].name}`).join("\n");
-  const msg=`Hi Preksha's Delicacies! 👋\nI'd like to place an order:\n\n${lines}\n\n👤 Name: ${v.name}\n📅 Needed on: ${niceDate(v.date)}\n${v.mode==="Delivery"?"🛵 Delivery to: "+v.area:"🏡 Pickup"}${v.notes?"\n📝 Notes: "+v.notes:""}\n\nPlease confirm the price and details. Thank you!\n(Sent from your website)`;
-  waOpen(msg);
+  const items = keys.map(k=>{ const {it,vi}=parseKey(k); const x=it.variants[vi]; return {id:it.id, name:it.name, variant:x.v, price:x.p, qty:cart[k]}; });
+  const win = window.open("", "_blank");                 // open now (inside the tap) so it isn't blocked
+  if(win){ try{ win.document.write("<p style='font:600 18px system-ui;padding:30px;color:#3b2016'>Opening WhatsApp… 💬</p>"); }catch(e){} }
+  btn.disabled=true; const old=btn.innerHTML; btn.innerHTML="Saving your order…";
+  let orderId=null, saved=false;
+  try {
+    if(window.PD_API && !window.PD_API.startsWith("__api")&&window.PD_API!=="__API_URL__"){
+      const s=session();
+      const r=await pd.call("placeOrder",{token:s&&s.token, website:$(`#${p}Web`).value, order:{name:v.name, phone:v.phone, neededOn:v.date, mode:v.mode, address:v.mode==="Delivery"?v.area:"", notes:v.notes, items}});
+      orderId=r.orderId; saved=true;
+    }
+  } catch(e){ saved=false; }
+  btn.disabled=false; btn.innerHTML=old;
+  const lines = items.map(i=>`• ${i.qty} × ${i.name} (${i.variant})${i.price?" – "+pd.rupee(i.price*i.qty):" – quote"}`).join("\n");
+  const sub=subtotal();
+  const msg=`Hi Preksha's Delicacies! 👋\nI'd like to place an order${orderId?` (Order ID: ${orderId})`:""}:\n\n${lines}\n\nItems total: ${pd.rupee(sub)}${hasQuote()?" + custom cake quote":""}\nDelivery fee: if applicable\n\n👤 Name: ${v.name}\n📞 Phone: ${v.phone}\n📅 Needed on: ${pd.niceDate(v.date)}\n${v.mode==="Delivery"?"🛵 Delivery to: "+v.area:"🏡 Pickup"}${v.notes?"\n📝 Notes: "+v.notes:""}\n\nPlease confirm the order. Thank you!\n(Sent from your website)`;
+  if(win){ win.location.href = waURL(msg); } else { location.href = waURL(msg); }
+  if(saved){ cart={}; store.set("pd_cart2",cart); store.set("pd_last_order",{id:orderId, phone4:v.phone.replace(/\D/g,"").slice(-4)}); renderAll(); }
+  showDone(orderId, saved);
+}
+function showDone(orderId, saved){
+  const s=session();
+  $("#doneBody").innerHTML = saved ? `
+    <div class="big-emoji">🎉</div><h3>Order placed!</h3>
+    <p>Your order ID is <b class="oid">${pd.esc(orderId)}</b>.<br>WhatsApp has opened with your order. <b>Please tap Send</b> so Preksha can confirm it.</p>
+    <div class="done-actions">
+      <a class="btn btn-dark" href="account.html${s?"":"?track="+encodeURIComponent(orderId)}">📦 Track this order</a>
+      ${s?"":`<a class="btn btn-ghost" href="account.html?signup=1">👤 Create an account</a>`}
+    </div>`
+  : `<div class="big-emoji">💬</div><h3>Almost there!</h3><p>WhatsApp has opened with your order. <b>Please tap Send</b> so Preksha can confirm it.</p><p class="muted">(Online tracking isn't available for this order right now.)</p>`;
+  $("#done").classList.add("on");
 }
 
 /* ---------- mobile ---------- */
-let mCat="cakes";
+let mCat="cookies";
 function renderMobile(){
   $("#mChips").innerHTML = CATS.map(c=>`<button data-mcat="${c.id}" class="${c.id===mCat?"on":""}">${c.icon} ${c.short||c.label}</button>`).join("");
-  $("#mList").innerHTML = ITEMS.filter(i=>i.cat===mCat).map((it,k)=>`
+  const c=CATS.find(x=>x.id===mCat);
+  $("#mList").innerHTML = (c&&c.note?`<p class="cat-note">${pd.esc(c.note)}</p>`:"") + ITEMS.filter(i=>i.cat===mCat).map((it,k)=>`
     <article class="m-item" style="animation-delay:${k*50}ms"><div class="ph${tileCls(it)}">${tileInner(it)}</div>
-      <div class="bd"><h3>${it.name}</h3><p>${it.desc}</p><div class="row"><small>${it.tag||"Fresh to order"}</small>${addCtl(it)}</div></div></article>`).join("");
-  const on=document.querySelector("#mChips button.on"), row=document.getElementById("mChips");
-  if(on&&row) row.scrollLeft=Math.max(0,on.offsetLeft-(row.clientWidth-on.offsetWidth)/2);
+      <div class="bd"><h3>${pd.esc(it.name)}</h3><p>${pd.esc(it.desc)}</p>${varSelect(it)}<div class="row">${priceTag(it)}${addCtl(it)}</div></div></article>`).join("");
 }
 function initMobileStatic(){
-  $("#mCar").innerHTML = SLIDES.map(id=>{const it=byId[id]; return `<div class="slide"><img src="${it.img}" alt="${it.name}"><div class="cap"><div><b>${it.name}</b><small>${CATS.find(c=>c.id===it.cat).label}</small></div><button class="add" data-inc="${it.id}">+ Add</button></div></div>`}).join("");
+  $("#mCar").innerHTML = SLIDES.map(id=>{const it=byId[id]; return `<div class="slide"><img src="${it.img}" alt="${pd.esc(it.name)}"><div class="cap"><div><b>${pd.esc(it.name)}</b><small>${pd.esc(catOf(it).label)} · ${it.variants[0].p?"from "+pd.rupee(it.variants[0].p):"price on WhatsApp"}</small></div><button class="add" data-gocat="${it.cat}">View</button></div></div>`}).join("");
   $("#mDots").innerHTML = SLIDES.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("");
   $("#mQuick").innerHTML = CATS.map(c=>`<button data-gocat="${c.id}"><i>${c.icon}</i>${c.short||c.label}</button>`).join("");
   $("#mGal").innerHTML = GALLERY.map(g=>`<a href="https://www.instagram.com/prekshas_delicacies/" target="_blank" rel="noopener"><img src="${g}" alt="Bake from Preksha's Delicacies" loading="lazy"></a>`).join("");
@@ -666,28 +754,32 @@ function renderAll(){
 /* ---------- events ---------- */
 document.addEventListener("click", e=>{
   const t=e.target.closest("button,a"); if(!t) return;
-  if(t.dataset.inc){ setQty(t.dataset.inc, qtyOf(t.dataset.inc)+1, t); return; }
-  if(t.dataset.dec){ setQty(t.dataset.dec, qtyOf(t.dataset.dec)-1); return; }
+  if(t.dataset.inc){ setQty(t.dataset.inc, qtyKey(t.dataset.inc)+1, t); return; }
+  if(t.dataset.dec){ setQty(t.dataset.dec, qtyKey(t.dataset.dec)-1); return; }
   if(t.dataset.cat){ dCat=t.dataset.cat; $$("#dTabs button").forEach(b=>b.classList.toggle("on",b===t)); moveInd(); renderDGrid(true); return; }
   if(t.dataset.mcat){ mCat=t.dataset.mcat; renderMobile(); t.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"}); return; }
   if(t.dataset.gocat){ mCat=t.dataset.gocat; renderMobile(); go("menu"); return; }
   if(t.dataset.go){ go(t.dataset.go); return; }
   if(t.dataset.wa){ e.preventDefault(); waOpen(t.dataset.wa==="custom" ? "Hi Preksha's Delicacies! 👋 I'd like to ask about a custom cake.\n\nOccasion:\nTheme / colours:\nFlavour:\nDate needed:\n\n(Sent from your website)" : "Hi Preksha's Delicacies! 👋 I found you on your website and would like to know more."); return; }
-  if(t.dataset.checkout){ checkout(t.dataset.checkout); return; }
+  if(t.dataset.checkout){ checkout(t.dataset.checkout, t); return; }
   if(t.id==="openBasket" || t.hasAttribute("data-open-basket")){ openDrawer(true); return; }
   if(t.id==="closeBasket"){ openDrawer(false); return; }
+  if(t.id==="closeDone"){ $("#done").classList.remove("on"); return; }
 });
-document.addEventListener("input", e=>{ if(e.target.closest(".form")){ const p=e.target.id?.slice(0,1)||(e.target.name||"").slice(0,1); if(p==="d"||p==="m") readForm(p); }});
-document.addEventListener("change", e=>{ if(e.target.closest(".form")){ const p=(e.target.name||e.target.id||"").slice(0,1); if(p==="d"||p==="m") readForm(p); }});
+document.addEventListener("change", e=>{
+  if(e.target.dataset && e.target.dataset.var){ sel[e.target.dataset.var]=+e.target.value; renderAll(); return; }
+  if(e.target.closest(".form")){ const p=(e.target.name||e.target.id||"").slice(0,1); if(p==="d"||p==="m") readForm(p); }
+});
+document.addEventListener("input", e=>{ if(e.target.closest(".form")){ const p=(e.target.id||e.target.name||"").slice(0,1); if(p==="d"||p==="m") readForm(p); }});
 $("#scrim").addEventListener("click",()=>openDrawer(false));
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") openDrawer(false); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ openDrawer(false); $("#done").classList.remove("on"); } });
 function openDrawer(on){ $("#drawer").classList.toggle("on",on); $("#scrim").classList.toggle("on",on); if(on){ renderLines($("#dLines")); } }
 
 /* ---------- desktop motion ---------- */
 function initDesktopMotion(){
   const words=$$("#rot span"); let wi=0;
   setInterval(()=>{ const cur=words[wi]; cur.classList.remove("on"); cur.classList.add("out"); wi=(wi+1)%words.length; const nx=words[wi]; nx.classList.remove("out"); void nx.offsetWidth; nx.classList.add("on"); setTimeout(()=>{ cur.style.transition="none"; cur.classList.remove("out"); void cur.offsetWidth; cur.style.transition=""; },750); }, 2400);
-  $("#marq").innerHTML = Array(2).fill(["Eggless cakes","Fudgy brownies","Custom theme cakes","No maida cookies","Homemade podis","Avakaya pickle","Brownie pops","Baked fresh to order"].map(w=>`<span>${w}</span>`).join("")).join("");
+  $("#marq").innerHTML = Array(2).fill(["Kids' party cookies","Fudgy brownies","Bento cakes","Tea cakes","Andhra pickles","Homemade podi","Custom cakes","Made fresh to order"].map(w=>`<span>${w}</span>`).join("")).join("");
   const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} }),{threshold:.15});
   $$(".reveal").forEach((el,i)=>{ el.style.transitionDelay=(el.closest(".hero")? i*90 : 0)+"ms"; io.observe(el); });
   const stepsIO=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.style.setProperty("--p",1); }}),{threshold:.4});
