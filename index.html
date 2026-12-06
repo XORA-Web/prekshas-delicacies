@@ -867,8 +867,9 @@ function readForm(p){
   const v={name:$(`#${p}Name`).value.trim(), phone:$(`#${p}Phone`).value.trim(), date:$(`#${p}Date`).value, mode:(document.querySelector(`input[name="${p}Mode"]:checked`)||{}).value||"Pickup", area:$(`#${p}Area`).value.trim(), notes:$(`#${p}Notes`).value.trim()};
   store.set("pd_form", v); return v;
 }
-function waURL(text){ return `https://wa.me/${WA}?text=${encodeURIComponent(text)}`; }
-function waOpen(text){ window.open(waURL(text),"_blank","noopener"); }
+function waURL(text){ return window.PD_WA_URL(text); }
+function waOpen(text){ window.PD_WA_OPEN(text); }
+let lastMsg="";
 async function checkout(p, btn){
   const v=readForm(p), err=$(`#${p}Err`); const keys=Object.keys(cart);
   if(!keys.length){ err.textContent="Your basket is empty. Add something from the menu first."; return; }
@@ -880,7 +881,7 @@ async function checkout(p, btn){
   if(gone.length){ err.textContent=`Sorry, ${gone.map(x=>x.name).join(", ")} ${gone.length>1?"are":"is"} out of stock. Please remove ${gone.length>1?"them":"it"} from your cart.`; return; }
   err.textContent="";
   const items = keys.map(k=>{ const {it,vi}=parseKey(k); const x=it.variants[vi]; return {id:it.id, name:it.name, variant:x.v, price:x.p, qty:cart[k]}; });
-  const win = window.open("", "_blank");                 // open now (inside the tap) so it isn't blocked
+  const win = window.PD_PHONE ? null : window.open("", "_blank");   // computers: open the WhatsApp Web tab now (inside the tap) so it isn't blocked
   if(win){ try{ win.document.write("<p style='font:600 18px system-ui;padding:30px;color:#3b2016'>Opening WhatsApp…</p>"); }catch(e){} }
   btn.disabled=true; const old=btn.innerHTML; btn.innerHTML="Saving your order…";
   let orderId=null, saved=false;
@@ -897,9 +898,10 @@ async function checkout(p, btn){
   const lines = items.map(i=>`• ${i.qty} × ${i.name} (${i.variant})${i.price?" – "+pd.rupee(i.price*i.qty):" – quote"}`).join("\n");
   const sub=subtotal();
   const msg=`Hi Preksha's Delicacies!\nI'd like to place an order${orderId?` (Order ID: ${orderId})`:""}:\n\n${lines}\n\nItems total: ${pd.rupee(sub)}${hasQuote()?" + custom cake quote":""}\nDelivery fee: if applicable\n\nName: ${v.name}\nPhone: ${v.phone}\nNeeded on: ${pd.niceDate(v.date)}\n${v.mode==="Delivery"?"Delivery to: "+v.area:"Mode: Pickup"}${v.notes?"\nNotes: "+v.notes:""}\n\nPlease confirm the order. Thank you!\n(Sent from your website)`;
-  if(win){ win.location.href = waURL(msg); } else { location.href = waURL(msg); }
+  lastMsg=msg;
   if(saved){ cart={}; store.set("pd_cart2",cart); store.set("pd_last_order",{id:orderId, phone4:v.phone.replace(/\D/g,"").slice(-4)}); renderAll(); }
   showDone(orderId, saved, {n:items.reduce((a,i)=>a+i.qty,0), sub, quote:items.some(i=>!i.price), v});
+  if(win){ win.location.href = waURL(msg); } else { waOpen(msg); }   // phones: WhatsApp app opens over this page, "Order placed" stays here
 }
 function showDone(orderId, saved, d){
   const s=session(), v=d.v;
@@ -915,6 +917,7 @@ function showDone(orderId, saved, d){
     ${sum}
     <div class="ok-steps"><div class="on"><i></i>Order placed</div><div><i></i>Preksha confirms on WhatsApp</div><div><i></i>Prepared fresh for your date</div></div>
     <div class="done-actions">
+      <button class="btn btn-wa" id="reWa" type="button"><svg class="wa-ic"><use href="#wa"/></svg> ${saved?"Open WhatsApp again":"Send order on WhatsApp"}</button>
       ${saved?`<a class="btn btn-dark" href="account.html${s?"#"+encodeURIComponent(orderId):"?track="+encodeURIComponent(orderId)}">Track order</a>`:""}
       ${saved&&!s?`<a class="btn btn-ghost" href="account.html?signup=1">Create an account</a>`:""}
       <button class="ok-link" id="closeDone" type="button">Back to menu</button>
@@ -1085,6 +1088,7 @@ document.addEventListener("click", e=>{
   if(t.dataset.checkout){ checkout(t.dataset.checkout, t); return; }
   if(t.id==="openBasket" || t.hasAttribute("data-open-basket")){ openDrawer(true); return; }
   if(t.id==="closeBasket"){ openDrawer(false); return; }
+  if(t.closest("#reWa")){ waOpen(lastMsg); return; }
   if(t.id==="closeDone"){ $("#done").classList.remove("on"); if(isMobile()) go("menu"); return; }
 });
 document.addEventListener("change", e=>{

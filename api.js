@@ -2,6 +2,19 @@
 window.PD_API = "https://script.google.com/macros/s/AKfycbzfasjTN6B-gxDfoPAIrC6bFvsQvotgEjJS-4SwDOcJ6KFxvDGpIQm7n1pclJLv5Y0/exec";
 window.PD_WA = "917989643782";
 window.PD_TEL = "+917989643782";
+/* WhatsApp: on phones open the app from THIS page (no extra browser tab); on computers use a new tab (WhatsApp Web). */
+window.PD_PHONE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+window.PD_WA_URL = function (text) { return "https://wa.me/" + window.PD_WA + "?text=" + encodeURIComponent(text || ""); };
+window.PD_WA_OPEN = function (text) {
+  if (window.PD_PHONE) location.href = "whatsapp://send?phone=" + window.PD_WA + "&text=" + encodeURIComponent(text || "");
+  else window.open(window.PD_WA_URL(text), "_blank", "noopener");
+};
+document.addEventListener("click", function (e) {           // any wa.me link: same behaviour
+  const a = e.target.closest && e.target.closest('a[href^="https://wa.me/"]');
+  if (!a || !window.PD_PHONE) return;
+  e.preventDefault();
+  const u = new URL(a.href); location.href = "whatsapp://send?phone=" + u.pathname.slice(1) + "&text=" + encodeURIComponent(u.searchParams.get("text") || "");
+});
 window.pd = {
   async call(action, data) {
     const res = await fetch(window.PD_API, {method: "POST", body: JSON.stringify(Object.assign({action}, data || {}))});
