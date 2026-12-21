@@ -900,7 +900,7 @@ async function checkout(p, btn){
   const sub=subtotal();
   const msg=`Hi Preksha's Delicacies!\nI'd like to place an order${orderId?` (Order ID: ${orderId})`:""}:\n\n${lines}\n\nItems total: ${pd.rupee(sub)}${hasQuote()?" + custom cake quote":""}\nDelivery fee: if applicable\n\nName: ${v.name}\nPhone: ${v.phone}\nNeeded on: ${pd.niceDate(v.date)}\n${v.mode==="Delivery"?"Delivery to: "+v.area:"Mode: Pickup"}${v.notes?"\nNotes: "+v.notes:""}\n\nPlease confirm the order. Thank you!\n(Sent from your website)`;
   lastMsg=msg;
-  if(saved){ cart={}; store.set("pd_cart2",cart); store.set("pd_last_order",{id:orderId, phone4:v.phone.replace(/\D/g,"").slice(-4)}); renderAll(); }
+  if(saved){ cart={}; store.set("pd_cart2",cart); store.set("pd_last_order",{id:orderId, phone4:v.phone.replace(/\D/g,"").slice(-4)}); renderAll(); warmOrders(); }
   showDone(orderId, saved, {n:items.reduce((a,i)=>a+i.qty,0), sub, quote:items.some(i=>!i.price), v});
   if(win){ win.location.href = waURL(msg); } else { waOpen(msg); }   // phones: WhatsApp app opens over this page, "Order placed" stays here
 }
@@ -1055,6 +1055,10 @@ function subFlow(id){
   toast("This item has more than one option. Change it in your cart."); go("cart");
 }
 
+async function warmOrders(){ // logged in: fetch orders ahead of time so the Orders tab opens at once
+  const s=session(), em=s&&s.profile&&s.profile.email; if(!em) return;
+  try{ const r=await pd.call("myOrders",{token:s.token}); const n=session(); if(n&&n.token===s.token) pd.ordersSet(em, r.orders); }catch(e){}
+}
 async function loadMenu(){
   try{
     const r=await pd.call("menu"); const m=r.menu||{};
@@ -1130,8 +1134,10 @@ function initDesktopMotion(){
 document.querySelectorAll('#desk a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{ const id=a.getAttribute('href'); if(id.length<2) return; const el=document.querySelector(id); if(!el) return; e.preventDefault(); window.scrollTo({top:el.getBoundingClientRect().top+scrollY-(id==='#top'?0:90),behavior:'smooth'}); }));
 /* ---------- boot ---------- */
 $("#dForm").innerHTML=formHTML("d"); $("#mForm").innerHTML=formHTML("m");
-renderDTabs(); renderDGrid(true); renderHome(); renderMenu(); renderAll(); initDesktopMotion(); loadMenu();
+renderDTabs(); renderDGrid(true); renderHome(); renderMenu(); renderAll(); loadMenu().then(warmOrders);
 { const h=location.hash.slice(1); if(["menu","cart"].includes(h)) go(h); else go("home"); }
+// desktop-only animations: phones skip them, which keeps scrolling and switching tabs quick
+{ const dm=window.matchMedia("(max-width:820px)"); let on=false; const start=()=>{ if(!on&&!dm.matches){ on=true; initDesktopMotion(); } }; start(); dm.addEventListener("change",start); }
 if(session()) PDApp.mount("#instHome");
 </script>
 </body>

@@ -233,7 +233,7 @@ const stCls = s => "s-" + String(s||"").split(" ")[0];
 let S = loadSession(), ORDERS = [], TAB = "active", authTab = qs.get("signup") ? "signup" : (qs.get("track") ? "track" : "login"), pendingEmail = "";
 
 function loadSession(){ return pd.get("pd_session", null) || (()=>{ try{ return JSON.parse(sessionStorage.getItem("pd_session")||"null"); }catch(e){ return null; } })(); }
-function saveSession(s, remember){ pd.del("pd_session"); try{ sessionStorage.removeItem("pd_session"); }catch(e){} if(!s) return; if(remember) pd.set("pd_session", s); else try{ sessionStorage.setItem("pd_session", JSON.stringify(s)); }catch(e){} }
+function saveSession(s, remember){ pd.ordersClear(); pd.del("pd_session"); try{ sessionStorage.removeItem("pd_session"); }catch(e){} if(!s) return; if(remember) pd.set("pd_session", s); else try{ sessionStorage.setItem("pd_session", JSON.stringify(s)); }catch(e){} }
 function busy(btn, on, label){ if(!btn) return; if(on){ btn._t=btn.innerHTML; btn.disabled=true; btn.innerHTML='<span class="spin"></span> '+(label||"Please wait…"); } else { btn.disabled=false; btn.innerHTML=btn._t; } }
 async function api(action, data, btn){ busy(btn,true); try{ return await pd.call(action, data); } catch(e){ if((e.code==="SESSION_EXPIRED"||e.message==="SESSION_EXPIRED")){ saveSession(null); S=null; render(); throw new Error("Please log in again."); } throw e; } finally{ busy(btn,false); } }
 function modal(html){ $("#sheet").innerHTML=html; $("#modal").classList.add("on"); }
@@ -341,11 +341,23 @@ function renderDetail(id){
   main.innerHTML = `<button class="back" data-home style="margin-top:6px">← All orders</button>` + detailHTML(o,false);
   scrollTo(0,0);
 }
-async function loadOrders(){ const r=await api("myOrders",{token:S.token}); ORDERS=r.orders; }
+let CHG=0; // goes up when the customer edits or cancels, so an older reply can never undo it on screen
+const mine = () => S&&S.profile&&S.profile.email;
+const keep = () => pd.ordersSet(mine(), ORDERS);
+async function loadOrders(){ const n=CHG, s=S, r=await api("myOrders",{token:S.token}); if(s!==S) return; if(n!==CHG) return loadOrders(); ORDERS=r.orders; keep(); }
+function showOrders(){ const open=location.hash.slice(1); if(open && ORDERS.some(o=>o.id===open)) renderDetail(open); else renderHome(); }
+let fresh=null;
+function refreshOrders(){ // quiet update: only redraws when something really changed
+  if(!S||fresh) return fresh;
+  const before=JSON.stringify(ORDERS), s=S;
+  return fresh=loadOrders().then(()=>{ if(s!==S||JSON.stringify(ORDERS)===before) return; const draw=()=>{ if(s!==S) return; if($("#modal").classList.contains("on")){ setTimeout(draw,800); return; } const y=scrollY; showOrders(); scrollTo(0,y); }; draw(); }).catch(()=>{}).finally(()=>{ fresh=null; });
+}
 async function render(){
   if(!S){ renderAuth(); return; }
+  const saved=pd.ordersGet(mine()), want=location.hash.slice(1);
+  if(saved && (!want || saved.some(o=>o.id===want))){ ORDERS=saved; showOrders(); refreshOrders(); return; }
   main.innerHTML = `<div class="empty"><span class="spin dark"></span><br>Loading your orders…</div>`;
-  try{ await loadOrders(); const open=location.hash.slice(1); if(open && ORDERS.some(o=>o.id===open)) renderDetail(open); else renderHome(); }
+  try{ await loadOrders(); if(S) showOrders(); }
   catch(e){ if(S) main.innerHTML=`<div class="card"><p class="err">${E(e.message)}</p><button class="btn btn-dark" onclick="render()">Try again</button></div>`; }
 }
 
@@ -408,12 +420,14 @@ document.addEventListener("submit", async e=>{
     if(f.id==="fChpw"){ if($("#cNew").value.length<8) return $("#cErr").textContent="New password must be at least 8 characters.";
       await api("changePassword",{token:S.token,oldPassword:$("#cOld").value,newPassword:$("#cNew").value},btn); $("#sheet").innerHTML=`<h3>Password updated</h3><button class="btn btn-dark" onclick="closeModal()">Done</button>`; }
     if(f.id==="fEdit"){ const mode=$("#eMode").value, addr=$("#eAddr").value.trim(); if(mode==="Delivery"&&!addr) return $("#eErr").textContent="Please enter the delivery address.";
-      const r=await api("updateAddress",{token:S.token,orderId:f.dataset.id,mode,address:addr},btn); ORDERS=ORDERS.map(o=>o.id===r.order.id?r.order:o); closeModal(); renderDetail(r.order.id); }
+      const r=await api("updateAddress",{token:S.token,orderId:f.dataset.id,mode,address:addr},btn); CHG++; ORDERS=ORDERS.map(o=>o.id===r.order.id?r.order:o); keep(); closeModal(); renderDetail(r.order.id); }
     if(f.id==="fCancel"){ const ch=f.querySelector('[name="xr"]:checked'); if(!ch) return $("#xErr").textContent="Please choose a reason.";
       const note=$("#xNote").value.trim(), reason=ch.value==="Other"?(note?"Other: "+note:"Other"):ch.value;
-      const r=await api("cancelOrder",{token:S.token,orderId:f.dataset.id,reason},btn); ORDERS=ORDERS.map(o=>o.id===r.order.id?r.order:o); closeModal(); renderDetail(r.order.id); }
+      const r=await api("cancelOrder",{token:S.token,orderId:f.dataset.id,reason},btn); CHG++; ORDERS=ORDERS.map(o=>o.id===r.order.id?r.order:o); keep(); closeModal(); renderDetail(r.order.id); }
   } catch(err){ const el=f.querySelector(".err"); if(el) el.textContent=err.message; }
 });
+addEventListener("pageshow", e=>{ if(e.persisted) refreshOrders(); });
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) refreshOrders(); });
 const typing = el => !!el && el.matches && el.matches('input:not([type=checkbox]):not([type=radio]),textarea');
 document.addEventListener("focusin", e=>document.body.classList.toggle("typing", typing(e.target)));
 document.addEventListener("focusout", ()=>setTimeout(()=>document.body.classList.toggle("typing", typing(document.activeElement)),120));

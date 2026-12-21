@@ -35,6 +35,11 @@ window.pd = {
     return {Placed: 0, Confirmed: 1, Preparing: 2, Delivered: 4}[status] ?? 0;
   }
 };
+/* Saved copy of the customer's own orders, so Orders/History opens at once and refreshes behind the scenes.
+   Kept next to the login (same storage), only shown to the same Gmail, wiped on log out. */
+pd.ordersGet = email => { for (const s of ["localStorage", "sessionStorage"]) { try { const c = JSON.parse(window[s].getItem("pd_orders") || "null"); if (c && c.email === email && Array.isArray(c.orders)) return c.orders; } catch (e) {} } return null; };
+pd.ordersClear = () => { for (const s of ["localStorage", "sessionStorage"]) { try { window[s].removeItem("pd_orders"); } catch (e) {} } };
+pd.ordersSet = (email, orders) => { if (!email) return; pd.ordersClear(); try { (localStorage.getItem("pd_session") ? localStorage : sessionStorage).setItem("pd_orders", JSON.stringify({email, orders})); } catch (e) {} };
 pd.isGmail = e => /^[a-z0-9](?:[a-z0-9.+_-]{0,62}[a-z0-9])?@gmail\.com$/.test(String(e||"").trim().toLowerCase()) && !String(e).includes("..");
 pd.normPhone = p => { let d=String(p||"").replace(/\D/g,""); if(d.length===12&&d.startsWith("91")) d=d.slice(2); if(d.length===11&&d.startsWith("0")) d=d.slice(1); return /^[6-9]\d{9}$/.test(d)?d:""; };
 

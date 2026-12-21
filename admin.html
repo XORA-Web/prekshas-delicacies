@@ -344,9 +344,13 @@ function replaceOrder(o){ ORD=ORD.map(x=>x.id===o.id?o:x); }
 
 /* ---------- customers ---------- */
 async function renderCustomers(){
+  if(CUST&&CUST.length) drawCustomers(); else
   root.innerHTML=shell(`<div class="ph"><div><h1>Customers</h1><p>Accounts created on the website</p></div></div><div class="empty"><i>⏳</i>Loading…</div>`);
-  try{ const r=await api("adminCustomers"); CUST=r.customers; } catch(e){ toast(e.message); CUST=[]; }
-  if(VIEW!=="customers") return;
+  try{ const r=await api("adminCustomers"); CUST=r.customers; } catch(e){ toast(e.message); CUST=CUST||[]; }
+  if(!T||VIEW!=="customers"||$("#modal.on")) return;
+  drawCustomers();
+}
+function drawCustomers(){
   root.innerHTML=shell(`<div class="ph"><div><h1>Customers</h1><p>${CUST.length} account${CUST.length===1?"":"s"} · only you can reset passwords</p></div></div>
     ${CUST.length?`<div class="tbl"><table><thead><tr><th>Name</th><th>Gmail</th><th>Mobile</th><th class="r">Orders</th><th class="r">Spent</th><th></th></tr></thead><tbody>
     ${CUST.map(c=>`<tr><td><b>${E(c.name)}</b></td><td data-l="Gmail">${E(c.email)}</td><td data-l="Mobile">${E(c.phone||"—")}</td><td class="r" data-l="Orders">${c.orders}</td><td class="r" data-l="Spent">${R(c.spent)}</td><td class="r"><button class="btn b-ghost" data-reset="${E(c.email)}">${ic("key")} Reset password</button></td></tr>`).join("")}</tbody></table></div>`
@@ -412,7 +416,7 @@ document.addEventListener("click", async e=>{
   try{
     if(t.dataset.view){ VIEW=t.dataset.view; render(); scrollTo(0,0); return; }
     if(t.hasAttribute("data-refresh")){ t.disabled=true; MENU=null; await load(); t.disabled=false; render(); toast("Updated"); return; }
-    if(t.hasAttribute("data-logout")){ pd.del("pd_admin"); T=null; ORD=[]; render._loaded=false; render(); return; }
+    if(t.hasAttribute("data-logout")){ pd.del("pd_admin"); T=null; ORD=[]; CUST=null; render._loaded=false; render(); return; }
     if(t.dataset.stock){ const it=PD_ITEMS.find(x=>x.id===t.dataset.stock); const out=!it.out; await menuSet({id:it.id,out},t); document.getElementById("mi-"+it.id).outerHTML=menuItem(it); renderMenuAdmin(); toast(out?`${it.name} marked out of stock`:`${it.name} is back in stock`); return; }
     if(t.dataset.msave){ const id=t.dataset.msave, it=PD_ITEMS.find(x=>x.id===id), prices={};
       for(const inp of document.querySelectorAll(`[data-mp="${CSS.escape(id)}"]`)){ const n=Number(inp.value); if(inp.value===""||!(n>=0&&n<=100000)||Math.round(n)!==n){ inp.focus(); throw new Error("Enter a whole number price (₹0 to ₹1,00,000)"); } prices[it.variants[+inp.dataset.vi].v]=n; }
