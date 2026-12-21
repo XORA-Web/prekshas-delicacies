@@ -15,13 +15,13 @@
 
 <link rel="icon" href="img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=optional" rel="stylesheet">
 <style>
 :root{--cream:#fff6ef;--cream2:#fdeee3;--paper:#fffdfb;--rose:#e8628c;--rose2:#f59ab5;--roseSoft:#fde3eb;--choc:#3b2016;--choc2:#6b3a26;--ink:#2b1a14;--muted:#8a6f63;--mint:#2fa58f;--mintSoft:#dcf5ef;--gold:#f2b84b;--wa:#25d366;--red:#d63a5e;
 --serif:'Fraunces',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--shadow:0 16px 40px rgba(59,32,22,.10)}
 *{margin:0;padding:0;box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;overflow-x:clip}
-body{font-family:var(--sans);color:var(--ink);background:radial-gradient(70% 40% at 100% 0%,#fde3eb,transparent 70%),var(--cream);min-height:100vh;overflow-x:clip}
+html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);background:radial-gradient(70% 40% at 100% 0%,#fde3eb,transparent 70%),var(--cream);min-height:100vh;min-height:100svh;overflow-x:clip}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:10px}
@@ -177,6 +177,14 @@ h1 em{font-style:italic;color:var(--rose)}
 .empty i svg{width:46px;height:46px;color:#cdbdb6}
 .spin.dark{display:inline-block;width:26px;height:26px;border:3px solid #eadfda;border-top-color:var(--rose);border-radius:50%;animation:sp .8s linear infinite;margin-bottom:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
+/* steady login: no zoom on tap, no replayed slide, bottom bar stays out of the keyboard's way */
+.auth-card{animation:none}
+#authBody{min-height:330px}
+@media(max-width:820px){
+  .form input:not(.otp):not([type=checkbox]),.form textarea,.form select,.xc-other textarea{font-size:16px}
+  body.typing .tabbar{display:none}
+  main{padding-bottom:20px}.foot{padding-top:16px}
+}
 </style>
 </head>
 <body>
@@ -235,7 +243,7 @@ $("#modal").addEventListener("click", e=>{ if(e.target.id==="modal") closeModal(
 /* ---------------- logged out ---------------- */
 function renderAuth(){
   main.innerHTML = `<h1>Track your <em>orders</em></h1><p class="lead">Log in to see your order status, history and delivery details.</p>
-  <div class="card"><div class="seg" role="tablist">
+  <div class="card auth-card"><div class="seg" role="tablist">
     <button class="${authTab==="login"?"on":""}" data-auth="login">Log in</button>
     <button class="${authTab==="signup"?"on":""}" data-auth="signup">Sign up</button>
     <button class="${authTab==="track"?"on":""}" data-auth="track">Track order</button></div>
@@ -406,6 +414,9 @@ document.addEventListener("submit", async e=>{
       const r=await api("cancelOrder",{token:S.token,orderId:f.dataset.id,reason},btn); ORDERS=ORDERS.map(o=>o.id===r.order.id?r.order:o); closeModal(); renderDetail(r.order.id); }
   } catch(err){ const el=f.querySelector(".err"); if(el) el.textContent=err.message; }
 });
+const typing = el => !!el && el.matches && el.matches('input:not([type=checkbox]):not([type=radio]),textarea');
+document.addEventListener("focusin", e=>document.body.classList.toggle("typing", typing(e.target)));
+document.addEventListener("focusout", ()=>setTimeout(()=>document.body.classList.toggle("typing", typing(document.activeElement)),120));
 window.addEventListener("hashchange",()=>{ if(S&&!location.hash) renderHome(); });
 { const n=Object.values(pd.get("pd_cart2",{})).reduce((a,b)=>a+b,0); document.getElementById("tCnt").textContent=n||""; }
 render();

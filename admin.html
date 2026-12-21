@@ -8,13 +8,13 @@
 <meta name="theme-color" content="#2b1a14">
 <link rel="icon" href="img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=optional" rel="stylesheet">
 <style>
 :root{--bg:#f7f2ee;--paper:#fff;--line:#efe4dc;--cream:#fff6ef;--cream2:#fdeee3;--rose:#e8628c;--rose2:#f59ab5;--roseSoft:#fde3eb;--choc:#2b1a14;--choc2:#6b3a26;--muted:#8a6f63;--mint:#2fa58f;--mintSoft:#dcf5ef;--gold:#e9a52d;--blue:#4d6bff;--red:#d63a5e;--wa:#25d366;
 --serif:'Fraunces',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--shadow:0 10px 30px rgba(43,26,20,.07)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;overflow-x:clip}
-body{font-family:var(--sans);color:var(--choc);background:var(--bg);min-height:100vh;overflow-x:clip}
+body{font-family:var(--sans);color:var(--choc);background:var(--bg);min-height:100vh;min-height:100svh;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer}
 a{color:inherit;text-decoration:none}
@@ -29,8 +29,8 @@ a{color:inherit;text-decoration:none}
 @keyframes sp{to{transform:rotate(360deg)}}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
 /* login */
-.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(60% 50% at 80% 10%,#fde3eb,transparent),radial-gradient(50% 40% at 0% 100%,#dcf5ef,transparent),var(--bg)}
-.lcard{width:min(400px,100%);background:var(--paper);border-radius:28px;padding:32px 26px;box-shadow:0 30px 80px rgba(43,26,20,.12);animation:in .5s both}
+.login{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:20px;background:radial-gradient(60% 50% at 80% 10%,#fde3eb,transparent),radial-gradient(50% 40% at 0% 100%,#dcf5ef,transparent),var(--bg)}
+.lcard{width:min(400px,100%);background:var(--paper);border-radius:28px;padding:32px 26px;box-shadow:0 30px 80px rgba(43,26,20,.12)}
 .lcard img{width:72px;height:72px;border-radius:50%;display:block;margin:0 auto 10px}
 .lcard h1{font:800 26px var(--serif);text-align:center}
 .lcard p{font:600 13px var(--sans);color:var(--muted);text-align:center;margin:4px 0 18px}
@@ -142,7 +142,7 @@ td.r,th.r{text-align:right}
   .content{padding:12px 14px calc(96px + env(safe-area-inset-bottom))}
   .mtop{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:20;background:rgba(247,242,238,.9);backdrop-filter:blur(12px);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;margin:-12px -14px 10px}
   .mtop .sb-brand{padding:0}.mtop .sb-brand b{color:var(--choc)}.mtop .sb-brand small{color:var(--muted);opacity:1}
-  .mtop .ic{display:flex;gap:6px}.mtop .ic button{width:40px;height:40px;border-radius:12px;background:var(--paper);box-shadow:var(--shadow);font-size:17px}
+  .mtop .ic{display:flex;gap:6px}.mtop .ic button{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--paper);box-shadow:var(--shadow);font-size:17px}
   .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;background:var(--choc);border-radius:22px;padding:7px;box-shadow:0 16px 40px rgba(43,26,20,.35)}
   .tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;border-radius:15px;color:rgba(255,255,255,.65);font:700 11px var(--sans);position:relative}
   .tabbar button i{font-style:normal;font-size:19px}
@@ -171,6 +171,7 @@ td.r,th.r{text-align:right}
   .osum .amt{grid-column:2}
   .tbl td{border:0;padding:3px 0}
 }
+@media(max-width:860px){.login{align-items:start;padding-top:clamp(20px,9svh,72px)}.f input,.f select,.f textarea,.in,.frow .in,td .in{font-size:16px}td .in{width:74px}}
 @media print{body *{visibility:hidden}}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .mi{background:var(--paper);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;display:grid;gap:12px;border:2px solid transparent}
