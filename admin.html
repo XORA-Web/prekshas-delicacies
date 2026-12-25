@@ -32,6 +32,7 @@ a{color:inherit;text-decoration:none}
 .login{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:20px;background:radial-gradient(60% 50% at 80% 10%,#fde3eb,transparent),radial-gradient(50% 40% at 0% 100%,#dcf5ef,transparent),var(--bg)}
 .lcard{width:min(400px,100%);background:var(--paper);border-radius:28px;padding:32px 26px;box-shadow:0 30px 80px rgba(43,26,20,.12)}
 .lcard img{width:72px;height:72px;border-radius:50%;display:block;margin:0 auto 10px}
+.lcard img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .lcard h1{font:800 26px var(--serif);text-align:center}
 .lcard p{font:600 13px var(--sans);color:var(--muted);text-align:center;margin:4px 0 18px}
 .f{display:grid;gap:12px}
@@ -224,6 +225,24 @@ function renderLogin(){
     <div class="err" id="aErr" role="alert"></div><button class="btn b-dark" type="submit" style="padding:14px">Log in</button>
     <p style="margin:6px 0 0"><a href="index.html">← Back to website</a></p></form></div>`;
 }
+
+/* XORA support login: press and hold the logo for about a second. The password is checked on the server. */
+async function renderDev(){
+  let st; try{ st=await api("devStatus"); }catch(e){ toast(e.message); return; }
+  if(T) return;
+  root.innerHTML=`<div class="login"><form class="lcard f" id="fDev" data-setup="${st.configured?"":"1"}" novalidate><img src="img/logo.jpg" alt=""><h1>XORA support</h1><p>${st.configured?"Developer login":"First time: choose the XORA password"}</p>
+    ${st.configured?"":`<label>Setup code<input id="dCode" autocomplete="off" autocapitalize="characters"></label>`}
+    <label>Username<input id="dUser" autocomplete="username" autocapitalize="off" ${st.configured?"":`value="xora" readonly`}></label>
+    <label>Password<input id="dPass" type="password" autocomplete="${st.configured?"current":"new"}-password"></label>
+    ${st.configured?"":`<label>Repeat password<input id="dPass2" type="password" autocomplete="new-password"></label>`}
+    <div class="err" role="alert"></div><button class="btn b-dark" type="submit" style="padding:14px">${st.configured?"Log in":"Save and log in"}</button>
+    <p style="margin:6px 0 0"><a href="admin.html">← Admin login</a></p></form></div>`;
+}
+let holdT=0;
+root.addEventListener("pointerdown",e=>{ clearTimeout(holdT); if(e.target.closest("#fLogin img")) holdT=setTimeout(renderDev,1000); });
+["pointerup","pointercancel","pointerleave"].forEach(n=>root.addEventListener(n,()=>clearTimeout(holdT)));
+root.addEventListener("contextmenu",e=>{ if(e.target.closest(".lcard img")) e.preventDefault(); });
+root.addEventListener("dragstart",e=>{ if(e.target.closest(".lcard img")) e.preventDefault(); });
 
 /* ---------- shell ---------- */
 function counts(){ return {newO:ORD.filter(o=>o.status==="Placed").length}; }
@@ -452,6 +471,11 @@ document.addEventListener("submit", async e=>{
   e.preventDefault(); const f=e.target, btn=f.querySelector('[type="submit"]'), err=f.querySelector(".err");
   try{
     if(f.id==="fLogin"){ const r=await api("adminLogin",{user:$("#aUser").value.trim(),password:$("#aPass").value},btn); T={token:r.token,user:r.user}; pd.set("pd_admin",T); render(); }
+    if(f.id==="fDev"){ const su=!!f.dataset.setup, pw=$("#dPass").value;
+      if(su&&pw.length<10) throw new Error("Password must be at least 10 characters");
+      if(su&&pw!==$("#dPass2").value) throw new Error("The two passwords don't match");
+      const r=await api(su?"devSetup":"devLogin",su?{setupCode:$("#dCode").value,password:pw}:{user:$("#dUser").value.trim(),password:pw},btn);
+      T={token:r.token,user:r.user}; pd.set("pd_admin",T); render(); }
     if(f.id==="fCan"){ const id=f.dataset.id; const d=collect(id); d.status="Cancelled"; d.reason=$("#canR").value; const r=await api("adminUpdate",d,btn); replaceOrder(r.order); closeModal(); renderOrders(); toast("Order cancelled"); }
     if(f.id==="fPw"){ if($("#pNew").value.length<8) throw new Error("New password must be at least 8 characters"); await api("adminChangePassword",{oldPassword:$("#pOld").value,newPassword:$("#pNew").value},btn); closeModal(); toast("Password updated"); }
   } catch(x){ if(err) err.textContent=x.message; else toast(x.message); }

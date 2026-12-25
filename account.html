@@ -332,7 +332,7 @@ function detailHTML(o, readOnly){
 }
 function cancelBanner(o){
   const h=(o.history||[]).filter(x=>x.to==="Cancelled").pop()||{};
-  const who=h.by==="Preksha"?"Cancelled by Preksha's Delicacies":"Cancelled by you";
+  const who=h.by==="You"?"Cancelled by you":"Cancelled by Preksha's Delicacies";
   const when=pd.niceTime(h.at||o.statusUpdatedAt);
   return `<div class="xc-banner"><span class="xi">${XSVG("#fff")}</span><div><b>Order cancelled</b><small>${who}${when?" · "+E(when):""}</small>${o.cancelReason?`<p>Reason: ${E(o.cancelReason)}</p>`:""}</div></div>`;
 }
