@@ -2,7 +2,7 @@
    Pages/scripts/fonts: shown from the phone at once, then updated in the background for next time.
    Images: cache first. Never touches the order backend (Google) or the admin page.
    Bump V on every release so everyone gets the new files together. */
-const V = "pd-v10";
+const V = "pd-v11";
 const CORE = ["./", "index.html", "account.html", "menu.js", "art.js", "api.js", "app.js", "img/logo.jpg", "img/icon-192.png", "manifest.json"];
 const FONTS = ["https://fonts.googleapis.com", "https://fonts.gstatic.com"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(u => new Request(u, {cache: "reload"})))).then(() => self.skipWaiting())); });

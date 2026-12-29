@@ -61,11 +61,6 @@ a{color:inherit;text-decoration:none}
 .add{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex:none;padding:10px 16px;border-radius:99px;background:var(--choc);color:#fff;font:800 13px var(--sans);transition:transform .2s,background .2s}
 .add:hover{background:var(--rose)}
 .add.added{background:var(--mint)}
-.powered{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
-.powered .p1{font:600 13px var(--sans);color:var(--muted);letter-spacing:.04em}
-.powered .p1 b{font:800 15px var(--sans);color:var(--ink);letter-spacing:.08em}
-.powered .p1 b i{font-style:normal;color:#4d6bff}
-.powered .p2{font:italic 600 14px var(--serif);color:var(--choc2)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* fly-to-basket dot */
@@ -377,7 +372,6 @@ body.v-cart #app{background:#f7f2ef}
 .m-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:12px 16px 0}
 .m-grid a{border-radius:14px;overflow:hidden;aspect-ratio:1}
 .m-grid a img{width:100%;height:100%;object-fit:cover}
-.m-foot{margin:30px 16px 0;padding:22px 10px 6px;border-top:1px dashed rgba(59,32,22,.15)}
 /* menu */
 .m-head{position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:40;background:#fff;padding:6px 0 0;box-shadow:0 8px 12px -12px rgba(59,32,22,.35)}
 .m-head .search{margin-top:0;box-shadow:none;background:#f8f4f1;border-color:transparent}
@@ -664,7 +658,6 @@ body.v-cart.has-cart .paybar{display:flex}
 
   <footer class="desk-foot">
     <div class="brand"><img src="img/logo.jpg" alt=""><div><b>Preksha's Delicacies</b><small>Chittoor ↔ Poonamalle · FSSAI Lic. No. 22426478000503</small></div></div>
-    <div class="powered"><div class="p1">Powered by <a href="https://www.instagram.com/hey.xora/" target="_blank" rel="noopener"><b>X<i>O</i>RA Web Studio</b></a></div><div class="p2">Thoughtful design. Reliable performance.</div></div>
     <div class="socials">
       <a href="https://www.instagram.com/prekshas_delicacies/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#ig"/></svg></a>
       <a href="https://youtu.be/h1jHp8tD5XA" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#yt"/></svg></a>
@@ -704,7 +697,6 @@ body.v-cart.has-cart .paybar{display:flex}
     <div class="h-sec">From the kitchen</div>
     <a class="m-follow" href="https://www.instagram.com/prekshas_delicacies/" target="_blank" rel="noopener"><img src="img/logo.jpg" alt=""><div><b>@prekshas_delicacies</b><span>250+ posts · bakes, recipes &amp; tips</span></div><span class="go"><svg style="width:18px;height:18px"><use href="#ig"/></svg>Follow on Instagram</span></a>
     <div class="m-grid" id="mGal"></div>
-    <div class="m-foot powered"><div class="p1">Powered by <a href="https://www.instagram.com/hey.xora/" target="_blank" rel="noopener"><b>X<i>O</i>RA Web Studio</b></a></div><div class="p2">Thoughtful design. Reliable performance.</div></div>
   </section>
 
   <section class="view" id="v-menu">
@@ -714,7 +706,6 @@ body.v-cart.has-cart .paybar{display:flex}
     </div>
     <div class="disc"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>Pictures marked <b>Illustration</b> are for representation only. The actual product may look different.</span></div>
     <div id="mList"></div>
-    <div class="m-foot powered"><div class="p1">Powered by <a href="https://www.instagram.com/hey.xora/" target="_blank" rel="noopener"><b>X<i>O</i>RA Web Studio</b></a></div><div class="p2">Thoughtful design. Reliable performance.</div></div>
   </section>
 
   <section class="view" id="v-cart">
